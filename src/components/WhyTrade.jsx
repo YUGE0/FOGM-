@@ -1,0 +1,56 @@
+import "./WhyTrade.css";
+import Cta2Btn from "./Cta2Btn";
+const WhyTrade = ({ title, benefits }) => {
+  function openConvrsAIChat() {
+    const aiButton = document.getElementById(
+      "convrs-chat-channel-image-webchat"
+    );
+
+    if (aiButton) {
+      aiButton.click();
+      return;
+    }
+
+    // Fallback: open widget first
+    const mainToggle = document.getElementById("convrs-chat-channel-control");
+
+    mainToggle?.click();
+
+    // Retry AI click after UI opens
+    setTimeout(() => {
+      document.getElementById("convrs-chat-channel-image-webchat")?.click();
+    }, 200);
+  }
+  return (
+    <section className=" text-center flex justify-center bg-[#030B20] lg:py-10 ">
+      <div className="container  mx-auto relative">
+        <h2 className="text-lg md:text-nowrap sm:text-wrap md:text-3xl font-bold py-8 md:py-20 text-transparent bg-clip-text bg-gradient-to-r from-[#4575FF] to-[#92AEFF]">
+          {title}
+        </h2>
+        <ul className="flex flex-col py-12 md:py-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:grid-rows-2 gap-8 p-0 m-0">
+          {benefits.map((benefit, index) => (
+            <div
+              className="border border-[#92AEFF] p-2 rounded-xl flex  items-center  "
+              key={index}
+            >
+              <li className="text-left border-l-2 border-[#4575FF] px-4 py-4 flex  text-[#B2B2B2]">
+                <p>{benefit}</p>
+              </li>
+            </div>
+          ))}
+        </ul>
+
+        <Cta2Btn
+          title="Start trading now or open a demo account to explore our platforms."
+          description=""
+          button1="Open Live Account"
+          button2="Talk to Neo"
+          buttonLinks={["#", "#"]}
+          onclick={openConvrsAIChat}
+        />
+      </div>
+    </section>
+  );
+};
+
+export default WhyTrade;

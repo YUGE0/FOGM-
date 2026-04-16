@@ -1,6 +1,26 @@
 import Chart from "react-apexcharts";
 
 const SparklineChart = ({ data = [], color = "#00FF00" }) => {
+  const normalizedData = Array.isArray(data)
+    ? data
+        .map((point) => {
+          const x = Number(point?.x);
+          const y = Number(point?.y);
+
+          if (!Number.isFinite(x) || !Number.isFinite(y)) {
+            return null;
+          }
+
+          return { x, y };
+        })
+        .filter(Boolean)
+        .sort((left, right) => left.x - right.x)
+    : [];
+
+  if (normalizedData.length === 0) {
+    return null;
+  }
+
   const options = {
     chart: {
       type: "area",
@@ -10,10 +30,16 @@ const SparklineChart = ({ data = [], color = "#00FF00" }) => {
       animations: {
         enabled: false,
       },
+      toolbar: {
+        show: false,
+      },
     },
     stroke: {
       curve: "smooth",
       width: 2,
+    },
+    markers: {
+      size: 0,
     },
     fill: {
       type: "gradient",
@@ -43,8 +69,12 @@ const SparklineChart = ({ data = [], color = "#00FF00" }) => {
       enabled: true,
       theme: "dark",
       custom: ({ series, seriesIndex, dataPointIndex, w }) => {
-        const timestamp = w.globals.seriesX[seriesIndex][dataPointIndex];
-        const value = series[seriesIndex][dataPointIndex];
+        const timestamp = w?.globals?.seriesX?.[seriesIndex]?.[dataPointIndex];
+        const value = series?.[seriesIndex]?.[dataPointIndex];
+
+        if (!Number.isFinite(timestamp) || !Number.isFinite(value)) {
+          return "";
+        }
 
         const time = new Date(timestamp).toLocaleTimeString([], {
           hour: "2-digit",
@@ -76,7 +106,7 @@ const SparklineChart = ({ data = [], color = "#00FF00" }) => {
 
   const series = [
     {
-      data,
+      data: normalizedData,
     },
   ];
 

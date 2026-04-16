@@ -1,7 +1,57 @@
+/* eslint-disable react/prop-types */
 import { useState, useEffect, useRef } from "react";
 import * as d3 from "d3";
 import "../pages/CryptoBubbles.css";
 import SparklineChart from "../components/SparklineChart";
+
+function formatCurrencyValue(value) {
+  return Number.isFinite(value)
+    ? `$${value.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })}`
+    : "-";
+}
+
+function formatVolumeValue(value) {
+  return Number.isFinite(value) ? `$${value.toLocaleString("en-US")}` : "-";
+}
+
+function buildSparklineData(coin) {
+  if (!coin) {
+    return [];
+  }
+
+  const chartSource = Array.isArray(coin.chart) && coin.chart.length > 0
+    ? coin.chart
+    : Array.isArray(coin.timestamps) && Array.isArray(coin.closes)
+      ? coin.timestamps.map((time, index) => ({
+          time,
+          price: coin.closes[index],
+        }))
+      : [];
+
+  return chartSource
+    .map((point) => {
+      if (!point || typeof point !== "object") {
+        return null;
+      }
+
+      const timestamp = Number(point.time);
+      const price = Number(point.price ?? point.value ?? point.close ?? point.y);
+
+      if (!Number.isFinite(timestamp) || !Number.isFinite(price)) {
+        return null;
+      }
+
+      return {
+        x: Math.trunc(timestamp) * 1000,
+        y: price,
+      };
+    })
+    .filter(Boolean)
+    .sort((left, right) => left.x - right.x);
+}
 
 const CryptoBubbles = ({ height, width, data, timeRange }) => {
   const svgRef = useRef(null);
@@ -15,10 +65,9 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
   });
 
   const dimensionsRef = useRef({ width, height });
-  console.log(data);
 
   useEffect(() => {
-    if (!data.length || !svgRef.current) return;
+    if (!data.length || !svgRef.current || width <= 0 || height <= 0) return;
 
     dimensionsRef.current = { width, height };
 
@@ -28,10 +77,10 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
       dimensionsRef.current;
 
     data.forEach((d) => {
-      if (!d.x) d.x = Math.random() * width;
-      if (!d.y) d.y = Math.random() * height;
-      if (!d.vx) d.vx = (Math.random() - 0.5) * 2;
-      if (!d.vy) d.vy = (Math.random() - 0.5) * 2;
+      if (d.x == null) d.x = Math.random() * width;
+      if (d.y == null) d.y = Math.random() * height;
+      if (d.vx == null) d.vx = (Math.random() - 0.5) * 2;
+      if (d.vy == null) d.vy = (Math.random() - 0.5) * 2;
 
       if (d.driftX == null) {
         d.driftX = (Math.random() - 0.5) * 0.003;
@@ -42,7 +91,6 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
     function animate() {
       const damping = 0.985;
       const jitter = 0.035;
-      const repulsionStrength = 0.015;
       const maxSpeed = 2.5;
       const driftStrength = 0.002;
 
@@ -214,18 +262,6 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
       .attr("viewBox", [0, 0, currentWidth, currentHeight])
       .attr("preserveAspectRatio", "xMidYMid meet");
 
-    let forceStrength;
-    let jiggle = () => (Math.random() - 0.5) * 3;
-    if (timeRange === "month") {
-      jiggle = () => 0;
-    } else {
-      jiggle = () => (Math.random() - 0.5) * 3;
-    }
-
-    if (timeRange === "1d") forceStrength = 0.015;
-    else if (timeRange === "1w") forceStrength = 0.02;
-    else if (timeRange === "month") forceStrength = 0.008;
-
     // 1. Determine base radius
     let baseMinRadius = 25;
     let baseMaxRadius = 100;
@@ -316,6 +352,7 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
             });
 
           g.append("image")
+            .attr("href", (d) => d.image)
             .attr("xlink:href", (d) => d.image)
             .attr("width", (d) =>
               radiusScale(Math.abs(d.price_change / 2 || 0)),
@@ -334,6 +371,11 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
               return isDualFlag ? "circle(100%)" : "circle()";
             })
 
+            .on("error", function (_, d) {
+              d3.select(this)
+                .attr("href", d.imageFallback || d.image)
+                .attr("xlink:href", d.imageFallback || d.image);
+            })
             .style("pointer-events", "none");
 
           // SYMBOL — only if price_change > ±1%
@@ -381,7 +423,7 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
 
           // PRICE
           g.append("text")
-            .attr("class", "change")
+            .attr("class", "price")
             .attr("text-anchor", "middle")
             .attr("dy", "2.7em")
             .style("fill", "#fff")
@@ -427,10 +469,17 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
 
           update.select("text.symbol").text((d) => d.symbol?.toUpperCase());
 
+          update.select("text.price").text((d) => {
+            const price = d.price;
+            return Number.isFinite(price)
+              ? `$${price.toFixed(2)}`
+              : "â€“";
+          });
+
           update.select("text.change").text((d) => {
             const change = d.price_change;
-            return change !== undefined && change !== null
-              ? `${change.toFixed(1)}%`
+            return Number.isFinite(change)
+              ? `${change.toFixed(2)}%`
               : "–";
           });
 
@@ -438,6 +487,8 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
             .select("image")
             .transition()
             .duration(500)
+            .attr("href", (d) => d.image)
+            .attr("xlink:href", (d) => d.image)
             .attr("width", (d) =>
               radiusScale(Math.abs(d.price_change / 2 || 0)),
             )
@@ -449,8 +500,6 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
         },
         (exit) => exit.remove(),
       );
-    animationFrameRef.current = requestAnimationFrame(animate);
-
     const drag = d3
       .drag()
       .on("start", (event, d) => {
@@ -511,11 +560,20 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
     });
 
     animationFrameRef.current = requestAnimationFrame(animate);
+
+    return () => {
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+      svg.on("click", null);
+      node.on(".drag", null);
+      node.on("click", null);
+    };
   }, [data, width, height, timeRange]);
 
   useEffect(() => {
     const handleClickOutside = () => {
-      setTooltipData({ ...tooltipData, visible: false });
+      setTooltipData((previous) => ({ ...previous, visible: false }));
       // Remove blinking effect from all bubbles
       d3.select(svgRef.current).selectAll("circle").classed("blink", false);
     };
@@ -554,7 +612,7 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
 
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, [dimensionsRef]);
+  }, [height, width]);
 
   return (
     <div className="bg-[#030B20] relative">
@@ -566,12 +624,13 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
           const currentCoin = data.find((c) => c.id === tooltipData.coinId);
           if (!currentCoin) return null;
 
-          const sparklineData = currentCoin.timestamps
-            .map((t, i) => ({
+          const sparklineData = buildSparklineData(currentCoin);
+/*
               x: t * 1000, // convert seconds → milliseconds
-              y: currentCoin.closes[i],
-            }))
-            .filter((point) => point.y !== null && !isNaN(point.y));
+*/
+          const hasSparklineData = sparklineData.length > 0;
+          const sparklineColor =
+            currentCoin.price_change >= 0 ? "#00FF00" : "#FF4444";
 
           return (
             <div
@@ -585,16 +644,23 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
                       src={currentCoin.image}
                       alt={currentCoin.image}
                       className="w-12 h-12  absolute top-0 left-0"
+                      onError={(event) => {
+                        event.currentTarget.src =
+                          currentCoin.imageFallback || currentCoin.image;
+                      }}
                     />
                   </div>
                   <div className="text-lg font-bold flex">
-                    {currentCoin.fullName}
+                    {currentCoin.fullName || currentCoin.symbol}
                   </div>
                 </div>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    setTooltipData({ ...tooltipData, visible: false });
+                    setTooltipData((previous) => ({
+                      ...previous,
+                      visible: false,
+                    }));
                     d3.select(svgRef.current)
                       .selectAll("circle")
                       .classed("blink", false);
@@ -608,13 +674,13 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
                 <div>
                   <p className="text-gray-400">Price</p>
                   <p className="font-semibold">
-                    ${currentCoin.price.toLocaleString()}
+                    {formatCurrencyValue(currentCoin.price)}
                   </p>
                 </div>
                 <div>
                   <p className="text-gray-400">Volume</p>
                   <p className="font-semibold">
-                    ${currentCoin?.volume?.toLocaleString() || "-"}
+                    {formatVolumeValue(currentCoin.volume)}
                   </p>
                 </div>
               </div>
@@ -632,21 +698,24 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
                     : "–"}
                 </p>
               </div>
-              <SparklineChart
-                data={sparklineData}
-                color={currentCoin.price_change >= 0 ? "#00FF00" : "#FF4444"}
-              />
+              {hasSparklineData ? (
+                <SparklineChart data={sparklineData} color={sparklineColor} />
+              ) : (
+                <div className="flex h-[250px] items-center justify-center rounded-xl border border-white/10 bg-white/5 text-sm text-gray-400">
+                  No chart data available
+                </div>
+              )}
               <div className="flex gap-5 text-sm">
                 <p>
                   Day Low :{" "}
                   <span className="text-red-400">
-                    ${currentCoin.dayLow}
+                    {formatCurrencyValue(currentCoin.dayLow)}
                   </span>{" "}
                 </p>
                 <p>
                   Day High :{" "}
                   <span className="text-green-400">
-                    ${currentCoin.dayHigh}
+                    {formatCurrencyValue(currentCoin.dayHigh)}
                   </span>{" "}
                 </p>
               </div>

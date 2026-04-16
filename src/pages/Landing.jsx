@@ -9,7 +9,6 @@ import Header from "../components/Header";
 const CryptoBubbles = lazy(() => import("./CryptoBubbles"));
 import { Link } from "react-router-dom";
 import { handleRedirectNew } from "../lib/redirectLocationHandler";
-import axios from "axios";
 import Lottie from "lottie-react";
 import LandingAnimation from "../assets/LandingAnimation.json";
 import { useInView } from "react-intersection-observer";
@@ -119,7 +118,325 @@ const faqs = [
   },
 ];
 
-const cryptoData = ["gold", "silver", "bitcoin", "ethereum", "nasdaq", "s&p"];
+const FEATURED_MARKET_KEYS = new Set([
+  "gold",
+  "silver",
+  "btcusd",
+  "ethusd",
+  "nasdaq",
+  "gspc",
+]);
+
+const LEGACY_SYMBOL_IMAGE_MAP = {
+  aapl: "Apple.png",
+  abbv: "Advanced.png",
+  adbe: "Adobe.png",
+  amzn: "Amazon.png",
+  amd: "Advanced.png",
+  amex: "American.png",
+  amgn: "Amgen.png",
+  baba: "Alibaba.png",
+  bac: "Bank.png",
+  audusd: "AUDUSD.png",
+  avgo: "Broadcom.png",
+  ba: "Boeing.png",
+  bkng: "Booking.png",
+  blk: "BlackRock.png",
+  bnbusd: "BNB.png",
+  btcusd: "Bitcoin.png",
+  cat: "Caterpillar.png",
+  cadusd: "CADUSD.png",
+  chf: "CHFUSD.png",
+  cisco: "Cisco.png",
+  c: "Citigroup.png",
+  cl: "Crude.png",
+  coin: "Coinbase.png",
+  chfusd: "CHFUSD.png",
+  cvx: "Chevron.png",
+  dfmgi: "DFMGI.png",
+  dji: "Dow.png",
+  dogeusd: "Dogecoin.png",
+  dow: "Dow.png",
+  gas: "Natural.png",
+  ge: "GE.png",
+  goldm: "Goldman.png",
+  goog: "Alphabet.png",
+  googl: "Alphabet.png",
+  gs: "Goldman.png",
+  ethusd: "Ethereum.png",
+  eurusd: "EURUSD.png",
+  exxon: "Exxon.png",
+  ftse: "FTSE.png",
+  gbpusd: "GBPUSD.png",
+  gspc500: "S&P.png",
+  gold: "Gold.png",
+  gspc: "S&P.png",
+  hangseng: "HANG.png",
+  hood: "Robinhood.png",
+  ibm: "International.png",
+  ifx: "INDIA.png",
+  intc: "Intel.png",
+  ixic: "Nasdaq.png",
+  jpm: "JPMorgan.png",
+  ko: "Coca-Cola.png",
+  lmt: "Lockheed.png",
+  ma: "Mastercard.png",
+  mcd: "McDonald's.png",
+  meta: "Meta.png",
+  msft: "Microsoft.png",
+  mstr: "Strategy.png",
+  ms: "Morgan.png",
+  nasdaq: "Nasdaq.png",
+  ndq: "NASDAQ-100.png",
+  ndx: "NASDAQ-100.png",
+  nflx: "Netflix.png",
+  nky: "Nikkei.png",
+  nift: "NIFTY.png",
+  nke: "NIKE.png",
+  nvda: "NVIDIA.png",
+  nzdusd: "NZDUSD.png",
+  orcl: "Oracle.png",
+  palantir: "Palantir.png",
+  pepsi: "PepsiCo.png",
+  pg: "Procter.png",
+  pltr: "Palantir.png",
+  pypl: "PayPal.png",
+  qcom: "QUALCOMM.png",
+  salm: "Salmonation.png",
+  sbux: "Starbucks.png",
+  shw: "Sherwin-Williams.png",
+  silver: "Silver.png",
+  slv: "Silver.png",
+  spx: "S&P.png",
+  spx500: "S&P.png",
+  solusd: "Solana.png",
+  sup: "Super.png",
+  tsla: "Tesla.png",
+  us100: "NASDAQ-100.png",
+  us30: "Dow.png",
+  usa500: "S&P.png",
+  us500: "S&P.png",
+  usoil: "Crude.png",
+  uk100: "FTSE.png",
+  usdcad: "USDCAD.png",
+  usdinr: "USDINR.png",
+  usdjpy: "USDJPY.png",
+  vz: "Verizon.png",
+  visa: "Visa.png",
+  wmt: "Walmart.png",
+  xag: "Silver.png",
+  xagusd: "Silver.png",
+  xau: "Gold.png",
+  xauusd: "Gold.png",
+  xrpusd: "XRP.png",
+};
+
+const FALLBACK_BUBBLE_IMAGE = "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+      <defs>
+        <linearGradient id="bubbleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#4575FF" />
+          <stop offset="100%" stop-color="#92AEFF" />
+        </linearGradient>
+      </defs>
+      <rect width="96" height="96" rx="48" fill="#0A0F2C" />
+      <circle cx="48" cy="48" r="42" fill="url(#bubbleGradient)" opacity="0.2" />
+      <text
+        x="48"
+        y="54"
+        text-anchor="middle"
+        fill="#FFFFFF"
+        font-size="24"
+        font-family="Arial, sans-serif"
+        font-weight="700"
+      >
+        M
+      </text>
+    </svg>
+  `);
+
+function toFiniteNumber(value) {
+  const parsed = typeof value === "string" ? Number(value) : value;
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function getSymbolImageKey(symbol) {
+  return String(symbol ?? "")
+    .trim()
+    .replace(/=x$/i, "")
+    .replace(/[^a-zA-Z]/g, "")
+    .toLowerCase();
+}
+
+function normalizeSymbolKey(value) {
+  return String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/^\^+/, "")
+    .replace(/=x$/i, "")
+    .replace(/-usd$/i, "usd")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function buildSymbolPlaceholder(symbol) {
+  const initials = (normalizeSymbolKey(symbol).slice(0, 4) || "M").toUpperCase();
+
+  return "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+        <defs>
+          <linearGradient id="symbolGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4575FF" />
+            <stop offset="100%" stop-color="#92AEFF" />
+          </linearGradient>
+        </defs>
+        <rect width="96" height="96" rx="48" fill="#0A0F2C" />
+        <circle cx="48" cy="48" r="42" fill="url(#symbolGradient)" opacity="0.22" />
+        <text
+          x="48"
+          y="54"
+          text-anchor="middle"
+          fill="#FFFFFF"
+          font-size="22"
+          font-family="Arial, sans-serif"
+          font-weight="700"
+        >
+          ${initials}
+        </text>
+      </svg>
+    `);
+}
+
+function resolveSymbolImage(symbol) {
+  const normalizedSymbol = normalizeSymbolKey(symbol);
+  const imageKey = getSymbolImageKey(symbol);
+
+  if (!normalizedSymbol || !imageKey) {
+    return {
+      image: FALLBACK_BUBBLE_IMAGE,
+      imageFallback: FALLBACK_BUBBLE_IMAGE,
+      imageKey: "",
+    };
+  }
+
+  const cleanedImageName = `${imageKey}.png`;
+  const legacyImageName = LEGACY_SYMBOL_IMAGE_MAP[normalizedSymbol];
+
+  return {
+    image: legacyImageName
+      ? `/images/symbols/${legacyImageName}`
+      : `/images/symbols/${cleanedImageName}`,
+    imageFallback: buildSymbolPlaceholder(symbol),
+    imageKey: cleanedImageName,
+  };
+}
+
+function normalizeChartHistory(item) {
+  const normalizedChart = Array.isArray(item?.chart)
+    ? item.chart
+        .map((point) => {
+          if (!point || typeof point !== "object") {
+            return null;
+          }
+
+          const time = toFiniteNumber(point.time);
+          const price = toFiniteNumber(
+            point.price ?? point.value ?? point.close ?? point.y,
+          );
+
+          if (time === null || price === null) {
+            return null;
+          }
+
+          return {
+            time: Math.trunc(time),
+            price,
+          };
+        })
+        .filter(Boolean)
+    : [];
+
+  const legacyChart =
+    normalizedChart.length > 0 ||
+      !Array.isArray(item?.timestamps) ||
+      !Array.isArray(item?.closes)
+      ? []
+      : item.timestamps
+          .map((time, index) => {
+            const normalizedTime = toFiniteNumber(time);
+            const normalizedPrice = toFiniteNumber(item.closes[index]);
+
+            if (normalizedTime === null || normalizedPrice === null) {
+              return null;
+            }
+
+            return {
+              time: Math.trunc(normalizedTime),
+              price: normalizedPrice,
+            };
+          })
+          .filter(Boolean);
+
+  const chart = normalizedChart.length > 0 ? normalizedChart : legacyChart;
+  const prices = chart.map((point) => point.price);
+
+  return {
+    chart,
+    timestamps: chart.map((point) => point.time),
+    closes: prices,
+    dayLow: prices.length > 0 ? Math.min(...prices) : null,
+    dayHigh: prices.length > 0 ? Math.max(...prices) : null,
+  };
+}
+
+function mapMarketDataRows(rows, positionsMap, viewport) {
+  if (!Array.isArray(rows)) {
+    return [];
+  }
+
+  return rows
+    .filter((item) => item && !item.error && toFiniteNumber(item.price) !== null)
+    .map((item, index) => {
+      const marketSymbol = item.symbol || item.id;
+      const price = toFiniteNumber(item.price);
+
+      if (!marketSymbol || price === null) {
+        return null;
+      }
+
+      const priceChange = toFiniteNumber(item.price_change) ?? 0;
+      const imageSource = resolveSymbolImage(marketSymbol);
+      const bubbleId = item.id || marketSymbol || `market-${index}`;
+      const existingPosition = positionsMap.get(bubbleId);
+      const normalizedHistory = normalizeChartHistory(item);
+
+      return {
+        id: bubbleId,
+        symbol: marketSymbol,
+        name: marketSymbol,
+        fullName: marketSymbol,
+        price,
+        price_change: priceChange,
+        image: imageSource.image,
+        imageFallback: imageSource.imageFallback,
+        imageKey: imageSource.imageKey,
+        volume: toFiniteNumber(item.volume),
+        chart: normalizedHistory.chart,
+        timestamps: normalizedHistory.timestamps,
+        closes: normalizedHistory.closes,
+        dayLow: toFiniteNumber(item.dayLow) ?? normalizedHistory.dayLow,
+        dayHigh: toFiniteNumber(item.dayHigh) ?? normalizedHistory.dayHigh,
+        x: existingPosition?.x ?? Math.random() * viewport.width,
+        y: existingPosition?.y ?? Math.random() * viewport.height,
+        vx: existingPosition?.vx ?? 0,
+        vy: existingPosition?.vy ?? 0,
+        fx: null,
+        fy: null,
+      };
+    })
+    .filter(Boolean);
+}
 
 function Landing() {
   const [active, setActive] = useState(0);
@@ -127,7 +444,7 @@ function Landing() {
   const [headerHeight, setHeaderHeight] = useState(0);
   const [loading, setLoading] = useState(true);
   const [isZeroSpreadPopup, setIsZeroSpreadPopup] = useState(false);
-  const [timeRange, setTimeRange] = useState("1w"); //24h
+  const [timeRange] = useState("1w"); //24h
   const [data, setData] = useState([]);
   const positionsRef = useRef(new Map());
 
@@ -144,198 +461,73 @@ function Landing() {
     }
   }, []);
 
-  function calculatePercentageDifference(oldPrice, newPrice) {
-    if (oldPrice === 0) {
-      throw new Error("Old price cannot be zero.");
-    }
-    const difference = newPrice - oldPrice;
-    const percentageDifference = (difference / oldPrice) * 100;
-    return percentageDifference;
-  }
-
-  function cleanName(name) {
-    if (!name) return undefined;
-    let cleaned = name.replace(/,|\.\s*com/gi, "").trim();
-    const words = cleaned.split(" ");
-    if (words[0]?.toLowerCase() === "the") {
-      return words[1] || cleaned;
-    }
-    return words[0];
-  }
-
   useEffect(() => {
-    // const fetchMarketData = async () => {
-    //   try {
-    //     const url =
-    //       "https://fastone-market-data-storage.s3.eu-north-1.amazonaws.com/market-data.json";
-    //     const response = await axios.get(url);
-    //     const newData = response.data;
-    //     // console.log(response);
-    //     // const data = response?.data?.map((resp) => {
-    //     //   return {
-    //     //     price: resp.price,
-    //     //     symbol: resp.symbol,
-    //     //     timestamp: resp.timestamp,
-    //     //     timzone: resp.meta?.timezone,
-    //     //   };
-    //     // });
-
-    //     // console.log("formatted data", data);
-
-    //     // Create a Map of current data by id for quick lookup
-    //     const currentPositionsMap = new Map();
-    //     if (positionsRef.current) {
-    //       positionsRef.current.forEach((value, key) => {
-    //         currentPositionsMap.set(key, value);
-    //       });
-    //     }
-
-    //     const updatedData = newData.map((symbol) => {
-    //       // Clean up name for image
-
-    //       const symbolName =
-    //         cleanName(symbol.meta.longName)?.split(" ")[0] ||
-    //         cleanName(symbol.meta.shortName)?.split(" ")[0] ||
-    //         symbol.symbol;
-
-    //       // Find existing positions, if any
-    //       const existing = currentPositionsMap.get(symbol.id);
-
-    //       const timestamps = symbol.all?.chart?.result?.[0]?.timestamp || [];
-    //       const closes =
-    //         symbol.all?.chart?.result?.[0]?.indicators?.quote?.[0]?.close || [];
-
-    //       return {
-    //         id: symbol.id,
-    //         symbol: symbolName,
-    //         name: symbol.name,
-    //         fullName: symbol.meta.longName || symbol.meta.shortName,
-    //         price: symbol.price,
-    //         image: `./images/symbols/${symbolName.replace(/\//g, "")}.png`,
-    //         price_change: calculatePercentageDifference(
-    //           symbol.meta.previousClose,
-    //           symbol.price,
-    //         ),
-    //         volume: symbol.meta.regularMarketVolume,
-    //         timestamps,
-    //         closes,
-    //         dayLow: symbol.meta.regularMarketDayLow,
-    //         dayHigh: symbol.meta.regularMarketDayHigh,
-    //         x: existing?.x ?? Math.random() * window.innerWidth,
-    //         y: existing?.y ?? Math.random() * window.innerHeight,
-    //         vx: existing?.vx ?? 0,
-    //         vy: existing?.vy ?? 0,
-    //         fx: null,
-    //         fy: null,
-    //       };
-    //     });
-
-    //     // Update data
-    //     setData(updatedData);
-
-    //     // Update positionsRef for future reference
-    //     const updatedPositionsMap = new Map();
-    //     updatedData.forEach((item) => {
-    //       updatedPositionsMap.set(item.id, {
-    //         x: item.x,
-    //         y: item.y,
-    //         vx: item.vx,
-    //         vy: item.vy,
-    //       });
-    //     });
-    //     positionsRef.current = updatedPositionsMap;
-    //   } catch (error) {
-    //     console.error("Error fetching market data:", error);
-    //   } finally {
-    //     setLoading(false);
-    //   }
-    // };
+    let isActive = true;
 
     const fetchMarketData = async () => {
       try {
-        const { data, error } = await supabase
+        const { data: marketRow, error } = await supabase
           .from("marketData")
-          .select("data, updated_at")
+          .select("data")
           .eq("id", 1)
           .single();
 
         if (error) throw error;
-        const response = data;
-        const newData = response.data;
 
-        // Create a Map of current data by id for quick lookup
-        const currentPositionsMap = new Map();
-        if (positionsRef.current) {
-          positionsRef.current.forEach((value, key) => {
-            currentPositionsMap.set(key, value);
-          });
+        const currentPositionsMap = new Map(positionsRef.current);
+        const nextData = mapMarketDataRows(marketRow?.data, currentPositionsMap, {
+          width: window.innerWidth,
+          height: window.innerHeight,
+        });
+
+        if (!isActive) {
+          return;
         }
 
-        const updatedData = newData.map((symbol) => {
-          // Clean up name for image
+        setData((previousData) => {
+          const resolvedData = nextData.length > 0 ? nextData : previousData;
+          const updatedPositionsMap = new Map();
 
-          const symbolName =
-            cleanName(symbol.meta.longName)?.split(" ")[0] ||
-            cleanName(symbol.meta.shortName)?.split(" ")[0] ||
-            symbol.symbol;
-
-          // Find existing positions, if any
-          const existing = currentPositionsMap.get(symbol.id);
-
-          const timestamps = symbol.all?.chart?.result?.[0]?.timestamp || [];
-          const closes =
-            symbol.all?.chart?.result?.[0]?.indicators?.quote?.[0]?.close || [];
-
-          return {
-            id: symbol.id,
-            symbol: symbolName,
-            name: symbol.name,
-            fullName: symbol.meta.longName || symbol.meta.shortName,
-            price: symbol.price,
-            image: `./images/symbols/${symbolName.replace(/\//g, "")}.png`,
-            price_change: calculatePercentageDifference(
-              symbol.meta.previousClose,
-              symbol.price,
-            ),
-            volume: symbol.meta.regularMarketVolume,
-            timestamps,
-            closes,
-            dayLow: symbol.meta.regularMarketDayLow,
-            dayHigh: symbol.meta.regularMarketDayHigh,
-            x: existing?.x ?? Math.random() * window.innerWidth,
-            y: existing?.y ?? Math.random() * window.innerHeight,
-            vx: existing?.vx ?? 0,
-            vy: existing?.vy ?? 0,
-            fx: null,
-            fy: null,
-          };
-        });
-
-        // Update data
-        setData(updatedData);
-
-        // Update positionsRef for future reference
-        const updatedPositionsMap = new Map();
-        updatedData.forEach((item) => {
-          updatedPositionsMap.set(item.id, {
-            x: item.x,
-            y: item.y,
-            vx: item.vx,
-            vy: item.vy,
+          resolvedData.forEach((item) => {
+            updatedPositionsMap.set(item.id, {
+              x: item.x,
+              y: item.y,
+              vx: item.vx,
+              vy: item.vy,
+            });
           });
+
+          positionsRef.current = updatedPositionsMap;
+          return resolvedData;
         });
-        positionsRef.current = updatedPositionsMap;
       } catch (error) {
         console.error("Error fetching market data:", error);
       } finally {
-        setLoading(false);
+        if (isActive) {
+          setLoading(false);
+        }
       }
     };
 
     fetchMarketData();
     const interval = setInterval(fetchMarketData, 100000);
-    return () => clearInterval(interval);
+
+    return () => {
+      isActive = false;
+      clearInterval(interval);
+    };
   }, []);
+
+  const featuredMarkets = data
+    .filter((item) => FEATURED_MARKET_KEYS.has(normalizeSymbolKey(item.symbol)))
+    .filter(
+      (item, index, items) =>
+        index ===
+        items.findIndex(
+          (candidate) =>
+            normalizeSymbolKey(candidate.symbol) === normalizeSymbolKey(item.symbol),
+        ),
+    );
 
   useLayoutEffect(() => {
     const updateDimensions = () => {
@@ -474,11 +666,17 @@ function Landing() {
             key={`${windowSize.width}-${windowSize.height}-${headerHeight}`} // Force re-render on dimension changes
             height={windowSize.height - headerHeight - 162}
             width={windowSize.width}
-            data={data}
+            data={Array.isArray(data) ? data : []}
             timeRange={timeRange}
             positionsRef={positionsRef}
           />
           {loading && <BubbleLoader />}
+          {!loading && data.length === 0 && (
+            <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-blue-100/80 pointer-events-none">
+              Live market data is temporarily unavailable. The page is still running
+              safely and will refresh automatically.
+            </div>
+          )}
         </div>
       </div>
 
@@ -739,19 +937,7 @@ function Landing() {
                   },
                 }}
               >
-                {data
-                  .filter((item) =>
-                    cryptoData.includes(item.symbol.toLowerCase()),
-                  )
-                  .filter(
-                    (item, index, self) =>
-                      index ===
-                      self.findIndex(
-                        (t) =>
-                          t.symbol.toLowerCase() === item.symbol.toLowerCase(),
-                      ),
-                  )
-                  .map((crypto, idx) => (
+                {featuredMarkets.map((crypto, idx) => (
                     <SwiperSlide key={idx}>
                       <div className="p-[2px] rounded-xl bg-gradient-to-r from-[#4575FF] to-[#92AEFF] h-full cursor-default">
                         <div className="rounded-[10px] p-6 flex flex-col items-center text-center space-y-4 bg-[#0b132e] transition h-full">
@@ -759,6 +945,10 @@ function Landing() {
                             src={crypto?.image}
                             alt={crypto?.name}
                             className="w-12 h-12"
+                            onError={(event) => {
+                              event.currentTarget.src =
+                                crypto?.imageFallback || FALLBACK_BUBBLE_IMAGE;
+                            }}
                           />
                           <h4 className="font-semibold min-h-[50px] flex items-center justify-center text-center !line-clamp-2 ">
                             {crypto?.symbol}
@@ -774,7 +964,6 @@ function Landing() {
                             className="bg-gradient-to-r from-[#C6D5FF] to-[#698FFF] hover:opacity-90 hover:text-white text-black px-4 py-2 rounded-lg text-sm transition cursor-pointer"
                             onClick={(e) => {
                               handleLinkClick(e, false);
-                              navigate("#");
                             }}
                           >
                             Start Trading Now

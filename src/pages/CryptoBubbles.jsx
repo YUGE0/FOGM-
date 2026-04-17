@@ -623,11 +623,7 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
         (() => {
           const currentCoin = data.find((c) => c.id === tooltipData.coinId);
           if (!currentCoin) return null;
-
           const sparklineData = buildSparklineData(currentCoin);
-/*
-              x: t * 1000, // convert seconds → milliseconds
-*/
           const hasSparklineData = sparklineData.length > 0;
           const sparklineColor =
             currentCoin.price_change >= 0 ? "#00FF00" : "#FF4444";
@@ -651,7 +647,7 @@ const CryptoBubbles = ({ height, width, data, timeRange }) => {
                     />
                   </div>
                   <div className="text-lg font-bold flex">
-                    {currentCoin.fullName || currentCoin.symbol}
+                    {currentCoin.name || currentCoin.symbol}
                   </div>
                 </div>
                 <button

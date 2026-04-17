@@ -149,7 +149,7 @@ const LEGACY_SYMBOL_IMAGE_MAP = {
   chf: "CHFUSD.png",
   cisco: "Cisco.png",
   c: "Citigroup.png",
-  cl: "Crude.png",
+  clf: "Crude.png",
   coin: "Coinbase.png",
   chfusd: "CHFUSD.png",
   cvx: "Chevron.png",
@@ -223,11 +223,14 @@ const LEGACY_SYMBOL_IMAGE_MAP = {
   usdjpy: "USDJPY.png",
   vz: "Verizon.png",
   visa: "Visa.png",
+  v: "Visa.png",
   wmt: "Walmart.png",
   xag: "Silver.png",
+  sif: "Silver.png",
   xagusd: "Silver.png",
   xau: "Gold.png",
   xauusd: "Gold.png",
+  gcf: "Gold.png",
   xrpusd: "XRP.png",
 };
 
@@ -413,9 +416,9 @@ function mapMarketDataRows(rows, positionsMap, viewport) {
 
       return {
         id: bubbleId,
-        symbol: marketSymbol,
-        name: marketSymbol,
-        fullName: marketSymbol,
+        symbol: item.name,
+        name: item.name,
+        fullName: item.name,
         price,
         price_change: priceChange,
         image: imageSource.image,
@@ -951,7 +954,7 @@ function Landing() {
                             }}
                           />
                           <h4 className="font-semibold min-h-[50px] flex items-center justify-center text-center !line-clamp-2 ">
-                            {crypto?.symbol}
+                            {crypto?.name}
                           </h4>
                           <p className="text-2xl font-bold bg-gradient-to-r from-[#4575FF] to-[#92AEFF] text-transparent bg-clip-text">
                             {crypto.price_change?.toFixed(2)}%

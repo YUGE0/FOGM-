@@ -6,14 +6,14 @@ import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import Header from "../components/Header";
-const CryptoBubbles = lazy(() => import("./CryptoBubbles"));
+import HeroSection from "../components/HeroSection.jsx";
+// const CryptoBubbles = lazy(() => import("./CryptoBubbles"));
 import { Link } from "react-router-dom";
 import { handleRedirectNew } from "../lib/redirectLocationHandler";
 import Lottie from "lottie-react";
 import LandingAnimation from "../assets/LandingAnimation.json";
 import { useInView } from "react-intersection-observer";
 import BitcoinAnimation from "../assets/BitcoinAnimation.json";
-import BubbleLoader from "../components/animations/BubbleLoader";
 import ZeroSpreadPopup from "../components/ZeroSpreadPopup";
 import { BsLightningCharge } from "react-icons/bs";
 const AccountTypeCards = lazy(() => import("./AccountTypeCards"));
@@ -658,28 +658,18 @@ function Landing() {
         <div
           className="relative pt-20 will-change-transform"
           style={{
-            height: `calc(95vh - ${headerHeight}px)`,
             transform: `translateY(${parallaxY}px)`,
           }}
         >
-          <h2 className="text-white text-center bg-[#0A0F2C] py-1">
-            Trade on Infrastructure Built for Trust
-          </h2>
-          <CryptoBubbles
+          {/* <CryptoBubbles
             key={`${windowSize.width}-${windowSize.height}-${headerHeight}`} // Force re-render on dimension changes
             height={windowSize.height - headerHeight - 162}
             width={windowSize.width}
             data={Array.isArray(data) ? data : []}
             timeRange={timeRange}
             positionsRef={positionsRef}
-          />
-          {loading && <BubbleLoader />}
-          {!loading && data.length === 0 && (
-            <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-blue-100/80 pointer-events-none">
-              Live market data is temporarily unavailable. The page is still running
-              safely and will refresh automatically.
-            </div>
-          )}
+          /> */}
+          <HeroSection />
         </div>
       </div>
 

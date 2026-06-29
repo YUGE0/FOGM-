@@ -33,15 +33,15 @@ const menuItems = [
       { title: "CFD", href: "/cfd" },
     ],
   },
-  {
-    title: "Platforms",
-    href: null,
-    submenu: [
-      { title: "MetaTrader 4", href: "/metatrader4" },
-      { title: "MetaTrader 5", href: "/metatrader5" },
-    ],
-    orientation: "fo-horizontal",
-  },
+  // {
+  //   title: "Platforms",
+  //   href: null,
+  //   submenu: [
+  //     { title: "MetaTrader 4", href: "/metatrader4" },
+  //     { title: "MetaTrader 5", href: "/metatrader5" },
+  //   ],
+  //   orientation: "fo-horizontal",
+  // },
   {
     title: "News",
     href: "/market-updates",

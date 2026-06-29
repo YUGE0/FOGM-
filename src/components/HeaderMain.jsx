@@ -52,6 +52,7 @@ const menuItems = [
     href: null,
     submenu: [
       { title: "About FOGM", href: "/about" },
+      { title: "Our Journey", href: "/journey" },
       { title: "Why choose FOGM?", href: "/why-choose-us" },
       { title: "Contact Us", href: "/contact" },
       { title: "Regulation", href: "/regulation" },

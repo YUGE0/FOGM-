@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import { Footer } from "../components/Footer";
 import PriceTicker from "../components/PriceTicker";
 import CookieBanner from "../components/CookieBanner";
@@ -8,6 +8,8 @@ import SpinnerFullPage from "../components/SpinnerFullPage";
 
 function Root() {
   usePageTracking();
+  const location = useLocation();
+  const isJourneyPage = location.pathname.startsWith("/journey");
   
   return (
     <div className="root-container">
@@ -21,7 +23,7 @@ function Root() {
         </Suspense>
       </main>
 
-      <Footer />
+      {!isJourneyPage && <Footer />}
       <CookieBanner />
     </div>
   );

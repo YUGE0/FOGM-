@@ -22,7 +22,7 @@ const TradingTools = () => {
               alt=""
             />
 
-            <div className="platform-grid">
+            {/* <div className="platform-grid">
               <a className="sm:absolute left-0 xl:left-1/6 top-1/5 bg-[#fff] mb-3 md:mb-0 cursor-pointer">
                 <img
                   src="/images/hero-icons/mt4.svg"
@@ -58,7 +58,7 @@ const TradingTools = () => {
                   <p>Robust encryption and security </p>
                 </div>
               </a>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

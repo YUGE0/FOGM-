@@ -75,7 +75,7 @@ export const Footer = () => {
                     <Link to="/market-updates">News & Media</Link>
                   </li>
                 </ul>
-                <div className="footer-menu-title">
+                {/* <div className="footer-menu-title">
                   <p>Trader Tools</p>
                 </div>
                 <ul>
@@ -85,7 +85,7 @@ export const Footer = () => {
                   <li>
                     <Link to="/metatrader5">MetaTrader 5</Link>
                   </li>
-                </ul>
+                </ul> */}
               </div>
               <div className="">
                 <div className="footer-menu-title">

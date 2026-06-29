@@ -70,13 +70,13 @@ const PricingCard = ({
                   {tradeSize}
                 </p>
               </div>
-              <div className="flex justify-between items-center border-b border-b-[#494949] pb-3">
+              {/* <div className="flex justify-between items-center border-b border-b-[#494949] pb-3">
                 <p className="flex-1 text-start text-[#B2B2B2]">Platform</p>{" "}
                 <p className="flex-1 flex justify-center items-center text-lg lg:text-xl text-[#E3E3E3]">
                   {" "}
                   {platform}
                 </p>
-              </div>
+              </div> */}
               <div className="flex justify-between items-center gap-2 ">
                 <p className="flex-1 text-start text-[#B2B2B2]">
                   Margin Call/Stopout Level

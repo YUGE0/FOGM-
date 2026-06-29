@@ -63,11 +63,11 @@ const features = [
     title: "Secure Deposits",
     description: "Trade with a 35 year old heritage in the FX Industry.",
   },
-  {
-    icon: "/icons/intant-rewards.png",
-    title: "Trusted Platforms",
-    description: "MT4 & MT5.",
-  },
+  // {
+  //   icon: "/icons/intant-rewards.png",
+  //   title: "Trusted Platforms",
+  //   description: "MT4 & MT5.",
+  // },
   // {
   //   icon: "icons/Realtime-track.png",
   //   title: "Real-Time Tracking",

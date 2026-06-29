@@ -33,15 +33,15 @@ const menuItems = [
       { title: "CFD", href: "/cfd" },
     ],
   },
-  {
-    title: "Platforms",
-    href: null,
-    submenu: [
-      { title: "MetaTrader 4", href: "/metatrader4" },
-      { title: "MetaTrader 5", href: "/metatrader5" },
-    ],
-    orientation: "fo-horizontal",
-  },
+  // {
+  //   title: "Platforms",
+  //   href: null,
+  //   submenu: [
+  //     { title: "MetaTrader 4", href: "/metatrader4" },
+  //     { title: "MetaTrader 5", href: "/metatrader5" },
+  //   ],
+  //   orientation: "fo-horizontal",
+  // },
   {
     title: "News",
     href: "/market-updates",
@@ -52,6 +52,7 @@ const menuItems = [
     href: null,
     submenu: [
       { title: "About FOGM", href: "/about" },
+      { title: "Our Journey", href: "/journey" },
       { title: "Why choose FOGM?", href: "/why-choose-us" },
       { title: "Contact Us", href: "/contact" },
       { title: "Regulation", href: "/regulation" },

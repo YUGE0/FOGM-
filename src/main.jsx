@@ -70,6 +70,7 @@ const TradingStrategies101 = lazy(
 );
 const PositionTrading = lazy(() => import("./pages/PositionTrading.jsx"));
 const TrendTrading = lazy(() => import("./pages/TrendTrading.jsx"));
+const Journey = lazy(() => import("./pages/Journey.jsx"));
 
 const router = createBrowserRouter([
   {
@@ -261,6 +262,10 @@ const router = createBrowserRouter([
       {
         path: "education-hub/trend-trading",
         element: <TrendTrading />,
+      },
+      {
+        path: "journey",
+        element: <Journey />,
       },
     ],
   },

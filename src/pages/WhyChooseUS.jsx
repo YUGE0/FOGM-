@@ -36,7 +36,7 @@ const advantages = [
     icon: "/images/icons/television.png",
     title: "Powerful Trading Terminals",
     description:
-      "Trade on the world’s most popular platform MT4 and other EA and AI Tools.",
+      "Trade on the world’s most popular platforms",
   },
   {
     icon: "/images/icons/handshake.png",

@@ -178,35 +178,35 @@ const router = createBrowserRouter([
         path: "introducing-broker",
         element: <IntroducingBroker />,
       },
-      {
-        path: "desktop/metatrader4",
-        element: <DesktopMetaTrader4 />,
-      },
-      {
-        path: "metatrader4",
-        element: <MetaTrader4 />,
-      },
-      { path: "metatrader5", element: <MetaTrader5 /> },
-      {
-        path: "desktop/metatrader5",
-        element: <DesktopMetaTrader5 />,
-      },
-      {
-        path: "mobile/metatrader4",
-        element: <MobileMetaTrader4 />,
-      },
-      {
-        path: "mobile/metatrader5",
-        element: <MobileMetaTrader5 />,
-      },
-      {
-        path: "web/metatrader4",
-        element: <WebMetaTrader4 />,
-      },
-      {
-        path: "web/metatrader5",
-        element: <WebMetaTrader4 />,
-      },
+      // {
+      //   path: "desktop/metatrader4",
+      //   element: <DesktopMetaTrader4 />,
+      // },
+      // {
+      //   path: "metatrader4",
+      //   element: <MetaTrader4 />,
+      // },
+      // { path: "metatrader5", element: <MetaTrader5 /> },
+      // {
+      //   path: "desktop/metatrader5",
+      //   element: <DesktopMetaTrader5 />,
+      // },
+      // {
+      //   path: "mobile/metatrader4",
+      //   element: <MobileMetaTrader4 />,
+      // },
+      // {
+      //   path: "mobile/metatrader5",
+      //   element: <MobileMetaTrader5 />,
+      // },
+      // {
+      //   path: "web/metatrader4",
+      //   element: <WebMetaTrader4 />,
+      // },
+      // {
+      //   path: "web/metatrader5",
+      //   element: <WebMetaTrader4 />,
+      // },
       {
         path: "market-updates",
         element: <MarketUpdates />,

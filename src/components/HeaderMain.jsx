@@ -101,11 +101,16 @@ function HeaderMain() {
   return (
     <header
       id="main-navbar"
-      className={`fixed items-center left-0 w-full z-40 bg-[#0b132e]/50 backdrop-blur-md text-white shadow-md transition-all duration-300 ${
+      className={`fixed left-0 w-full z-40 text-white shadow-md transition-all duration-300 ${
         scrolled ? "top-0" : "top-20 sm:top-14 md:top-12"
       }`}
     >
-      <div className="xl:container mx-auto flex items-center justify-between px-6">
+      {/* Blur on a non-interactive layer — backdrop-filter on the fixed header itself can steal taps on mobile Safari */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[#0b132e]/50 backdrop-blur-md pointer-events-none"
+      />
+      <div className="relative xl:container mx-auto flex items-center justify-between px-6">
         {/* Logo */}
         <Link to="/">
           <div className="flex items-center space-x-2 py-6 padding-4k">
@@ -171,17 +176,19 @@ function HeaderMain() {
         </div>
         {/* Mobile Menu Icon */}
         <div className="lg:hidden">
-          {menuOpen ? (
-            <FaTimes
-              className="text-2xl cursor-pointer"
-              onClick={() => setMenuOpen(false)}
-            />
-          ) : (
-            <FaBars
-              className="text-2xl cursor-pointer"
-              onClick={() => setMenuOpen(true)}
-            />
-          )}
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            className="p-2 -mr-2 cursor-pointer"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? (
+              <FaTimes className="text-2xl" />
+            ) : (
+              <FaBars className="text-2xl" />
+            )}
+          </button>
         </div>
       </div>
       {/* Mobile Menu */}
@@ -230,15 +237,19 @@ function HeaderMain() {
             ))}
           </nav>
           <div className="mt-4 flex flex-col space-y-3">
-            <button className="border border-white px-4 py-2 rounded-md hover:bg-white hover:text-black transition">
-              <Link to="#" onClick={(e) => handleLinkClick(e, true)}>
-                Log in
-              </Link>
+            <button
+              type="button"
+              onClick={(e) => handleLinkClick(e, true)}
+              className="border border-white px-4 py-2 rounded-md hover:bg-white hover:text-black transition cursor-pointer"
+            >
+              Log in
             </button>
-            <button className="bg-white text-black px-4 py-2 rounded-md hover:bg-gray-200 transition">
-              <Link to="#" onClick={(e) => handleLinkClick(e, false)}>
-                Create Account
-              </Link>
+            <button
+              type="button"
+              onClick={(e) => handleLinkClick(e, false)}
+              className="bg-white text-black px-4 py-2 rounded-md hover:bg-gray-200 transition cursor-pointer"
+            >
+              Create Account
             </button>
           </div>
         </div>

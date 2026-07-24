@@ -47,7 +47,7 @@ const PriceTicker = () => {
   }, []);
 
   return (
-    <div className="relative sm:h-[45px] overflow-hidden">
+    <div className="relative h-[46px] overflow-hidden">
       <div className="tradingview-widget-container h-full">
         <div className="tradingview-widget-container__widget h-full"></div>
         <div className="tradingview-widget-copyright hidden">

@@ -647,7 +647,7 @@ function Landing() {
         </defs>
       </svg>
 
-      <div className="max-h-screen bg-[#0A0F2C]">
+      <div className="max-h-screen overflow-hidden bg-[#0A0F2C]">
         {/* <PriceTicker /> */}
 
         {/* Header */}
@@ -656,7 +656,7 @@ function Landing() {
         </div>
 
         <div
-          className="relative pt-20 will-change-transform"
+          className="relative pt-20 will-change-transform pointer-events-none"
           style={{
             transform: `translateY(${parallaxY}px)`,
           }}
@@ -669,7 +669,9 @@ function Landing() {
             timeRange={timeRange}
             positionsRef={positionsRef}
           /> */}
-          <HeroSection />
+          <div className="pointer-events-auto">
+            <HeroSection />
+          </div>
         </div>
       </div>
 

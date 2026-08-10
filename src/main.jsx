@@ -1,292 +1,91 @@
-import { lazy } from "react";
+import React from "react";
 import ReactDOM from "react-dom/client";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import "./index.css";
-import Root from "./layouts/Root.jsx";
-import RootNoTicker from "./layouts/RootNoTicker.jsx";
-import ErrorPage from "./error-page.jsx";
-import { Toaster } from "react-hot-toast";
-
-const Landing = lazy(() => import("./pages/Landing.jsx"));
-const PricingModel = lazy(() => import("./pages/PricingModel.jsx"));
-const AccountComparison = lazy(() => import("./pages/AccountComparison.jsx"));
-const Currencies = lazy(() => import("./pages/Currencies.jsx"));
-const Metals = lazy(() => import("./pages/Metals.jsx"));
-const Energy = lazy(() => import("./pages/Energy.jsx"));
-const Indices = lazy(() => import("./pages/Indices.jsx"));
-const CFD = lazy(() => import("./pages/CFD.jsx"));
-const AboutFastone = lazy(() => import("./pages/AboutFastone.jsx"));
-const Regulations = lazy(() => import("./pages/Regulations.jsx"));
-const KycAml = lazy(() => import("./pages/KycAml.jsx"));
-const ContactUs = lazy(() => import("./pages/ContactUs.jsx"));
-const WhyChooseUS = lazy(() => import("./pages/WhyChooseUS.jsx"));
-const IntroducingBroker = lazy(() => import("./pages/IntroducingBroker.jsx"));
-const DesktopMetaTrader4 = lazy(() => import("./pages/DesktopMetaTrader4.jsx"));
-const DesktopMetaTrader5 = lazy(() => import("./pages/DesktopMetaTrader5.jsx"));
-const MobileMetaTrader4 = lazy(() => import("./pages/MobileMetaTrader4.jsx"));
-const MobileMetaTrader5 = lazy(() => import("./pages/MobileMetaTrader5.jsx"));
-const WebMetaTrader4 = lazy(() => import("./pages/WebMetaTrader4.jsx"));
-const MetaTrader4 = lazy(() => import("./pages/MetaTrader4.jsx"));
-const MetaTrader5 = lazy(() => import("./pages/MetaTrader5.jsx"));
-const MarketUpdates = lazy(() => import("./pages/MarketUpdates.jsx"));
-const Complaints = lazy(() => import("./pages/Complaints.jsx"));
-const Legal = lazy(() => import("./pages/Legal.jsx"));
-const DataProtection = lazy(() => import("./pages/DataProtection.jsx"));
-const Faqs = lazy(() => import("./pages/Faqs.jsx"));
-const DepositsWithdrawls = lazy(() => import("./pages/DepositsWithdrawls.jsx"));
-const RiskWarning = lazy(() => import("./pages/RiskWarning.jsx"));
-const SecurityAndPrivacyPolicy = lazy(
-  () => import("./pages/SecurityAndPrivacyPolicy.jsx"),
-);
-const AdditionalRiskDisclosure = lazy(
-  () => import("./pages/AdditionalRiskDisclosure.jsx"),
-);
-const RegulatoryDisclaimers = lazy(
-  () => import("./pages/RegulatoryDisclaimers.jsx"),
-);
-const LegalTerms = lazy(() => import("./pages/LegalTerms.jsx"));
-const AppComingSoon = lazy(() => import("./pages/AppComingSoon.jsx"));
-const Insights = lazy(() => import("./pages/Insights.jsx"));
-const Events = lazy(() => import("./pages/Events.jsx"));
-const DepositFund = lazy(() => import("./pages/DepositFund.jsx"));
-const PaymentConfirmation = lazy(
-  () => import("./pages/PaymentConfirmation.jsx"),
-);
-const CheesePayPaymentConfirmation = lazy(
-  () => import("./pages/CheesePayPaymentConfirmation.jsx"),
-);
-const UpdateNewsButton = lazy(
-  () => import("./components/UpdateNewsButton.jsx"),
-);
-const CheeseepayWithdrawal = lazy(
-  () => import("./pages/DepositsWithdrawl.jsx"),
-);
-const Education = lazy(() => import("./pages/Education.jsx"));
-const Trading101 = lazy(() => import("./pages/Trading101.jsx"));
-const RiskGuide = lazy(() => import("./pages/RiskGuide.jsx"));
-const TradingPsychology = lazy(() => import("./pages/TradingPsychology.jsx"));
-const TradingStrategies101 = lazy(
-  () => import("./pages/TradingStrategies101.jsx"),
-);
-const PositionTrading = lazy(() => import("./pages/PositionTrading.jsx"));
-const TrendTrading = lazy(() => import("./pages/TrendTrading.jsx"));
-const Journey = lazy(() => import("./pages/Journey.jsx"));
+import { createBrowserRouter, RouterProvider, Navigate, useParams } from "react-router-dom";
+import "./styles/global.css";
+import Layout from "./components/Layout";
+import Home from "./pages/Home";
+import Accounts from "./pages/Accounts";
+import Pricing from "./pages/Pricing";
+import Deposits from "./pages/Deposits";
+import MarketPage from "./pages/MarketPage";
+import PlatformPage from "./pages/PlatformPage";
+import About from "./pages/About";
+import WhyFastone from "./pages/WhyFastone";
+import Regulation from "./pages/Regulation";
+import Journey from "./pages/Journey";
+import Contact from "./pages/Contact";
+import Partners from "./pages/Partners";
+import Faqs from "./pages/Faqs";
+import Education from "./pages/Education";
+import EducationArticle from "./pages/EducationArticle";
+import Legal from "./pages/Legal";
+import LegalDoc from "./pages/LegalDoc";
+import Complaints from "./pages/Complaints";
+import NotFound from "./pages/NotFound";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Root />,
-    errorElement: <ErrorPage />,
+    element: <Layout />,
     children: [
-      {
-        index: true,
-        element: <Landing />,
-      },
-      {
-        path: "deposit-fund",
-        element: <DepositFund />,
-      },
-      {
-        path: "cheese-pay-payment-confirmation",
-        element: <CheesePayPaymentConfirmation />,
-      },
-      {
-        path: "payment-confirmation",
-        element: <PaymentConfirmation />,
-      },
-      {
-        path: "withdraw",
-        element: <CheeseepayWithdrawal />,
-      },
-      {
-        path: "pricing-model",
-        element: <PricingModel />,
-      },
-      {
-        path: "account-comparison",
-        element: <AccountComparison />,
-      },
-      {
-        path: "metals",
-        element: <Metals />,
-      },
-      {
-        path: "energy",
-        element: <Energy />,
-      },
-      {
-        path: "indices",
-        element: <Indices />,
-      },
-      {
-        path: "cfd",
-        element: <CFD />,
-      },
-      {
-        path: "about",
-        element: <AboutFastone />,
-      },
-      {
-        path: "why-choose-us",
-        element: <WhyChooseUS />,
-      },
-      {
-        path: "contact",
-        element: <ContactUs />,
-      },
-      {
-        path: "regulation",
-        element: <Regulations />,
-      },
-      {
-        path: "kyc-aml",
-        element: <KycAml />,
-      },
-      {
-        path: "legal",
-        element: <Legal />,
-      },
-      {
-        path: "legal/risk-warning",
-        element: <RiskWarning />,
-      },
-      {
-        path: "legal/security-statement-and-privacy-policy",
-        element: <SecurityAndPrivacyPolicy />,
-      },
-      {
-        path: "legal/additional-risk-disclosure",
-        element: <AdditionalRiskDisclosure />,
-      },
-      {
-        path: "legal/regulatory-disclaimers",
-        element: <RegulatoryDisclaimers />,
-      },
-      {
-        path: "legal/terms-and-conditions",
-        element: <LegalTerms />,
-      },
-      {
-        path: "data-protection",
-        element: <DataProtection />,
-      },
-      {
-        path: "complaints",
-        element: <Complaints />,
-      },
-      {
-        path: "introducing-broker",
-        element: <IntroducingBroker />,
-      },
-      // {
-      //   path: "desktop/metatrader4",
-      //   element: <DesktopMetaTrader4 />,
-      // },
-      // {
-      //   path: "metatrader4",
-      //   element: <MetaTrader4 />,
-      // },
-      // { path: "metatrader5", element: <MetaTrader5 /> },
-      // {
-      //   path: "desktop/metatrader5",
-      //   element: <DesktopMetaTrader5 />,
-      // },
-      // {
-      //   path: "mobile/metatrader4",
-      //   element: <MobileMetaTrader4 />,
-      // },
-      // {
-      //   path: "mobile/metatrader5",
-      //   element: <MobileMetaTrader5 />,
-      // },
-      // {
-      //   path: "web/metatrader4",
-      //   element: <WebMetaTrader4 />,
-      // },
-      // {
-      //   path: "web/metatrader5",
-      //   element: <WebMetaTrader4 />,
-      // },
-      {
-        path: "market-updates",
-        element: <MarketUpdates />,
-      },
-      {
-        path: "events-webinars",
-        element: <Events />,
-      },
-      {
-        path: "update-news-manually",
-        element: <UpdateNewsButton />,
-      },
-      {
-        path: "faqs",
-        element: <Faqs />,
-      },
-      {
-        path: "deposits-and-withdrawls",
-        element: <DepositsWithdrawls />,
-      },
-      {
-        path: "app-coming-soon",
-        element: <AppComingSoon />,
-      },
-      {
-        path: "insights",
-        element: <Insights />,
-      },
-      {
-        path: "education-hub",
-        element: <Education />,
-      },
-      {
-        path: "education-hub/trading-101",
-        element: <Trading101 />,
-      },
-      {
-        path: "education-hub/risk-guide",
-        element: <RiskGuide />,
-      },
-      {
-        path: "education-hub/trading-psychology",
-        element: <TradingPsychology />,
-      },
-      {
-        path: "education-hub/trading-strategies-101",
-        element: <TradingStrategies101 />,
-      },
-      {
-        path: "education-hub/position-trading",
-        element: <PositionTrading />,
-      },
-      {
-        path: "education-hub/trend-trading",
-        element: <TrendTrading />,
-      },
-      {
-        path: "journey",
-        element: <Journey />,
-      },
-    ],
-  },
-  {
-    path: "/currencies",
-    element: <RootNoTicker />,
-    errorElement: <ErrorPage />,
-    children: [
-      {
-        index: true,
-        element: <Currencies />,
-      },
+      { index: true, element: <Home /> },
+      { path: "trading/accounts", element: <Accounts /> },
+      { path: "trading/pricing", element: <Pricing /> },
+      { path: "trading/deposits-withdrawals", element: <Deposits /> },
+      { path: "markets/:market", element: <MarketPage /> },
+      { path: "platforms/:platform", element: <PlatformPage /> },
+      { path: "company/about", element: <About /> },
+      { path: "company/why-fastone", element: <WhyFastone /> },
+      { path: "company/regulation", element: <Regulation /> },
+      { path: "company/journey", element: <Journey /> },
+      { path: "contact", element: <Contact /> },
+      { path: "partners", element: <Partners /> },
+      { path: "faqs", element: <Faqs /> },
+      { path: "education", element: <Education /> },
+      { path: "education/:slug", element: <EducationArticle /> },
+      { path: "legal", element: <Legal /> },
+      { path: "legal/:slug", element: <LegalDoc /> },
+      { path: "complaints", element: <Complaints /> },
+
+      // Redirects from old site URLs
+      { path: "account-comparison", element: <Navigate to="/trading/accounts" replace /> },
+      { path: "pricing-model", element: <Navigate to="/trading/pricing" replace /> },
+      { path: "deposits-and-withdrawls", element: <Navigate to="/trading/deposits-withdrawals" replace /> },
+      { path: "currencies", element: <Navigate to="/markets/currencies" replace /> },
+      { path: "metals", element: <Navigate to="/markets/metals" replace /> },
+      { path: "energy", element: <Navigate to="/markets/energy" replace /> },
+      { path: "indices", element: <Navigate to="/markets/indices" replace /> },
+      { path: "cfd", element: <Navigate to="/markets/futures" replace /> },
+      { path: "markets/cfd", element: <Navigate to="/markets/futures" replace /> },
+      { path: "about", element: <Navigate to="/company/about" replace /> },
+      { path: "why-choose-us", element: <Navigate to="/company/why-fastone" replace /> },
+      { path: "regulation", element: <Navigate to="/company/regulation" replace /> },
+      { path: "journey", element: <Navigate to="/company/journey" replace /> },
+      { path: "introducing-broker", element: <Navigate to="/partners" replace /> },
+      { path: "education-hub", element: <Navigate to="/education" replace /> },
+      { path: "education-hub/:slug", element: <EducationHubRedirect /> },
+      { path: "kyc-aml", element: <Navigate to="/legal/kyc-aml" replace /> },
+      { path: "data-protection", element: <Navigate to="/legal/data-protection" replace /> },
+      { path: "desktop/metatrader4", element: <Navigate to="/platforms/metatrader-4" replace /> },
+      { path: "desktop/metatrader5", element: <Navigate to="/platforms/metatrader-5" replace /> },
+      { path: "mobile/metatrader4", element: <Navigate to="/platforms/metatrader-4" replace /> },
+      { path: "mobile/metatrader5", element: <Navigate to="/platforms/metatrader-5" replace /> },
+      { path: "web/metatrader4", element: <Navigate to="/platforms/metatrader-4" replace /> },
+      { path: "web/metatrader5", element: <Navigate to="/platforms/metatrader-5" replace /> },
+
+      { path: "*", element: <NotFound /> },
     ],
   },
 ]);
 
+// /education-hub/<article> → /education/<article>
+function EducationHubRedirect() {
+  const { slug } = useParams();
+  return <Navigate to={`/education/${slug}`} replace />;
+}
+
 ReactDOM.createRoot(document.getElementById("root")).render(
-  // <React.StrictMode>
-  <>
-    <Toaster position="bottom-center" />
+  <React.StrictMode>
     <RouterProvider router={router} />
-  </>,
-  // </React.StrictMode>
+  </React.StrictMode>
 );

@@ -1,215 +1,86 @@
-import Header from "../components/Header";
-import ComplaintsForm from "../components/ComplaintsForm";
-import TitleArea from "../components/TitleArea";
-import InstantAccount from "../components/InstantAccount";
-import { useInView } from "react-intersection-observer";
-import ContactFormAnimation from "../assets/ContactHeroAnimation.json";
-import Lottie from "lottie-react";
+import PageHero from "../components/PageHero";
+import CtaBand from "../components/CtaBand";
 
-function Complaints() {
-  const { ref: ref, inView: inView } = useInView({
-    triggerOnce: false, // play once
-    threshold: 0.5, // 50% of element should be visible
-  });
-  const breadcrumbPaths = [
-    { name: "Home", href: "/" },
-    { name: "Company", href: "" },
-    { name: "Complaints" },
-  ];
+const steps = [
+  {
+    title: "1. Contact us",
+    text: "Raise your complaint with our support team by email or phone. Include your account number, the date of the issue, and a clear description of what happened.",
+  },
+  {
+    title: "2. Acknowledgement",
+    text: "We will acknowledge your complaint promptly and investigate it fairly, in accordance with our regulatory obligations as a CMA-regulated broker.",
+  },
+  {
+    title: "3. Resolution",
+    text: "We aim to resolve complaints as quickly as possible and will keep you informed of progress and the outcome of our investigation.",
+  },
+];
 
-  const contactdetail = [
-    {
-      title: "Address Information",
-      description:
-        "The Cubicle, Suite 110 , 35-37, Royal Road, Phoenix, Republic of  Mauritius.",
-      imagepath: "/images/contactus/addr.png.png",
-      social: false,
-    },
-    {
-      title: "Mail and Phone Number",
-      description:
-        "Email: support@fogm.com\nPhone: +230 698 3426",
-      imagepath: "/images/contactus/contact-mail.png.png",
-      social: false,
-    },
-    {
-      title: "Stay in Touch",
-      description: "",
-      imagepath: "/images/contactus/share.png.png",
-      social: true,
-    },
-  ];
-
-  function ContactusDetails({ title, description, imagepath, social }) {
-    return (
-      <div
-        className={`flex-1 flex flex-col justify-center items-center p-2 lg:p-6 ${
-          !social && "md:border-r-1"
-        } border-[#ccc] `}
-      >
-        {imagepath && (
-          <div>
-            <img src={imagepath} alt="address icon" className="h-10 mb-2" />
-          </div>
-        )}
-        {title && (
-          <h3 className="font-medium text-[#FFFFFF] text-sm lg:text-lg mb-2">
-            {title}
-          </h3>
-        )}
-        {description && (
-          <p className="text-center text-[#fff] text-xs lg:text-sm whitespace-pre-line">
-            {description}
-          </p>
-        )}
-
-        {social && (
-          <div className="flex justify-center items-center gap-2 md:gap-4 text-white text-lg">
-            <a
-              href="https://www.instagram.com/fastone_global/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="./images/contactus/instagram.png"
-                alt="Instagram"
-                className="hover:brightness-125 h-10  transition"
-              />
-            </a>
-            <a
-              href="https://www.facebook.com/FastoneMarkets"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="./images/contactus/f1fb3.png"
-                alt="Facebook"
-                className="hover:brightness-125 h-10  transition"
-              />
-            </a>
-            <a
-              href="https://x.com/Fastone_Markets"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="./images/contactus/X.png"
-                alt="Twitter"
-                className="hover:brightness-125 h-8  transition"
-              />
-            </a>
-            <a
-              href="https://www.linkedin.com/company/vibhs-financials-ltd-mauritius"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="./images/contactus/linkedin.png"
-                alt="LinkedIn"
-                className="hover:brightness-125 h-8  transition"
-              />
-            </a>
-          </div>
-        )}
-      </div>
-    );
-  }
-
+export default function Complaints() {
   return (
-    <div className="bg-[#030B20]">
-      <img
-        src="/images/bg-shadow.png"
-        alt=""
-        className="absolute top-0 w-full left-0 object-cover"
+    <>
+      <PageHero
+        crumbs={[{ name: "Company" }, { name: "Complaints" }]}
+        title="Complaints"
+        description="If you are unhappy with any aspect of our service, we want to hear about it. Complaints are handled promptly, fairly and in accordance with our regulatory obligations."
       />
-      <Header />
-      <div className="pt-6 lg:pt-0 lg:py-6 md:py-10">
-        <div className="max-w-7xl mx-auto text-center lg:py-10 ">
-          <TitleArea title="Complaints" breadcrumbPaths={breadcrumbPaths} />
-        </div>
-      </div>
 
-      <div className="flex justify-center items-center relative z-10" ref={ref}>
-        <div className="  ">
-          {inView ? (
-            <div className="relative">
-              <Lottie animationData={ContactFormAnimation} loop={false} />
-              <p
-                onClick={() => {
-                  const address =
-                    "The Cubicle, Suite 110, 35-37, Royal Road, Phoenix, Republic of Mauritius";
-                  const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    address
-                  )}`;
-                  window.open(url, "_blank", "noopener,noreferrer");
-                }}
-                className="hidden absolute top-12 left-[34%] rounded-full p-9 sm:block cursor-pointer hover:bg-white/10"
-              ></p>
-              <p
-                onClick={() => window.open("tel:+2306983426")}
-                className="hidden absolute top-12 left-[47%] rounded-full p-9 sm:block cursor-pointer hover:bg-white/10"
-              ></p>
-              <a
-                href="mailto:support@fogm.com"
-                className="hidden absolute top-12 left-[60%] rounded-full p-9 sm:block cursor-pointer hover:bg-white/10"
-              ></a>
-
-              <p
-                onClick={() => {
-                  const address =
-                    "The Cubicle, Suite 110, 35-37, Royal Road, Phoenix, Republic of Mauritius";
-                  const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                    address
-                  )}`;
-                  window.open(url, "_blank", "noopener,noreferrer");
-                }}
-                className="block absolute top-5 left-[33%] rounded-full p-5 sm:hidden cursor-pointer hover:bg-white/10"
-              ></p>
-              <p
-                onClick={() => window.open("tel:+2306983426")}
-                className="block absolute top-5 left-[46%] rounded-full p-5 sm:hidden cursor-pointer hover:bg-white/10"
-              ></p>
-              <a
-                href="mailto:support@fogm.com"
-                className="block absolute top-5 left-[59%] rounded-full p-5 sm:hidden cursor-pointer hover:bg-white/10"
-              ></a>
-            </div>
-          ) : (
-            <div className="">
-              {" "}
-              <img src="/images/contactHero.png" alt="form image" />
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div className="container mx-auto relative">
-        <div className="flex flex-col justify-between items-center gap-4 py-6">
-          <div>
-            <h3 className="font-bold text-[#FFFFFF]  text-lg lg:text-2xl">
-              FOGM Limited (Mauritius)
-            </h3>
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">How it works</span>
+            <h2>Our complaints process</h2>
           </div>
-          <div className="grid grid-cols-1 md:flex md:justify-between items-center border-1 border-[#CCCCCC] rounded-xl">
-            {contactdetail.map((detail) => (
-              <ContactusDetails
-                title={detail.title}
-                description={detail.description}
-                imagepath={detail.imagepath}
-                social={detail.social}
-              />
+          <div className="feature-grid">
+            {steps.map((s) => (
+              <div key={s.title} className="feature-card">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="container mx-auto relative">
-        <ComplaintsForm />
-      </div>
+      <section className="section section--soft">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">FastOne Global Markets LLC (Dubai, UAE)</span>
+            <h2>Where to send your complaint</h2>
+          </div>
+          <div className="contact-grid" style={{ maxWidth: 900, marginInline: "auto" }}>
+            <div className="contact-card">
+              <h3>Email</h3>
+              <p>
+                <a href="mailto:support@fastoneglobalmarkets.com">support@fastoneglobalmarkets.com</a>
+              </p>
+              <p>Mark the subject line "Complaint" so we can prioritise it.</p>
+            </div>
+            <div className="contact-card">
+              <h3>Phone</h3>
+              <p>
+                <a href="tel:+971521651531">+971 52 165 1531</a>
+              </p>
+              <p>Support is available 24 hours, Monday to Friday.</p>
+            </div>
+            <div className="contact-card">
+              <h3>Registered office</h3>
+              <p>
+                Office #4, Clover Bay, Burj Khalifa Street,
+                <br />
+                Dubai, United Arab Emirates
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <InstantAccount />
-    </div>
+      <CtaBand
+        title="Prefer to talk it through first?"
+        text="Our support team can often resolve issues on the spot."
+        buttonText="Contact Us"
+        buttonHref="/contact"
+      />
+    </>
   );
 }
-
-export default Complaints;

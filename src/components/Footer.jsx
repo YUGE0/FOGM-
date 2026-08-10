@@ -1,386 +1,168 @@
-import { useState } from "react";
-import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
-import { supabase } from "../services/supabase";
-export const Footer = () => {
+import Logo from "./Logo";
+import { REGISTER_URL } from "../data/site";
+
+const socials = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/FastoneMarkets",
+    path: "M12 2C6.5 2 2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12c0-5.5-4.5-10-10-10z",
+  },
+  {
+    name: "X (Twitter)",
+    href: "https://x.com/Fastone_Markets",
+    path: "M22.23 5.924c-.736.326-1.527.547-2.357.646.847-.508 1.498-1.312 1.804-2.27-.793.47-1.671.812-2.606.996C18.324 4.498 17.257 4 16.077 4c-2.266 0-4.103 1.837-4.103 4.103 0 .322.036.635.106.935C8.67 8.867 5.647 7.234 3.623 4.751c-.353.606-.556 1.311-.556 2.063 0 1.424.724 2.679 1.825 3.415-.673-.021-1.305-.206-1.859-.513v.052c0 1.988 1.414 3.647 3.292 4.023-.344.094-.707.144-1.081.144-.264 0-.521-.026-.772-.074.522 1.63 2.038 2.816 3.833 2.85-1.404 1.1-3.174 1.756-5.096 1.756-.331 0-.658-.019-.979-.057 1.816 1.164 3.973 1.843 6.29 1.843 7.547 0 11.675-6.252 11.675-11.675 0-.178-.004-.355-.012-.531.802-.578 1.497-1.301 2.047-2.124z",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/fastone_global/",
+    path: "M12 4.622c2.403 0 2.688.009 3.637.052.877.04 1.354.187 1.671.31.42.163.72.358 1.035.673.315.315.51.615.673 1.035.123.317.27.794.31 1.671.043.949.052 1.234.052 3.637s-.009 2.688-.052 3.637c-.04.877-.187 1.354-.31 1.671-.163.42-.358.72-.673 1.035-.315.315-.615.51-1.035.673-.317.123-.794.27-1.671.31-.949.043-1.233.052-3.637.052s-2.688-.009-3.637-.052c-.877-.04-1.354-.187-1.671-.31-.42-.163-.72-.358-1.035-.673-.315-.315-.51-.615-.673-1.035-.123-.317-.27-.794-.31-1.671C4.631 14.688 4.622 14.403 4.622 12s.009-2.688.052-3.637c.04-.877.187-1.354.31-1.671.163-.42.358-.72.673-1.035.315-.315.615-.51 1.035-.673.317-.123.794-.27 1.671-.31.949-.043 1.234-.052 3.637-.052M12 3C9.556 3 9.249 3.01 8.289 3.054c-.958.044-1.612.196-2.184.418-.592.23-1.094.538-1.594 1.039-.5.5-.808 1.002-1.038 1.594-.222.572-.375 1.226-.418 2.184C3.01 9.249 3 9.556 3 12c0 2.444.01 2.751.054 3.711.044.958.196 1.612.418 2.185.23.592.538 1.094 1.038 1.594.5.5 1.002.808 1.594 1.038.572.222 1.227.375 2.185.418C9.249 20.99 9.556 21 12 21s2.751-.01 3.711-.054c.958-.044 1.612-.196 2.185-.418.592-.23 1.094-.538 1.594-1.038.5-.5.808-1.002 1.038-1.594.222-.572.375-1.227.418-2.185C20.99 14.751 21 14.444 21 12s-.01-2.751-.054-3.711c-.044-.958-.196-1.612-.418-2.185-.23-.592-.538-1.094-1.038-1.594-.5-.5-1.002-.808-1.594-1.038-.572-.222-1.227-.375-2.185-.418C14.751 3.01 14.444 3 12 3zm0 4.378c-2.552 0-4.622 2.069-4.622 4.622S9.448 16.622 12 16.622s4.622-2.069 4.622-4.622S14.552 7.378 12 7.378zM12 15c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3zm4.804-8.884c-.596 0-1.08.484-1.08 1.08s.484 1.08 1.08 1.08c.596 0 1.08-.484 1.08-1.08s-.483-1.08-1.08-1.08z",
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/vibhs-financials-ltd-mauritius",
+    path: "M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z",
+  },
+];
+
+export default function Footer() {
   return (
-    <>
-      <footer className="bg-[#030B20] !pb-5">
-        <section>
-          <div className="container mx-auto text-[#B2B2B2] [&_h2]:text-[#FFFFFF]">
-            <div className="mb-4">
-              <SubscribeBanner />
-            </div>
-            <div className="grid grid-cols-1 gap-4 lg:gap-0 sm:grid-cols-2 lg:flex lg:justify-between [&_h2]:font-bold [&_h2]:text-2xl [&_li]:hover:bg-gradient-to-r [&_li]:hover:from-[#4575FF] [&_li]:hover:to-[#92AEFF] [&_li]:hover:text-transparent [&_li]:hover:bg-clip-text [&_li]:hover:scale-103 [&_li]:transition-all [&_li]:duration-500 [&_li]:ease-in-out [&_ul]:space-y-1.5">
-              <div className="">
-                <div className="footer-menu-title">
-                  <h2>Compare</h2>
-                  <p>Trade with FOGM</p>
-                </div>
-                <ul>
-                  <li>
-                    <Link to="/pricing-model">Trading Costs</Link>
-                  </li>
-                  <li>
-                    <Link to="/account-comparison">Accounts</Link>
-                  </li>
+    <footer className="site-footer">
+      <div className="container">
+        <div className="site-footer__top">
+          <div>
+            <h2>Markets move fast. So should you.</h2>
+            <p>Open a live account in minutes — or practice first with a free demo.</p>
+          </div>
+          <a href={REGISTER_URL} className="btn btn--primary">
+            Start Trading
+          </a>
+        </div>
 
-                  <li>
-                    <Link to="/deposits-and-withdrawls">
-                      Deposits and Withdrawals
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="/about">About us</Link>
-                  </li>
-                  <li>
-                    <Link to="/introducing-broker">Partner with FOGM</Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="">
-                <div className="footer-menu-title">
-                  <h2>Trading</h2>
-                  <p>Market & Tools</p>
-                </div>
-                <ul>
-                  <li>
-                    <Link to="/currencies">Trading Currencies CFDs</Link>
-                  </li>
-                  <li>
-                    <Link to="/metals">Trading Metal CFDs</Link>
-                  </li>
-
-                  <li>
-                    <Link to="/energy">Trading Energy CFDs</Link>
-                  </li>
-                  <li>
-                    <Link to="/indices">Trading Index CFDs</Link>
-                  </li>
-                  <li>
-                    <Link to="/cfd">Trading CFD</Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="">
-                <div className="footer-menu-title">
-                  <h2>Insights</h2>
-                  <p>Educational Materials</p>
-                </div>
-                <ul>
-                  <li>
-                    <Link to="/events-webinars">Events & Webinars</Link>
-                  </li>
-                  <li>
-                    <Link to="/market-updates">News & Media</Link>
-                  </li>
-                </ul>
-                {/* <div className="footer-menu-title">
-                  <p>Trader Tools</p>
-                </div>
-                <ul>
-                  <li>
-                    <Link to="/metatrader4"> MetaTrader 4</Link>
-                  </li>
-                  <li>
-                    <Link to="/metatrader5">MetaTrader 5</Link>
-                  </li>
-                </ul> */}
-              </div>
-              <div className="">
-                <div className="footer-menu-title">
-                  <h2>More</h2>
-                  <p>Legal Information</p>
-                </div>
-                <ul>
-                  <li>
-                    <Link to="/contact">Talk to us</Link>
-                  </li>
-                  <li>
-                    <Link to="/faqs">FAQs</Link>
-                  </li>
-                  <li>
-                    <Link to="/legal">Legal Documents & Disclosures</Link>
-                    {/* <a href="/docs/fastone-client-agreement.pdf">
-                      Legal Documents & Disclosures
-                    </a> */}
-                  </li>
-                  <li>
-                    <Link to="/education-hub">Education</Link>
-                  </li>
-                </ul>
-                <div className="border-b-1 border-b-[#adadad] border-dashed pb-1 lg:mt-3">
-                  {/* <h2>Follow Us</h2> */}
-                  <p>Social Media</p>
-                </div>
-                <div className="mt-3">
-                  <div className="footer-social ">
-                    <ul className="flex">
-                      <li className="relative group">
-                        <a
-                          href="https://www.facebook.com/fastone.official/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <svg
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            version="1.1"
-                            xmlns="http://www.w3.org/2000/svg"
-                            aria-hidden="true"
-                            focusable="false"
-                            className="social-icon hover:scale-105"
-                          >
-                            <defs>
-                              <linearGradient
-                                id="socialGradient"
-                                x1="0%"
-                                y1="0%"
-                                x2="100%"
-                                y2="100%"
-                              >
-                                <stop offset="0%" stopColor="#4575FF" />
-                                <stop offset="100%" stopColor="#92AEFF" />
-                              </linearGradient>
-                            </defs>
-                            <path d="M12 2C6.5 2 2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12c0-5.5-4.5-10-10-10z"></path>
-                          </svg>
-                        </a>
-                      </li>
-                      <li className="relative group">
-                        <a
-                          href="https://www.instagram.com/fastone_global/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <svg
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            version="1.1"
-                            xmlns="http://www.w3.org/2000/svg"
-                            aria-hidden="true"
-                            focusable="false"
-                            className="social-icon hover:scale-105"
-                          >
-                            <defs>
-                              <linearGradient
-                                id="socialGradient"
-                                x1="0%"
-                                y1="0%"
-                                x2="100%"
-                                y2="100%"
-                              >
-                                <stop offset="0%" stopColor="#4575FF" />
-                                <stop offset="100%" stopColor="#92AEFF" />
-                              </linearGradient>
-                            </defs>
-                            <path d="M12,4.622c2.403,0,2.688,0.009,3.637,0.052c0.877,0.04,1.354,0.187,1.671,0.31c0.42,0.163,0.72,0.358,1.035,0.673 c0.315,0.315,0.51,0.615,0.673,1.035c0.123,0.317,0.27,0.794,0.31,1.671c0.043,0.949,0.052,1.234,0.052,3.637 s-0.009,2.688-0.052,3.637c-0.04,0.877-0.187,1.354-0.31,1.671c-0.163,0.42-0.358,0.72-0.673,1.035 c-0.315,0.315-0.615,0.51-1.035,0.673c-0.317,0.123-0.794,0.27-1.671,0.31c-0.949,0.043-1.233,0.052-3.637,0.052 s-2.688-0.009-3.637-0.052c-0.877-0.04-1.354-0.187-1.671-0.31c-0.42-0.163-0.72-0.358-1.035-0.673 c-0.315-0.315-0.51-0.615-0.673-1.035c-0.123-0.317-0.27-0.794-0.31-1.671C4.631,14.688,4.622,14.403,4.622,12 s0.009-2.688,0.052-3.637c0.04-0.877,0.187-1.354,0.31-1.671c0.163-0.42,0.358-0.72,0.673-1.035 c0.315-0.315,0.615-0.51,1.035-0.673c0.317-0.123,0.794-0.27,1.671-0.31C9.312,4.631,9.597,4.622,12,4.622 M12,3 C9.556,3,9.249,3.01,8.289,3.054C7.331,3.098,6.677,3.25,6.105,3.472C5.513,3.702,5.011,4.01,4.511,4.511 c-0.5,0.5-0.808,1.002-1.038,1.594C3.25,6.677,3.098,7.331,3.054,8.289C3.01,9.249,3,9.556,3,12c0,2.444,0.01,2.751,0.054,3.711 c0.044,0.958,0.196,1.612,0.418,2.185c0.23,0.592,0.538,1.094,1.038,1.594c0.5,0.5,1.002,0.808,1.594,1.038 c0.572,0.222,1.227,0.375,2.185,0.418C9.249,20.99,9.556,21,12,21s2.751-0.01,3.711-0.054c0.958-0.044,1.612-0.196,2.185-0.418 c0.592-0.23,1.094-0.538,1.594-1.038c0.5-0.5,0.808-1.002,1.038-1.594c0.222-0.572,0.375-1.227,0.418-2.185 C20.99,14.751,21,14.444,21,12s-0.01-2.751-0.054-3.711c-0.044-0.958-0.196-1.612-0.418-2.185c-0.23-0.592-0.538-1.094-1.038-1.594 c-0.5-0.5-1.002-0.808-1.594-1.038c-0.572-0.222-1.227-0.375-2.185-0.418C14.751,3.01,14.444,3,12,3L12,3z M12,7.378 c-2.552,0-4.622,2.069-4.622,4.622S9.448,16.622,12,16.622s4.622-2.069,4.622-4.622S14.552,7.378,12,7.378z M12,15 c-1.657,0-3-1.343-3-3s1.343-3,3-3s3,1.343,3,3S13.657,15,12,15z M16.804,6.116c-0.596,0-1.08,0.484-1.08,1.08 s0.484,1.08,1.08,1.08c0.596,0,1.08-0.484,1.08-1.08S17.401,6.116,16.804,6.116z"></path>
-                          </svg>
-                        </a>
-                      </li>
-                      <li className="relative group">
-                        <a
-                          href="https://twitter.com/fastone_global"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <svg
-                            width="104"
-                            height="104"
-                            viewBox="0 0 104 104"
-                            version="1.1"
-                            xmlns="http://www.w3.org/2000/svg"
-                            aria-hidden="true"
-                            focusable="false"
-                            className="social-icon hover:scale-105"
-                          >
-                            <defs>
-                              <linearGradient
-                                id="socialGradient"
-                                x1="0%"
-                                y1="0%"
-                                x2="100%"
-                                y2="100%"
-                              >
-                                <stop offset="0%" stopColor="#4575FF" />
-                                <stop offset="100%" stopColor="#92AEFF" />
-                              </linearGradient>
-                            </defs>
-                            <path
-                              d="M52.002 0.799805C66.0988 0.799805 78.8921 6.54547 88.1748 15.8281C93.9732 21.6531 98.4158 28.861 100.916 36.8936C102.006 40.431 102.724 44.1019 103.017 47.9053C103.043 48.1712 103.07 48.4636 103.07 48.7295C103.177 49.82 103.203 50.8839 103.203 52.001C103.203 53.3839 103.15 54.7403 103.017 56.0967C102.032 68.5445 96.5266 79.7955 88.1748 88.1738C78.8921 97.4565 66.0989 103.202 52.002 103.202C48.1985 103.202 44.5014 102.776 40.9639 101.979C38.4638 101.447 36.07 100.728 33.7295 99.8242C14.5258 92.43 0.800781 73.7315 0.800781 52.001C0.800792 37.9307 6.57303 25.1108 15.8291 15.8281C25.1118 6.54546 37.9051 0.799816 52.002 0.799805ZM22.7549 23.2744L45.2305 55.9902L22.4092 82.5088H30.4951L48.8213 61.2031L63.4502 82.5088H82.9727L59.6729 48.623L81.4834 23.2744H73.3975L56.082 43.4092L42.252 23.2744H22.7549ZM40.9482 25.6416L55.8428 47.3193L74.4883 25.6416H76.2168L56.6143 48.4365L78.3711 80.0879H64.7266L49.0342 57.2402L29.3779 80.0879H27.6494L48.2627 56.123L27.3037 25.6416H40.9482ZM29.3779 26.9453L65.7637 78.9707H76.2441L39.8574 26.9453H29.3779ZM38.6074 29.3662L71.6152 76.5771H67.0146L34.0059 29.3662H38.6074Z"
-                              fill="#ADADAD"
-                            />
-                          </svg>
-                        </a>
-                      </li>
-                      <li className="relative group">
-                        <a
-                          href="https://www.linkedin.com/company/vibhs-financials-ltd-mauritius"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            focusable="false"
-                            className="social-icon hover:scale-105"
-                          >
-                            <defs>
-                              <linearGradient
-                                id="socialGradient"
-                                x1="0%"
-                                y1="0%"
-                                x2="100%"
-                                y2="100%"
-                              >
-                                <stop offset="0%" stopColor="#4575FF" />
-                                <stop offset="100%" stopColor="#92AEFF" />
-                              </linearGradient>
-                            </defs>
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                          </svg>
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="footer-comapny-select [&_span]:text-white [&_span]:hover:bg-gradient-to-r [&_span]:hover:from-[#4575FF] [&_span]:hover:to-[#92AEFF] [&_span]:hover:text-transparent [&_span]:hover:bg-clip-text">
-              <Link to="/faqs">
-                <span>FAQs</span>
-              </Link>
-              <Link to="/legal">
-                <span>Legal</span>
-              </Link>
-              <Link to="/data-protection">
-                <span>Data Protection</span>
-              </Link>
-              <Link to="/complaints">
-                <span>Complaints</span>
-              </Link>
-            </div>
-            <div className="space-y-4 text-xs leading-4.5 lg:pb-6">
-              <div className="col-md-4">
-                <p>
-                  © FOGM Limited All rights
-                  reserved.
-                </p>
-                <p>Regulated by the FSC Under License No. C113011860</p>
-              </div>
-              <div className="col-md-4">
-                <p>
-                  FOGM does not offer investment advice.
-                  Trading in leveraged products carries significant risk and may
-                  not be suitable for all investors.
-                </p>
-              </div>
-              <div className="col-md-4">
-                <p>
-                  CFDs (contract for difference), forwards, options, other
-                  derivatives, financial, commodities and leveraged
-                  products/instruments/contracts on margin carry high risks, and
-                  may not be suitable for all traders/clients and investors.
-                  Before deciding to trade these products, financial and
-                  commodity instruments including those offered by FOGM Limited ("FOGM"), a client should
-                  carefully consider his/her expertise, knowledge, objectives,
-                  financial situation, needs and level of experience. FOGM is
-                  a registered Global Business License company having investment
-                  dealer license (full services) and regulated by FSC (Financial
-                  Services Commission), Mauritius. FOGM either directly,
-                  through its' associate company/companies and/or third party
-                  may provide general advice, reports, news, data and other
-                  materials that do not take into account specific objectives,
-                  financial situation or needs of individual clients.
-                </p>
-              </div>
-              <div className="col-md-4">
-                <p>
-                  The content of this website must not be construed as personal
-                  advice or as an attempt by the FOGM to solicit business or
-                  an attempt of persuasion for trading. The possibility exists
-                  that a client could sustain a loss of some or all of his/her
-                  deposited funds and therefore, client should not speculate
-                  with capital that he/she cannot afford to lose. A client
-                  should be very aware of all the risks associated with trading
-                  on margin and associated financial risk. FOGM recommends
-                  its' clients to seek advice from an independent financial
-                  advisor and/or apply his/her own prudent decision.
-                </p>
-                <p>
-                  FOGM Limited does not provide
-                  services to FATF blacklist countries and any jurisdiction
-                  where the licensee is restricted/prohibited to provide its
-                  services
-                </p>
-              </div>
+        <div className="site-footer__grid">
+          <div className="site-footer__brand">
+            <Logo />
+            <p>
+              FastOne Global Markets LLC (FOGM) — a UAE CMA-licensed promoting and introducing
+              entity for regulated trading on currencies, metals, energy, indices and futures.
+            </p>
+            <div className="site-footer__social">
+              {socials.map((s) => (
+                <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <path d={s.path} />
+                  </svg>
+                </a>
+              ))}
             </div>
           </div>
-        </section>
-      </footer>
-    </>
-  );
-};
 
-function SubscribeBanner() {
-  const [email, setEmail] = useState("");
+          <div className="site-footer__col">
+            <h3>Trading</h3>
+            <ul>
+              <li><Link to="/trading/accounts">Accounts</Link></li>
+              <li><Link to="/trading/pricing">Pricing &amp; Execution</Link></li>
+              <li><Link to="/trading/deposits-withdrawals">Deposits &amp; Withdrawals</Link></li>
+              <li><Link to="/platforms/metatrader-4">MetaTrader 4</Link></li>
+              <li><Link to="/platforms/metatrader-5">MetaTrader 5</Link></li>
+            </ul>
+          </div>
 
-  const isValidEmail = (email) =>
-    /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+          <div className="site-footer__col">
+            <h3>Markets</h3>
+            <ul>
+              <li><Link to="/markets/currencies">Currencies</Link></li>
+              <li><Link to="/markets/metals">Metals</Link></li>
+              <li><Link to="/markets/energy">Energy</Link></li>
+              <li><Link to="/markets/indices">Indices</Link></li>
+              <li><Link to="/markets/futures">Futures</Link></li>
+            </ul>
+          </div>
 
-  const handleSubscribe = async (e) => {
-    e.preventDefault();
+          <div className="site-footer__col">
+            <h3>Company</h3>
+            <ul>
+              <li><Link to="/company/about">About FOGM</Link></li>
+              <li><Link to="/company/journey">Our Journey</Link></li>
+              <li><Link to="/company/why-fastone">Why Choose Us</Link></li>
+              <li><Link to="/company/regulation">Regulation</Link></li>
+              <li><Link to="/partners">Partners</Link></li>
+              <li><Link to="/contact">Contact Us</Link></li>
+            </ul>
+          </div>
 
-    if (!isValidEmail(email)) {
-      toast.error("Please enter a valid email address.");
-      return;
-    }
+          <div className="site-footer__col">
+            <h3>Support</h3>
+            <ul>
+              <li><Link to="/education">Education Hub</Link></li>
+              <li><Link to="/faqs">FAQs</Link></li>
+              <li><Link to="/legal">Legal &amp; Documents</Link></li>
+              <li><Link to="/legal/data-protection">Data Protection</Link></li>
+              <li><Link to="/complaints">Complaints</Link></li>
+            </ul>
+          </div>
+        </div>
 
-    const { error } = await supabase
-      .from("news_letter")
-      .insert([{ email, subscribed: true }]);
+        <div className="site-footer__legal">
+          <p>
+            FastOne Global Markets LLC (FOGM) is licensed and regulated by the UAE Capital Market
+            Authority (“CMA”), formerly the Securities and Commodities Authority (“SCA”), Licence
+            No. C113011860.
+          </p>
+          <p>
+            FOGM acts solely as a promoting and introducing entity. Under separate Promotion and
+            Introduction Agreements, FOGM introduces eligible clients to FastOne Global Financial
+            Markets Limited, regulated by the Financial Services Commission of Mauritius – License
+            C113011860, and <strong>FastOne Markets Limited</strong>, incorporated in Saint Lucia –
+            License 2024-00240.
+          </p>
+          <p>
+            FOGM does not execute trades, operate trading accounts, provide brokerage services, or
+            receive, hold or control client funds. Client onboarding, KYC and AML verification,
+            account opening, trade execution, deposits, withdrawals and custody of client funds are
+            handled exclusively by the entity with which the client opens an account, subject to its
+            own terms, policies and applicable laws.
+          </p>
+          <p>
+            <strong>Risk Warning:</strong> Trading forex, CFDs and other leveraged products involves
+            a high level of risk and may result in the loss of all invested capital. These products
+            may not be suitable for all investors.
+          </p>
+        </div>
 
-    if (error) {
-      console.error(error);
+        <div className="site-footer__policies">
+          <div className="site-footer__policy-row">
+            <span className="site-footer__policy-label">Legal</span>
+            <nav>
+              <Link to="/legal/terms-and-conditions">Terms and Conditions</Link>
+              <Link to="/legal/risk-warning">Risk Disclosure</Link>
+              <Link to="/legal/security-statement-and-privacy-policy">Privacy Policy</Link>
+              <Link to="/complaints">Complaints Procedure</Link>
+              <Link to="/legal/kyc-aml">AML &amp; KYC Policy</Link>
+            </nav>
+          </div>
+          <div className="site-footer__policy-row">
+            <span className="site-footer__policy-label">Entity Disclosures</span>
+            <nav>
+              <Link to="/legal/mauritius-disclosure">Mauritius Legal Disclosure</Link>
+              <Link to="/legal/saint-lucia-disclosure">Saint Lucia Legal Disclosure</Link>
+            </nav>
+          </div>
+        </div>
 
-      toast.error("Invalid email");
-    } else {
-      toast.success("subscribed sucessfully");
-      setEmail("");
-    }
-  };
-  return (
-    <div className="pb-6 border-b border-[#ccc]">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        {/* Left Text */}
-        <h2 className="text-white text-lg sm:text-xl md:text-2xl font-semibold">
-          Get Insights from AI directly in your inbox
-        </h2>
+        <div className="site-footer__bottom">
+          <p>© {new Date().getFullYear()} FastOne Global Markets LLC. All rights reserved.</p>
+          <nav>
+            <Link to="/faqs">FAQs</Link>
+            <Link to="/legal">Legal</Link>
+            <Link to="/contact">Contact</Link>
+          </nav>
+        </div>
 
-        {/* Right Input + Button */}
-        <div className="flex w-full md:w-auto">
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter Your Email"
-            name="subscribe-email"
-            className="w-full md:w-72 px-4 py-3 text-sm text-white bg-transparent border border-white/30 rounded-l-md focus:outline-none focus:border-white placeholder:text-white/60"
-          />
-          <button
-            onClick={handleSubscribe}
-            className="cursor-pointer px-6 py-3 text-sm font-medium bg-white text-[#020B2D] rounded-r-md hover:bg-gray-200 transition"
-          >
-            Subscribe Now
-          </button>
+        <div className="site-footer__wordmark" aria-hidden="true">
+          FOGM
         </div>
       </div>
-    </div>
+    </footer>
   );
 }

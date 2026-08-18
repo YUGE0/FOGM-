@@ -15,6 +15,7 @@ const STATIC = {
   "/legal": "Legal & Documents",
   "/complaints": "Complaints",
   "/contact": "Contact Us",
+  "/liquidity": "Liquidity",
   "/partners": "Partners",
   "/faqs": "FAQs",
 };

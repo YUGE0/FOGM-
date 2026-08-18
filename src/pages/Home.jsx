@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import AccountCards from "../components/AccountCards";
 import CtaBand from "../components/CtaBand";
@@ -42,6 +42,70 @@ function CountUp({ end, decimals = 0, prefix = "", suffix = "" }) {
       {prefix}
       {val.toFixed(decimals)}
       <span className="unit">{suffix}</span>
+    </span>
+  );
+}
+
+/* ---------- rotating hero instrument ---------- */
+
+const INSTRUMENTS = ["Forex", "Currencies", "Metals", "Energy", "Indices", "Futures"];
+
+/**
+ * Cycles through the instruments under the headline. The words are stacked in
+ * one grid cell and the slot is sized to whichever word is showing, so it sits
+ * tight against "Trade" and the centred line stays balanced. Reduced motion
+ * gets the plain comma list instead.
+ */
+function RotatingInstrument() {
+  const [i, setI] = useState(0);
+  const [rotate, setRotate] = useState(true);
+  const [width, setWidth] = useState(null);
+  const words = useRef([]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setRotate(false);
+      return;
+    }
+    const id = setInterval(() => setI((n) => (n + 1) % INSTRUMENTS.length), 2400);
+    return () => clearInterval(id);
+  }, []);
+
+  // Measure the active word so the slot can animate to its exact width; also
+  // re-measure on resize, since the font size is viewport-relative.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = words.current[i];
+      if (el) setWidth(el.getBoundingClientRect().width);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [i, rotate]);
+
+  if (!rotate) {
+    return (
+      <span className="hero__rotate-static" aria-hidden="true">
+        {INSTRUMENTS.join(", ")}
+      </span>
+    );
+  }
+
+  return (
+    <span
+      className="hero__rotate"
+      aria-hidden="true"
+      style={width ? { width: `${width}px` } : undefined}
+    >
+      {INSTRUMENTS.map((word, n) => (
+        <span
+          key={word}
+          ref={(el) => (words.current[n] = el)}
+          className={`hero__rotate-word ${n === i ? "is-active" : ""}`}
+        >
+          {word}
+        </span>
+      ))}
     </span>
   );
 }
@@ -159,9 +223,13 @@ export default function Home() {
             Multi-regulated · FSC &amp; CMA · Est. 2013
           </div>
           <h1>
-            Trade the world's markets <br />
-            <span className="accent">at full velocity.</span>
+            Make Your <span className="accent">Move!</span>
           </h1>
+          <p className="hero__sub">
+            <span className="sr-only">Trade {INSTRUMENTS.join(", ")}</span>
+            <span aria-hidden="true">Trade </span>
+            <RotatingInstrument />
+          </p>
           <div className="hero__cta">
             <a href={REGISTER_URL} className="btn btn--primary">
               Open Live Account
@@ -170,82 +238,49 @@ export default function Home() {
               Compare Accounts
             </Link>
           </div>
-          {/* The three claims that used to sit in a sentence, as scannable proof points. */}
+          {/* The headline claims and the old stats band, merged into one row. */}
           <ul className="hero__proof">
             <li>
               <span className="hero__proof-value">
-                0.0<span className="unit">pips</span>
+                <CountUp end={0.0} decimals={1} suffix=" pips" />
               </span>
               <span className="hero__proof-label">Raw spreads from</span>
             </li>
             <li>
               <span className="hero__proof-value">
-                &lt;0.1<span className="unit">s</span>
+                <CountUp end={0.1} decimals={1} prefix="<" suffix="s" />
               </span>
-              <span className="hero__proof-label">No-dealing-desk execution</span>
+              <span className="hero__proof-label">Average execution</span>
+            </li>
+            <li>
+              <span className="hero__proof-value">
+                <CountUp end={75} suffix="+" />
+              </span>
+              <span className="hero__proof-label">Instruments</span>
+            </li>
+            <li>
+              <span className="hero__proof-value">
+                <CountUp end={500} prefix="1:" />
+              </span>
+              <span className="hero__proof-label">Leverage up to</span>
             </li>
             <li>
               <span className="hero__proof-value">
                 MT4<span className="unit">&amp;</span>MT5
               </span>
-              <span className="hero__proof-label">Platforms traders trust</span>
+              <span className="hero__proof-label">Platforms</span>
             </li>
           </ul>
         </div>
         <TickerTape />
       </section>
 
-      <div className="marquee-giant" aria-hidden="true">
-        <div className="marquee-giant__track">
-          {words.map((w, i) => (
-            <span key={i} style={{ display: "flex", alignItems: "center" }}>
-              <span className="marquee-giant__word">{w}</span>
-              <span className="marquee-giant__dot" />
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <section className="section">
-        <div className="container">
-          <div className="stats">
-            <div className="stat">
-              <h3>
-                <CountUp end={75} suffix="+" />
-              </h3>
-              <p>Instruments across 5 asset classes</p>
-            </div>
-            <div className="stat">
-              <h3>
-                <CountUp end={0.0} decimals={1} suffix=" pips" />
-              </h3>
-              <p>Raw spreads from</p>
-            </div>
-            <div className="stat">
-              <h3>
-                <CountUp end={0.1} decimals={1} prefix="<" suffix="s" />
-              </h3>
-              <p>Average execution speed</p>
-            </div>
-            <div className="stat">
-              <h3>
-                <CountUp end={500} prefix="1:" />
-              </h3>
-              <p>Maximum leverage</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="section section--soft">
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Why FOGM</div>
-            <h2>Built for traders who mean it</h2>
-            <p>
-              Three decades of bullion and FX heritage, distilled into a broker that gets out of
-              your way and lets you trade.
-            </p>
+            <h2>Three decades strong</h2>
+            <p>Where experience meets modern trading.</p>
           </div>
           <div className="bento">
             {bentoTiles.map((t) => (
@@ -261,7 +296,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      {/* The marquee leads this section rather than sitting between two. */}
+      <section className="section section--marquee">
+        <div className="marquee-giant" aria-hidden="true">
+          <div className="marquee-giant__track">
+            {words.map((w, i) => (
+              <span key={i} style={{ display: "flex", alignItems: "center" }}>
+                <span className="marquee-giant__word">{w}</span>
+                <span className="marquee-giant__dot" />
+              </span>
+            ))}
+          </div>
+        </div>
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Markets</div>

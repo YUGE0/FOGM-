@@ -403,6 +403,9 @@ button {
   gap: 6px;
   padding: 9px 13px;
   font-size: 0.9rem;
+  /* Buttons do not inherit the body line-height, so without this the dropdown
+     triggers end up shorter than the plain links and the row sits crooked. */
+  line-height: 1.5;
   font-weight: 500;
   color: var(--body);
   background: none;
@@ -656,8 +659,49 @@ button {
   letter-spacing: -0.04em;
   max-width: 1000px;
   margin-inline: auto;
-  margin-bottom: 26px;
+  margin-bottom: 14px;
   animation: rise 0.9s var(--ease) 0.1s both;
+}
+
+.hero__sub {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.6vw, 1.75rem);
+  font-weight: 500;
+  color: var(--body);
+  margin-bottom: 34px;
+  animation: rise 0.9s var(--ease) 0.15s both;
+}
+
+/* All words share one grid cell, so the slot is as wide as the longest one
+   and the centred line never jumps as they swap. */
+/* Width is set from the active word by JS; the grid keeps every word in the
+   same cell so only the visible one occupies the slot. */
+.hero__rotate {
+  display: inline-grid;
+  justify-items: start;
+  transition: width 0.4s var(--ease);
+}
+
+.hero__rotate-word,
+.hero__rotate-static {
+  grid-area: 1 / 1;
+  font-weight: 700;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+/* The outgoing word fades in place — its transform is reset only once it is
+   already invisible, so it never crosses the incoming one on the way up. */
+.hero__rotate-word {
+  opacity: 0;
+  transform: translateY(0.5em);
+  transition: opacity 0.4s var(--ease), transform 0s linear 0.4s;
+}
+
+.hero__rotate-word.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
 }
 
 .hero h1 .accent {
@@ -682,6 +726,19 @@ button {
   padding-block: 46px;
   border-block: 1px solid var(--line);
   background: var(--bg-2);
+}
+
+/* Leading a section, the marquee is part of it: no band of its own, and the
+   section loses its top padding so the two read as one block. */
+.section--marquee {
+  padding-top: 80px;
+}
+
+.section--marquee > .marquee-giant {
+  padding-block: 0;
+  border-block: 0;
+  background: none;
+  margin-bottom: 34px;
 }
 
 .marquee-giant__track {
@@ -1087,6 +1144,10 @@ button {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
+}
+
+.feature-grid + .btn {
+  margin-top: 32px;
 }
 
 .feature-card {
@@ -2082,18 +2143,15 @@ button {
   max-width: 460px;
 }
 
-.site-footer a {
+/* :not(.btn) so the footer CTA keeps its own button colours — this rule is
+   more specific than .btn--primary and was overriding them. */
+.site-footer a:not(.btn) {
   color: var(--body);
   transition: color 0.2s;
 }
 
-.site-footer a:hover {
+.site-footer a:not(.btn):hover {
   color: var(--mint);
-}
-
-.site-footer a.btn--primary,
-.site-footer a.btn--primary:hover {
-  color: #ffffff;
 }
 
 .site-footer__grid {
@@ -2782,7 +2840,7 @@ button {
 
 
 /* ============ Hero proof points ============ */
-/* The three headline claims, set as figures rather than a sentence. */
+/* The headline claims and the old stats band, set as figures in one row. */
 .hero__proof {
   display: flex;
   justify-content: center;
@@ -2792,7 +2850,7 @@ button {
 }
 
 .hero__proof li {
-  padding: 4px 34px;
+  padding: 4px clamp(14px, 2.1vw, 30px);
   text-align: center;
 }
 
@@ -2829,27 +2887,34 @@ button {
   color: var(--muted);
 }
 
-/* Too wide to sit in one row on phones — becomes a tidy spec list instead. */
+/* Too wide for one row on phones — becomes a two-up grid so five figures
+   still fit above the fold. The odd one out spans the full width. */
 @media (max-width: 700px) {
   .hero__proof {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     width: 100%;
     max-width: 330px;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
   .hero__proof li {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 11px 2px;
-    text-align: left;
+    padding: 9px 6px;
+    text-align: center;
+    border-top: 1px solid var(--line);
   }
 
-  .hero__proof li + li {
+  .hero__proof li:nth-child(-n + 2) {
+    border-top: 0;
+  }
+
+  .hero__proof li:nth-child(2n) {
+    border-left: 1px solid var(--line);
+  }
+
+  .hero__proof li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
     border-left: 0;
-    border-top: 1px solid var(--line);
   }
 
   .hero__proof-value {
@@ -2857,10 +2922,9 @@ button {
   }
 
   .hero__proof-label {
-    margin-top: 0;
-    font-size: 0.66rem;
+    margin-top: 3px;
+    font-size: 0.62rem;
     letter-spacing: 0.09em;
-    text-align: right;
   }
 }
 

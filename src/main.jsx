@@ -15,6 +15,7 @@ import Regulation from "./pages/Regulation";
 import Journey from "./pages/Journey";
 import Contact from "./pages/Contact";
 import Partners from "./pages/Partners";
+import Liquidity from "./pages/Liquidity";
 import Faqs from "./pages/Faqs";
 import Education from "./pages/Education";
 import EducationArticle from "./pages/EducationArticle";
@@ -40,6 +41,7 @@ const router = createBrowserRouter([
       { path: "company/journey", element: <Journey /> },
       { path: "contact", element: <Contact /> },
       { path: "partners", element: <Partners /> },
+      { path: "liquidity", element: <Liquidity /> },
       { path: "faqs", element: <Faqs /> },
       { path: "education", element: <Education /> },
       { path: "education/:slug", element: <EducationArticle /> },

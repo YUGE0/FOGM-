@@ -49,6 +49,7 @@ export const NAV = [
       { title: "Contact Us", href: "/contact" },
     ],
   },
+  { title: "Liquidity", href: "/liquidity" },
   { title: "Partners", href: "/partners" },
   { title: "FAQs", href: "/faqs" },
 ];
@@ -227,8 +228,8 @@ export const MARKETS = {
       },
       ...SHARED_BENEFITS,
     ],
-    stats: [["Asset groups", "4"], ["Products", "Gold · Silver · Crude · Copper · Nasdaq · S&P · Dow · FX"], ["Hours", "24/5"]],
-    instruments: ["Gold", "Silver", "Crude", "Copper", "Nasdaq", "S&P", "Dow Jones", "Currencies"],
+    stats: [["Asset groups", "4"], ["Products", "Metals · FX · Indices · Energies"], ["Hours", "24/5"]],
+    instruments: ["Metals", "Currencies", "Indices", "Energies"],
   },
 };
 

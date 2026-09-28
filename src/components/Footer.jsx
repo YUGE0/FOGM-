@@ -113,8 +113,7 @@ export default function Footer() {
             FOGM acts solely as a promoting and introducing entity. Under separate Promotion and
             Introduction Agreements, FOGM introduces eligible clients to FastOne Global Financial
             Markets Limited, regulated by the Financial Services Commission of Mauritius – License
-            C113011860, and <strong>FastOne Markets Limited</strong>, incorporated in Saint Lucia –
-            License 2024-00240.
+            C113011860.
           </p>
           <p>
             FOGM does not execute trades, operate trading accounts, provide brokerage services, or
@@ -145,7 +144,6 @@ export default function Footer() {
             <span className="site-footer__policy-label">Entity Disclosures</span>
             <nav>
               <Link to="/legal/mauritius-disclosure">Mauritius Legal Disclosure</Link>
-              <Link to="/legal/saint-lucia-disclosure">Saint Lucia Legal Disclosure</Link>
             </nav>
           </div>
         </div>

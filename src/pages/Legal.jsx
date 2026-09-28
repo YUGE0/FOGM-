@@ -13,10 +13,6 @@ const ORDER = [
   "regulatory-disclaimers",
   "data-protection",
   "kyc-aml",
-  "saint-lucia-disclosure",
-  "saint-lucia-risk-warning",
-  "saint-lucia-trading-conditions",
-  "saint-lucia-privacy-policy",
 ];
 
 const docsFor = (entityId) =>

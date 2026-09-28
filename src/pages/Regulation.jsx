@@ -73,12 +73,6 @@ export default function Regulation() {
               </li>
               <li>
                 <span>
-                  <strong>FastOne Markets Limited</strong> — incorporated in Saint Lucia, License
-                  2024-00240
-                </span>
-              </li>
-              <li>
-                <span>
                   <strong>FastOne Global Markets LLC (FOGM)</strong> — UAE CMA licensed promoting
                   and introducing entity
                 </span>

@@ -107,7 +107,7 @@ export default function Footer() {
           <p>
             FastOne Global Markets LLC (FOGM) is licensed and regulated by the UAE Capital Market
             Authority (“CMA”), formerly the Securities and Commodities Authority (“SCA”), Licence
-            No. C113011860.
+            No. 20200000326.
           </p>
           <p>
             FOGM acts solely as a promoting and introducing entity. Under separate Promotion and

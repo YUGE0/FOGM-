@@ -33,8 +33,8 @@ export default function WhyFastone() {
     <>
       <PageHero
         crumbs={[{ name: "Company" }, { name: "Why FOGM" }]}
-        title="The advantages of trading with FOGM"
-        description="Once you start trading with us, you'll see why traders stay — here are the reasons."
+        title="The Advantages of Introducing Your Trades Through FOGM"
+        description="Once you connect and trade through our regulated partner execution venues, you will experience the difference here are the key reasons why clients choose our introducing model."
       />
 
       <section className="section">

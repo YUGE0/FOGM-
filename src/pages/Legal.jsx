@@ -104,7 +104,7 @@ export default function Legal() {
           <p>
             If you are unhappy with any aspect of our service, please see our{" "}
             <Link to="/complaints">complaints process</Link>, contact our support team at{" "}
-            <a href="mailto:support@fastoneglobalmarkets.com">support@fastoneglobalmarkets.com</a>,
+            <a href="mailto:Support@fogm.com">Support@fogm.com</a>,
             or call +971 52 165 1531.
           </p>
         </div>

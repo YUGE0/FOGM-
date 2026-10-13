@@ -41,7 +41,7 @@ export const NAV = [
     title: "Company",
     items: [
       { title: "About FOGM", href: "/company/about" },
-      { title: "Our Journey", href: "/company/journey" },
+      // { title: "Our Journey", href: "/company/journey" },
       { title: "Why Choose Us", href: "/company/why-fastone" },
       { title: "Regulation", href: "/company/regulation" },
       { title: "Legal & Documents", href: "/legal" },
@@ -334,7 +334,7 @@ export const FAQ_GROUPS = [
     items: [
       {
         q: "How do I top up my account?",
-        a: "We accept funds in USD, EUR and GBP. You can remit funds online to the FOGM bank account and send us the remittance slip via email to support@fastoneglobalmarkets.com, or transfer via Telegraphic Transfer (TT) and upload the details after logging in.",
+        a: "We accept funds in USD, EUR and GBP. You can remit funds online to the FOGM bank account and send us the remittance slip via email to Support@fogm.com, or transfer via Telegraphic Transfer (TT) and upload the details after logging in.",
       },
       {
         q: "How long do withdrawals take?",
@@ -376,7 +376,7 @@ export const FAQ_GROUPS = [
     items: [
       {
         q: "Who can I contact for enquiries on trading?",
-        a: "Reach us through the website chat, call +971 52 165 1531, or email support@fastoneglobalmarkets.com. Existing customers can also use the secured login chat.",
+        a: "Reach us through the website chat, call +971 52 165 1531, or email Support@fogm.com. Existing customers can also use the secured login chat.",
       },
       {
         q: "Where can I view my account statements?",

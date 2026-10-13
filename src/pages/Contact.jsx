@@ -28,7 +28,7 @@ const cards = [
     ),
     body: (
       <p>
-        <a href="mailto:support@fastoneglobalmarkets.com">support@fastoneglobalmarkets.com</a>
+        <a href="mailto:Support@fogm.com">Support@fogm.com</a>
         <br />
         <a href="tel:+971521651531">+971 52 165 1531</a>
       </p>

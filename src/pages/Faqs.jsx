@@ -22,7 +22,7 @@ export default function Faqs() {
 
       <CtaBand
         title="Didn't find your answer?"
-        text="Call us on +971 52 165 1531 or email support@fastoneglobalmarkets.com."
+        text="Call us on +971 52 165 1531 or email Support@fogm.com."
         buttonText="Contact Us"
         buttonHref="/contact"
       />

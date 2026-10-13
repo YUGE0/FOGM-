@@ -3,6 +3,7 @@ import Logo from "./Logo";
 
 const APP_HOST = "app.fogm.com";
 const SECONDS = 5;
+const REDIRECT_POPUP = false;
 
 export default function RedirectModal() {
   const [target, setTarget] = useState(null);
@@ -10,6 +11,7 @@ export default function RedirectModal() {
   const continueRef = useRef(null);
 
   useEffect(() => {
+    if (!REDIRECT_POPUP) return;
     const onClick = (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = e.target.closest?.("a[href]");
@@ -47,7 +49,7 @@ export default function RedirectModal() {
     if (target && left <= 0) window.location.assign(target.href);
   }, [left, target]);
 
-  if (!target) return null;
+  if (!REDIRECT_POPUP || !target) return null;
 
   const action = target.signup ? "registration" : "login";
 

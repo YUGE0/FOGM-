@@ -7,8 +7,8 @@ export default function Accounts() {
     <>
       <PageHero
         crumbs={[{ name: "Trading" }, { name: "Accounts" }]}
-        title="Compare accounts"
-        description="Explore our account types and choose the one that best fits your trading goals."
+        title="Compare Trading Accounts Offered Through Our Execution Partners"
+        description="Explore flexible trading account structures tailored to your strategies, powered by top-tier global liquidity providers and execution venues."
       />
 
       <section className="section">

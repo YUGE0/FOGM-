@@ -4,16 +4,16 @@ import CtaBand from "../components/CtaBand";
 
 const pillars = [
   {
-    title: "Tier-1 aggregated pricing",
-    text: "Quotes are aggregated from a deep pool of tier-1 banks and non-bank market makers, then streamed as a single, continuously refreshed book.",
+    title: "Aggregated Liquidity",
+    text: "Our partner brokers pool liquidity from top tier-1 banks and institutional venues into a single deep order book.",
   },
   {
-    title: "No dealing desk, no conflict",
-    text: "Orders pass straight through to liquidity. We never take the other side of a client trade, so our interests and yours point the same way.",
+    title: "Transparent Pass-Through",
+    text: "Raw, competitive pricing is passed directly through to client trading platforms without intervention.",
   },
   {
-    title: "Institutional depth",
-    text: "Size is filled from real depth of market rather than a synthetic book, so large orders clear without the slippage that thin liquidity forces.",
+    title: "Institutional Market Depth",
+    text: "Experience high fill rates, tight spreads, and low-latency order routing across all major asset classes.",
   },
   {
     title: "Low-latency infrastructure",
@@ -64,12 +64,12 @@ export default function Liquidity() {
     <>
       <PageHero
         crumbs={[{ name: "Liquidity" }]}
-        title="Bank-grade liquidity, delivered direct"
-        description="Our trading partners aggregate tier-1 bank and non-bank liquidity into a single deep book, then pass it through to our clients untouched."
+        title="Institutional Liquidity & Direct Pricing"
+        description="Through our network of regulated partner broker, clients gain direct access to bank-grade execution."
         watermark="Liquidity"
       >
         <Link to="/contact" className="btn btn--primary">
-          Talk to our liquidity desk
+          Interested in learning more?
         </Link>
       </PageHero>
 

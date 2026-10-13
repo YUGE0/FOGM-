@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import PageTransition from "./PageTransition";
+import RedirectModal from "./RedirectModal";
 
 // Selectors that get a scroll-reveal animation on every page.
 const REVEAL_SELECTORS = [
@@ -93,6 +94,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <RedirectModal />
     </>
   );
 }

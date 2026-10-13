@@ -4,16 +4,16 @@ import CtaBand from "../components/CtaBand";
 
 const pillars = [
   {
-    title: "Our strategy",
-    text: "FOGM aims for growth by providing the highest possible level of customer service — focusing resources on customer satisfaction and building collaborative relationships with stakeholders and associates.",
+    title: "Our Strategy",
+    text: "FastOne Global Markets LLC drives sustainable growth by delivering high-touch client support, compliant introducing workflows, and tailored commercial solutions for regional and international partners. We focus our resources on customer satisfaction, operational excellence, and long-term collaboration across our global network.",
   },
   {
-    title: "Our vision",
-    text: "To be the financial service provider of choice: a market leader renowned for a customer-centric ideology, excellence in client service, compliance, commitment to staff and continuous process improvement.",
+    title: "Our Vision",
+    text: "To be the financial services provider and introducing desk of choice: a recognized market leader celebrated for a customer-centric ideology, seamless platform access, regulatory compliance, and continuous operational innovation.",
   },
   {
-    title: "Our values",
-    text: "We are passionate and determined in delivering a transparent and authentic trading experience. Prominent values at FOGM include innovation, integrity, teamwork, and respect for people and new ideas.",
+    title: "Our Values",
+    text: "We are committed to providing a transparent, authentic, and reliable trading ecosystem. Our core values center on integrity, operational innovation, teamwork, and total transparency across our client and partner relationships.",
   },
 ];
 
@@ -22,8 +22,8 @@ export default function About() {
     <>
       <PageHero
         crumbs={[{ name: "Company" }, { name: "About FOGM" }]}
-        title="About FOGM"
-        description="FastOne Global Markets LLC, incorporated in 2013, is a broker authorised and regulated by the Capital Markets Authority (CMA), offering retail and professional customers around the globe CFD trading and related services."
+        title="About FastOne Global Markets LLC"
+        description="FastOne Global Markets LLC is a recently established financial intermediary regulated by the Capital Market Authority (CMA) as a promoting and introducing entity. While our UAE entity represents the newest milestone in our expansion, we operate as part of an established global financial group whose journey began in 2013."
       />
 
       <section className="section">
@@ -32,23 +32,26 @@ export default function About() {
             <img src="/images/regulations.jpg" alt="FOGM offices" />
           </div>
           <div>
-            <h2>FastOne Global Markets LLC</h2>
+            <h2>Our Group Heritage & Legacy</h2>
             <p>
-              We are a leading financial intermediary with a significant presence in Europe, MENA
-              and South East Asia, offering online trading solutions built on the central concept of
-              long-term relationship building.
+              Building on over a decade of international experience, our group has maintained a
+              continuous global presence since 2013 across key financial hubs in Europe, the MENA
+              region, and Southeast Asia. We deliver transparent, low-latency online trading and
+              introducing broker solutions built on long-term relationships, regulatory integrity,
+              and institutional execution.
             </p>
             <p>
-              FOGM started out in the Dubai Gold Exchange as the first recognised gold market
-              maker over 20 years ago. In 2013, FOGM moved into CFDs, opening a Mauritian office
-              regulated by the CMA — allowing traders to benefit from higher leverage without ESMA
-              limitations.
+              Our group’s roots run deep in regional derivatives markets, originating in the Dubai
+              Gold & Commodities Exchange environment over two decades ago. In 2013, the group
+              expanded into global multi-asset derivative markets, establishing international
+              regulated operations to provide retail and institutional clients with flexible access
+              to currencies, precious metals, energy, global indices, and futures.
             </p>
             <p>
-              Our senior management has extensive CFD industry experience spanning over 25 years on
-              aggregate, and this translates into our transparent, reliable and reputable service.
-              We have IB partnerships all over the globe and work closely with them to understand
-              their specific commercial needs.
+              Our senior executive team brings over 25 years of combined industry expertise across
+              front-to-back brokerage operations, risk management, and regulatory compliance. We
+              leverage this deep experience to foster strong, transparent relationships with
+              Introducing Brokers (IBs), Master IBs, and institutional referral partners worldwide.
             </p>
           </div>
         </div>

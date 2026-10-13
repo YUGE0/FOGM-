@@ -40,8 +40,8 @@ export default function Pricing() {
     <>
       <PageHero
         crumbs={[{ name: "Trading" }, { name: "Pricing & Execution" }]}
-        title="NDD execution"
-        description="Deep liquidity, the best possible prices, and ultra-fast precise execution. No dealing desk — your orders go straight to the market."
+        title="NDD execution Through Our Execution Partners"
+        description="Deep liquidity, the best possible prices, and ultra-fast precise execution. No dealing desk your orders go straight to the market."
       />
 
       <section className="section section--soft">

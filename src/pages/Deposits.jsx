@@ -72,7 +72,7 @@ export default function Deposits() {
       <PageHero
         crumbs={[{ name: "Trading" }, { name: "Deposits & Withdrawals" }]}
         title="Deposits & withdrawals"
-        description="Fast, simple funding in USD, EUR, GBP and MUR — instant deposits, with withdrawals typically processed within 10 minutes."
+        description="Fast, simple funding in USD, EUR, GBP, and MUR. Deposit securely into segregated client accounts with our regulated partners—enjoy instant deposit processing, with withdrawal requests typically processed within 10 minutes by the executing broker."
       />
 
       <section className="section">
@@ -112,7 +112,7 @@ export default function Deposits() {
             Processing periods may be extended due to enhanced due diligence associated with larger
             sums or matters of concern. A conversion rate applies to non-USD currencies. To notify us
             of a transfer, email the remittance slip to{" "}
-            <a href="mailto:support@fastoneglobalmarkets.com">support@fastoneglobalmarkets.com</a>.
+            <a href="mailto:Support@fogm.com">Support@fogm.com</a>.
           </p>
         </div>
       </section>

@@ -52,7 +52,7 @@ export default function Complaints() {
             <div className="contact-card">
               <h3>Email</h3>
               <p>
-                <a href="mailto:support@fastoneglobalmarkets.com">support@fastoneglobalmarkets.com</a>
+                <a href="mailto:Support@fogm.com">Support@fogm.com</a>
               </p>
               <p>Mark the subject line "Complaint" so we can prioritise it.</p>
             </div>

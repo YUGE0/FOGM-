@@ -83,7 +83,7 @@ export default function Footer() {
             <h3>Company</h3>
             <ul>
               <li><Link to="/company/about">About FOGM</Link></li>
-              <li><Link to="/company/journey">Our Journey</Link></li>
+              {/* <li><Link to="/company/journey">Our Journey</Link></li> */}
               <li><Link to="/company/why-fastone">Why Choose Us</Link></li>
               <li><Link to="/company/regulation">Regulation</Link></li>
               <li><Link to="/partners">Partners</Link></li>
@@ -131,7 +131,7 @@ export default function Footer() {
 
         <div className="site-footer__policies">
           <div className="site-footer__policy-row">
-            <span className="site-footer__policy-label">Legal</span>
+            <span className="site-footer__policy-label">Legal Documents Of Our Partner Entity</span>
             <nav>
               <Link to="/legal/terms-and-conditions">Terms and Conditions</Link>
               <Link to="/legal/risk-warning">Risk Disclosure</Link>
@@ -140,21 +140,21 @@ export default function Footer() {
               <Link to="/legal/kyc-aml">AML &amp; KYC Policy</Link>
             </nav>
           </div>
-          <div className="site-footer__policy-row">
+          {/* <div className="site-footer__policy-row">
             <span className="site-footer__policy-label">Entity Disclosures</span>
             <nav>
               <Link to="/legal/mauritius-disclosure">Mauritius Legal Disclosure</Link>
             </nav>
-          </div>
+          </div> */}
         </div>
 
         <div className="site-footer__bottom">
           <p>© {new Date().getFullYear()} FastOne Global Markets LLC. All rights reserved.</p>
-          <nav>
+          {/* <nav>
             <Link to="/faqs">FAQs</Link>
             <Link to="/legal">Legal</Link>
             <Link to="/contact">Contact</Link>
-          </nav>
+          </nav> */}
         </div>
 
         <div className="site-footer__wordmark" aria-hidden="true">

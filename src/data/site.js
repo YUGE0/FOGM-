@@ -13,14 +13,11 @@ export const NAV = [
   {
     title: "Markets",
     items: [
-      { title: "Gold", href: "/markets/gold" },
-      { title: "Silver", href: "/markets/silver" },
-      { title: "Crude", href: "/markets/crude" },
-      { title: "Copper", href: "/markets/copper" },
-      { title: "Nasdaq", href: "/markets/nasdaq" },
-      { title: "S&P", href: "/markets/sp" },
-      { title: "Dow Jones", href: "/markets/dow-jones" },
       { title: "Currencies", href: "/markets/currencies" },
+      { title: "Metals", href: "/markets/metals" },
+      { title: "Energy", href: "/markets/energy" },
+      { title: "Indices", href: "/markets/indices" },
+      { title: "Futures", href: "/markets/futures" },
     ],
   },
   {

@@ -116,38 +116,38 @@ const bentoTiles = [
   {
     cls: "bento__tile--wide bento__tile--accent",
     big: "CMA",
-    title: "Regulated where it counts",
-    text: "Authorised and regulated by the Capital Markets Authority (CMA) — with every client's funds held in segregated accounts, away from our own.",
+    title: "Regulated introduction",
+    text: "Authorised and regulated by the Capital Markets Authority (CMA) for introducing and promoting financial services.",
   },
   {
     cls: "bento__tile--tall",
     big: "MT5",
     title: "MetaTrader 4 & 5",
-    text: "The world's favourite trading platforms on desktop, web and mobile — charts, EAs and one-click trading, always in sync.",
+    text: "Access global markets via top industry platforms.",
   },
   {
     cls: "",
-    big: "NDD",
-    title: "No dealing desk",
-    text: "Your orders go straight to the market. No requotes, no conflict of interest.",
+    big: "MT4",
+    title: "MetaTrader 4 & 5",
+    text: "Access global markets via top industry platforms.",
   },
   {
     cls: "",
     big: "STP",
     title: "Straight-through processing",
-    text: "Execution integrity backed by STP technology and deep liquidity.",
+    text: "Seamless order routing backed by STP technology.",
   },
   {
     cls: "",
     big: "10m",
     title: "Instant funding",
-    text: "Instant deposits, with withdrawals typically processed within 10 minutes.",
+    text: "Fast deposits and withdrawals handled securely through partner platforms.",
   },
   {
     cls: "",
     big: "24/7",
-    title: "Humans, around the clock",
-    text: "Real support on chat, phone and email — whenever markets are moving.",
+    title: "Support around the clock",
+    text: "Dedicated assistance whenever markets are moving.",
   },
 ];
 
@@ -220,7 +220,7 @@ export default function Home() {
         <div className="container">
           <div className="hero__tag">
             <span className="live-dot" />
-            Multi-regulated · FSC &amp; CMA · Est. 2013
+            CMA Category 5 Licensed. Regulated Execution Partners
           </div>
           <h1>
             Make Your <span className="accent">Move!</span>
@@ -232,13 +232,13 @@ export default function Home() {
           </p>
           <div className="hero__cta">
             <a href={REGISTER_URL} className="btn btn--primary">
-              Open Live Account
+              Get Started
             </a>
             <Link to="/trading/accounts" className="btn btn--ghost">
-              Compare Accounts
+              View Account 
             </Link>
           </div>
-          {/* The headline claims and the old stats band, merged into one row. */}
+          <p className="hero__proof-title">Trading Specifications via Executing Partner</p>
           <ul className="hero__proof">
             <li>
               <span className="hero__proof-value">
@@ -284,7 +284,7 @@ export default function Home() {
           </div>
           <div className="bento">
             {bentoTiles.map((t) => (
-              <div className={`bento__tile ${t.cls}`} key={t.title}>
+              <div className={`bento__tile ${t.cls}`} key={t.big}>
                 <div className="bento__big">{t.big}</div>
                 <div>
                   <h3>{t.title}</h3>
@@ -311,7 +311,7 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Markets</div>
-            <h2>One account. Five asset classes.</h2>
+            <h2>Access 5 global asset classes via regulated execution brokers.</h2>
           </div>
           <MarketTabs />
         </div>
@@ -321,10 +321,8 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Accounts</div>
-            <h2>Pick your trading conditions</h2>
-            <p>
-              From all-inclusive spreads to true zero — three account types, one fast onboarding.
-            </p>
+            <h2>Explore partner account types</h2>
+            <p>Compare account options provided by our regulated execution brokers.</p>
           </div>
           <AccountCards />
         </div>
@@ -334,16 +332,16 @@ export default function Home() {
         <div className="container split">
           <div>
             <div className="eyebrow">Platforms</div>
-            <h2>MetaTrader, exactly how you know it</h2>
+            <h2>Industry Standard Platforms via Global Execution partners</h2>
             <p>
-              Full-power MT4 and MT5 on desktop, web and mobile. Expert Advisors, custom
-              indicators, one-click trading and depth of market — synced across every device you
-              own.
+              Full-power MT4 and MT5 on desktop, web and mobile, provided with lightning-fast
+              execution through our global regulated execution partners. Expert Advisors, custom
+              indicators, one-click trading and depth of market.
             </p>
             <ul className="checklist">
-              <li>6 order types with instant and market execution</li>
-              <li>Automated trading with MQL4 / MQL5 Expert Advisors</li>
-              <li>128-bit encrypted connection to our servers</li>
+              <li>Access a range of institutional-grade trading platforms via partner execution</li>
+              <li>Direct connection to major financial markets with deep liquidity</li>
+              <li>Automated trading with MQL4 / MQL5 and high-speed execution</li>
             </ul>
             <Link to="/platforms/metatrader-5" className="btn btn--primary">
               Explore Platforms
@@ -359,13 +357,13 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Get started</div>
-            <h2>Live in four steps</h2>
+            <h2>Get started in four steps</h2>
           </div>
           <div className="step-flow">
             <div className="step-flow__step">
               <div className="step-flow__num">01</div>
-              <h3>Open account</h3>
-              <p>Register with your full name, email and password — it takes a couple of minutes.</p>
+              <h3>Register with partner</h3>
+              <p>Submit your details to connect with our partner broker.</p>
             </div>
             <div className="step-flow__step">
               <div className="step-flow__num">02</div>
@@ -374,13 +372,13 @@ export default function Home() {
             </div>
             <div className="step-flow__step">
               <div className="step-flow__num">03</div>
-              <h3>Fund</h3>
-              <p>Deposit by bank transfer, card, Skrill or USDT — credited instantly.</p>
+              <h3>Fund via partner</h3>
+              <p>Fund your trading account directly through our regulated execution partner.</p>
             </div>
             <div className="step-flow__step">
               <div className="step-flow__num">04</div>
               <h3>Start trading</h3>
-              <p>Log in to MT4 or MT5 and take your first position on 75+ instruments.</p>
+              <p>Access global markets and begin trading via the partner execution platform.</p>
             </div>
           </div>
         </div>
@@ -390,15 +388,15 @@ export default function Home() {
         <div className="container split split--reverse">
           <div>
             <div className="eyebrow">Partnerships</div>
-            <h2>Grow with us as an Introducing Broker</h2>
+            <h2>Grow with us under CMA Category 5 License</h2>
             <p>
-              Bring your network, we bring the infrastructure. Earn up to 75% revenue share with
-              transparent, real-time reporting and dedicated partner support.
+              Seamlessly introduce clients to regulated execution partners under compliant
+              promotional provisions, backed by transparent reporting and partner support.
             </p>
             <ul className="checklist">
-              <li>Up to 75% revenue share, paid on time</li>
-              <li>Real-time performance dashboard</li>
-              <li>Marketing materials and dedicated support</li>
+              <li>Compliant introduction under CMA Category 5 framework</li>
+              <li>Transparent referral and revenue share structure</li>
+              <li>Dedicated partner support and reporting tools</li>
             </ul>
             <Link to="/partners" className="btn btn--ghost">
               Become a Partner

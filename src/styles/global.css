@@ -2840,7 +2840,13 @@ button {
 
 
 /* ============ Hero proof points ============ */
-/* The headline claims and the old stats band, set as figures in one row. */
+.hero__proof-title {
+  margin: 36px 0 14px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .hero__proof {
   display: flex;
   justify-content: center;

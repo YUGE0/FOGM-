@@ -49,14 +49,14 @@ const whyPartner = [
     title: "Transparent reporting",
     text: "Detailed reports that track your referrals and earnings in real time.",
   },
-  {
-    title: "Same-day deposits & withdrawals",
-    text: "Offer your clients the convenience of same-day funding, enhancing trust in your partnership.",
-  },
-  {
-    title: "Diverse asset offering",
-    text: "Forex, precious metals, energy, indices and CFDs — all on a single platform.",
-  },
+  // {
+  //   title: "Same-day deposits & withdrawals",
+  //   text: "Offer your clients the convenience of same-day funding, enhancing trust in your partnership.",
+  // },
+  // {
+  //   title: "Diverse asset offering",
+  //   text: "Forex, precious metals, energy, indices and CFDs — all on a single platform.",
+  // },
 ];
 
 export default function Partners() {

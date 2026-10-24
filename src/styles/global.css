@@ -1762,6 +1762,16 @@ button {
   margin-top: 10px;
 }
 
+.faq-item .faq-body ol,
+.faq-item .faq-body ul {
+  margin: 12px 0 0;
+  padding-left: 1.25rem;
+}
+
+.faq-item .faq-body li + li {
+  margin-top: 6px;
+}
+
 /* ============ Contact ============ */
 .contact-grid {
   display: grid;

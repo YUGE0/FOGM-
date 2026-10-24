@@ -5,6 +5,7 @@ import { LEGAL_DOCS, LEGAL_ENTITIES } from "../data/legal";
 
 // Display order within each entity section.
 const ORDER = [
+  "privacy-policy",
   "mauritius-disclosure",
   "risk-warning",
   "additional-risk-disclosure",
@@ -24,7 +25,7 @@ export default function Legal() {
       <PageHero
         crumbs={[{ name: "Legal & Documents" }]}
         title="Legal & documents"
-        description="Each entity you can hold an account with publishes its own terms, disclosures and policies. FastOne Global Markets LLC (FOGM) acts only as a promoting and introducing entity."
+        description="FastOne Global Markets LLC (FOGM) publishes its own policies as a promoting and introducing entity. Partner entities publish the terms that apply to accounts opened with them."
         watermark="Legal"
       />
 
@@ -100,13 +101,13 @@ export default function Legal() {
             control client funds.
           </p>
 
-          <h2>Complaints</h2>
+          {/* <h2>Complaints</h2>
           <p>
             If you are unhappy with any aspect of our service, please see our{" "}
             <Link to="/complaints">complaints process</Link>, contact our support team at{" "}
             <a href="mailto:Support@fogm.com">Support@fogm.com</a>,
             or call +971 52 165 1531.
-          </p>
+          </p> */}
         </div>
       </section>
 

@@ -97,7 +97,7 @@ export default function Footer() {
               <li><Link to="/education">Education Hub</Link></li>
               <li><Link to="/faqs">FAQs</Link></li>
               <li><Link to="/legal">Legal &amp; Documents</Link></li>
-              <li><Link to="/legal/data-protection">Data Protection</Link></li>
+              <li><Link to="/legal/privacy-policy">Privacy Policy</Link></li>
               <li><Link to="/complaints">Complaints</Link></li>
             </ul>
           </div>
@@ -135,7 +135,7 @@ export default function Footer() {
             <nav>
               <Link to="/legal/terms-and-conditions">Terms and Conditions</Link>
               <Link to="/legal/risk-warning">Risk Disclosure</Link>
-              <Link to="/legal/security-statement-and-privacy-policy">Privacy Policy</Link>
+              <Link to="/legal/privacy-policy">Privacy Policy</Link>
               <Link to="/complaints">Complaints Procedure</Link>
               <Link to="/legal/kyc-aml">AML &amp; KYC Policy</Link>
             </nav>

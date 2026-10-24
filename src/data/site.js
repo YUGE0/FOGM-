@@ -44,8 +44,8 @@ export const NAV = [
       // { title: "Our Journey", href: "/company/journey" },
       { title: "Why Choose Us", href: "/company/why-fastone" },
       { title: "Regulation", href: "/company/regulation" },
-      { title: "Legal & Documents", href: "/legal" },
-      { title: "Complaints", href: "/complaints" },
+      // { title: "Legal & Documents", href: "/legal" },
+      //{ title: "Complaints", href: "/complaints" },
       { title: "Contact Us", href: "/contact" },
     ],
   },
@@ -309,83 +309,106 @@ export const PLATFORMS = {
 
 export const FAQ_GROUPS = [
   {
-    title: "Getting started",
+    title: "General & regulatory disclosures",
     items: [
       {
-        q: "How do I open an account?",
-        a: "Click Create Account, fill in your details, and provide proof of ID and address. Once verified, you can deposit funds and start trading. Normal processing time is 1 business day upon receipt of all necessary documents.",
+        q: "What is FastOne Global Markets LLC and what services do you provide?",
+        a: "FastOne Global Markets LLC is a licensed Category 5 Financial Promotion and Introducing Broker regulated by the Capital Market Authority (CMA). We connect clients with top-tier, internationally regulated execution brokers and financial institutions. Our services include financial promotion, client introduction, platform walkthroughs, and arranging client onboarding with our partner executing brokers.",
       },
       {
-        q: "What are the account opening requirements?",
-        a: "You need to be above 18 years of age. Required documents include proof of identity (passport, driving license or national ID), proof of address (utility bill, bank statement or tenancy contract) and bank account proof. All documents should be less than 3 months old.",
+        q: "Is FastOne Global Markets LLC a trading broker? Do you execute my trades?",
+        a: "No. As a CMA Category 5 licensee, FastOne Global Markets LLC does not execute trades, manage investment portfolios, or hold client funds. All trading orders are executed directly by third-party regulated executing brokers with whom your trading account is established.",
       },
       {
-        q: "Are my funds safe with FOGM?",
-        a: "Yes. All customer funds are segregated from the company's account and maintained in a segregated client account. In the unlikely event of insolvency, segregated client funds cannot be used to reimburse FOGM's creditors.",
-      },
-      {
-        q: "What are the operating hours?",
-        a: "The office operates 24 hours from Monday to Friday. Clients can reach support 24x7 during these days via online chat, phone, or email.",
+        q: "How is FastOne Global Markets LLC regulated?",
+        a: "FastOne Global Markets LLC is licensed and regulated by the UAE Capital Market Authority (CMA) under Category 5 (Promotion and Introducing). This license permits us to market financial products, introduce clients, and conduct promotional activities within approved regulatory guidelines.",
       },
     ],
   },
   {
-    title: "Deposits & withdrawals",
+    title: "Account opening & onboarding",
     items: [
       {
-        q: "How do I top up my account?",
-        a: "We accept funds in USD, EUR and GBP. You can remit funds online to the FOGM bank account and send us the remittance slip via email to Support@fogm.com, or transfer via Telegraphic Transfer (TT) and upload the details after logging in.",
+        q: "Who am I opening my trading account with?",
+        a: "While you are introduced through FastOne Global Markets LLC, your legal account relationship, client agreement, and trading account are maintained directly with our Partner Executing Brokers. During the onboarding process, you will review and sign customer agreements directly with the executing broker.",
       },
       {
-        q: "How long do withdrawals take?",
-        a: "Withdrawals take a minimum of 3–5 business days to process (Monday through Friday, excluding bank holidays). Withdrawal requests are accepted from 6:00 am to 11:00 am GMT; requests received after this time count towards the next working day.",
+        q: "How do I complete identity verification and KYC?",
+        a: "Onboarding follows a straightforward two-step process:",
+        list: [
+          "Register via FastOne Global Markets LLC’s referral link or portal.",
+          "Submit your identification (Passport / Emirates ID) and proof of address directly to the partner executing broker's secure portal to satisfy their regulatory compliance checks.",
+        ],
       },
       {
-        q: "Can I use other currencies to fund my account?",
-        a: "You can use USD, GBP, EUR and AED for funds transfer. A conversion rate will be applicable for non-USD currencies.",
+        q: "Can I trade directly on FastOne Global Markets LLC’s website or platform?",
+        a: "No. All order placements and trading operations occur on secure trading platforms (such as MetaTrader 4/5) provided directly by the partner executing broker. FastOne Global Markets LLC provides support and guidance, but does not operate a trading platform.",
       },
     ],
   },
   {
-    title: "Trading & margin",
+    title: "Deposits, withdrawals & client funds",
     items: [
       {
-        q: "What are the main risks involved with trading CFDs?",
-        a: "Leveraged products carry a high degree of risk. Small market movements can have a larger impact due to leverage, and market conditions such as high volatility or low liquidity may affect the effectiveness of stop loss or stop limit orders.",
+        q: "Where do I deposit my trading funds?",
+        a: "All client deposits must be made directly to the designated bank accounts or secure payment portals of the partner executing broker. FastOne Global Markets LLC will never request, receive, or accept client funds or cash on behalf of any executing broker.",
       },
       {
-        q: "When will I receive a margin call?",
-        a: "A margin call is initiated when total net equity (cash + unrealised P&L) falls below the maintenance margin. You then have 24 hours to top up your equity to the initial margin level. If Net Liquidation Value hits 30% of the initial margin, FOGM reserves the right to liquidate positions immediately.",
+        q: "How are my funds safeguarded?",
+        a: "Your funds are held directly by the partner executing broker in segregated client bank accounts with accredited banking institutions in accordance with their regulatory client money protection rules.",
       },
       {
-        q: "If I have an outstanding margin call, can I still trade?",
-        a: "Yes, you can trade to reduce or liquidate positions; however, you are not allowed to add a new position.",
-      },
-      {
-        q: "What is the maximum lot size for night-time trading?",
-        a: "From 21:00 to 06:59 GMT the maximum lot size is 20 lots per position across all account types for crypto, indices and major commodities (UKOIL, USOIL, XNGUSD, XAUUSD, XAGUSD and others). XNIUSD is limited to 10 lots. All other instruments have a night-time maximum of 60 lots.",
-      },
-      {
-        q: "What types of orders are available?",
-        a: "Day orders, Good-Till-Cancel (GTC) orders, market orders, limit orders, stop orders, and One-Cancels-the-Other (OCO) orders that pair a limit and a stop order together.",
+        q: "How do I request a withdrawal?",
+        a: "Withdrawals are submitted directly through your personal client portal with the executing broker. The executing broker processes the request and remits the funds to your registered bank account or original payment method. FastOne Global Markets LLC does not handle or process client funds or withdrawals.",
       },
     ],
   },
   {
-    title: "Support",
+    title: "Fees, pricing & support",
     items: [
       {
-        q: "Who can I contact for enquiries on trading?",
-        a: "Reach us through the website chat, call +971 52 165 1531, or email Support@fogm.com. Existing customers can also use the secured login chat.",
+        q: "Are there additional charges for opening an account through FastOne Global Markets LLC?",
+        a: "No. You receive the exact same pricing, spreads, and execution terms offered directly by the executing broker. Clients introduced by FastOne Global Markets LLC may also gain access to dedicated local support and educational resources at no additional cost.",
       },
       {
-        q: "Where can I view my account statements?",
-        a: "Log in to your trading platform (MT4/MT5) to view trades and statements online. Daily, monthly and quarterly statements are also delivered via email.",
+        q: "How is FastOne Global Markets LLC compensated?",
+        a: "FastOne Global Markets LLC receives an introduction/referral fee or commission directly from the partner executing broker for facilitating client introductions. This fee is paid directly by the broker and does not alter your standard trading costs or spreads.",
       },
       {
-        q: "Can I appoint someone to trade on my behalf?",
-        a: "Yes, you may appoint a discretionary trader through a Trade Authorisation / Power of Attorney (POA) form signed by both parties. The mandate can be revoked with a letter of revocation.",
+        q: "What ongoing support will FastOne Global Markets LLC provide?",
+        a: "FastOne Global Markets LLC serves as your primary point of contact for:",
+        listType: "ul",
+        list: [
+          "Administrative onboarding and account setup guidance.",
+          "Platform orientation and walkthroughs.",
+          "Educational materials, webinars, and market insight resources.",
+          "Coordinating queries with the executing broker’s customer support team.",
+        ],
       },
     ],
+  },
+  {
+    title: "Dispute resolution & customer support",
+    items: [
+      {
+        q: "Who should I contact regarding order execution or trading queries?",
+        a: "Because execution occurs on the partner broker’s infrastructure, order execution inquiries or trade discrepancies must be directed to the executing broker's support team. FastOne Global Markets LLC can assist you in contacting their support channels or logging a support ticket.",
+      },
+      {
+        q: "How do I update my personal account information?",
+        a: "Personal details (such as address, phone number, or banking details) must be updated directly within your executing broker’s client portal to satisfy strict Anti-Money Laundering (AML) and verification standards.",
+      },
+    ],
+  },
+];
+
+export const FAQ_DISCLOSURES = [
+  {
+    title: "Licensing disclosure",
+    text: "FastOne Global Markets LLC is licensed and regulated by the Capital Market Authority (CMA) under Category 5 for Financial Promotion and Introducing activities. FastOne Global Markets LLC operates strictly as an introducing firm and does not execute financial transactions, manage client portfolios, or hold client money or assets.",
+  },
+  {
+    title: "Financial risk warning",
+    text: "Leveraged trading in financial instruments carries a high level of risk and may not be suitable for all investors. You should ensure you fully understand the risks involved and seek independent financial advice if necessary prior to entering into any agreement with an executing broker.",
   },
 ];

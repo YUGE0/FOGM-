@@ -6,6 +6,12 @@
 // it publishes its own document set.
 export const LEGAL_ENTITIES = [
   {
+    id: "fogm",
+    name: "FastOne Global Markets LLC (FOGM)",
+    licence:
+      "Licensed and regulated by the UAE Capital Market Authority (CMA) under Category 5 (Promotion and Introducing) · License No. 20200000326",
+  },
+  {
     id: "mauritius",
     name: "FastOne Global Financial Markets Limited",
     licence: "Regulated by the Financial Services Commission of Mauritius · License C113011860",
@@ -13,6 +19,120 @@ export const LEGAL_ENTITIES = [
 ];
 
 export const LEGAL_DOCS = {
+  "privacy-policy": {
+    entity: "fogm",
+    name: "Privacy Policy",
+    summary:
+      "How FastOne Global Markets LLC collects, uses, shares and protects personal data as a CMA Category 5 introducing firm.",
+    body: [
+      {
+        p: "FastOne Global Markets LLC (FOGM) (“Company”, “we”, “us”, or “our”) respects your privacy and is committed to protecting your personal data in accordance with applicable data privacy laws, including UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data (“UAE Data Protection Law”) and relevant regulatory directives issued by the Capital Market Authority (CMA).",
+      },
+      { h2: "1. Introduction and regulatory scope" },
+      { h3: "Regulatory scope notice" },
+      {
+        p: "We operate strictly as a Category 5 Licensee under the CMA regulatory framework. Our licensed activities are restricted to Promotion and Introducing Services.",
+      },
+      {
+        ul: [
+          "We do not hold client funds, open or maintain trading accounts, execute financial transactions, or provide discretionary investment management services.",
+          "Our role is limited to introducing prospective clients to licensed financial institutions and foreign brokerages (“Partner Institutions”) and promoting financial products and services offered by such regulated entities.",
+        ],
+      },
+      {
+        p: "This Privacy Policy explains how we collect, process, disclose, and protect your personal data when you use our website, interact with our promotional activities, or utilize our introducing services.",
+      },
+      { h2: "2. Personal data we collect" },
+      {
+        p: "We collect personal information necessary to deliver introduction and promotional services, fulfil regulatory due diligence duties, and verify eligibility under CMA rules.",
+      },
+      {
+        ol: [
+          "Contact Information: Full name, business title, company affiliation, email address, physical address, and telephone number.",
+          "Identification & Professional Eligibility Data: Emirates ID details, passport details, nationality, date of birth, and documentation required to verify your status as a Retail client, Professional Investor or qualified counterparty as defined under CMA standards (e.g., net asset declarations, institutional status).",
+          "Inquiry & Investor Preferences: Information submitted via inquiry forms, event sign-ups, or consultations regarding your interest in financial products or trading environments offered by Partner Institutions.",
+          "Technical & Usage Data: IP address, device identifiers, browser type, pages visited, referral URLs, and interaction data collected automatically via cookies and web analytics when accessing our digital platforms.",
+          "Marketing & Communication Preferences: Consent records, subscription preferences for market insights, and records of interaction with direct marketing communications.",
+        ],
+      },
+      {
+        p: "Sensitive Personal Data: We do not knowingly collect “special categories” of personal data (e.g., health information, political opinions, biometric data for identification). Please refrain from sending sensitive data to us through our platforms.",
+      },
+      { h2: "3. How we use your personal data and lawful bases" },
+      { p: "We process personal data for the following specific purposes:" },
+      {
+        ul: [
+          "Facilitating Introductions: Connecting you with recognized Partner Institutions (e.g., foreign/domestic execution brokers, clearing firms) upon your request.",
+          "Financial Promotion & Marketing: Delivering market research, product updates, webinars, and promotional material regarding Partner Institutions.",
+          "Investor Qualification & Due Diligence: Verifying that prospective clients meet the statutory criteria for Professional Investors before engaging in promotional activities, in line with CMA regulations. (Lawful Basis: Legal & Regulatory Obligation)",
+          "Service Analytics & Website Optimization: Monitoring website performance, measuring campaign effectiveness, and securing our digital communications. (Lawful Basis: Legitimate Interest)",
+        ],
+      },
+      { h2: "4. Sharing and disclosure of personal data" },
+      {
+        p: "Because our primary function is Introducing and Promoting, sharing data with third parties is inherent to our services. We do not sell your personal data to third-party data brokers.",
+      },
+      { p: "We may disclose your data to:" },
+      {
+        ol: [
+          "Licensed Partner Institutions: Foreign or domestic regulated brokers, liquidity providers, and financial institutions to whom we introduce you so they can perform onboarding, Know-Your-Customer (KYC) checks, and account opening procedures.",
+          "Regulatory & Government Bodies: The Capital Market Authority (CMA), Central Bank of the UAE (CBUAE), law enforcement agencies, or tax authorities when legally required or mandated by court order.",
+          "Service Providers & IT Vendors: Cloud hosting providers, CRM system vendors, and email delivery platforms operating under strict confidentiality and data-processing agreements.",
+          "Auditors & Professional Advisers: Legal counsel, compliance consultants, and external auditors to maintain our Category 5 license obligations.",
+        ],
+      },
+      { h2: "5. International data transfers" },
+      {
+        p: "When introducing you to offshore regulated brokerages or utilizing global cloud infrastructure, your personal data may be transferred to or stored in countries outside the UAE.",
+      },
+      {
+        p: "When cross-border transfers occur, we ensure adequate protection standards are in place by adhering to standard contractual clauses, ensuring the destination country provides an adequate level of protection under UAE Data Protection Law, or obtaining your explicit consent where required.",
+      },
+      { h2: "6. Data retention" },
+      {
+        p: "We retain personal data only for as long as necessary to fulfill the purposes for which it was collected, including satisfying legal, accounting, compliance, and regulatory record-keeping rules.",
+      },
+      {
+        ul: [
+          "Inquiry & Lead Records: Retained for up to 3–5 years from the date of last contact or until you withdraw consent.",
+          "Compliance & Due Diligence Records: Retained for a minimum of 10 years in accordance with CMA Anti-Money Laundering (AML) and record-keeping regulations.",
+        ],
+      },
+      { h2: "7. Data security" },
+      {
+        p: "We implement appropriate technical, organizational, and physical measures to safeguard personal data against unauthorized access, disclosure, alteration, or destruction. Measures include end-to-end encryption, strict access controls, firewalls, and routine vulnerability assessments.",
+      },
+      { h2: "8. Your legal rights" },
+      {
+        p: "Subject to applicable regulations, you possess specific rights regarding your personal data:",
+      },
+      {
+        ul: [
+          "Right of Access & Data Portability: Request a copy of the personal data we hold about you.",
+          "Right to Rectification: Request correction of inaccurate or incomplete information.",
+          "Right to Erasure (“Right to be Forgotten”): Request deletion of your personal data where retention is no longer legally mandated.",
+          "Right to Object & Opt-Out: Object to direct marketing or withdraw consent for promotional communications at any time by clicking “Unsubscribe” in our emails.",
+          "Right to Restrict Processing: Request restriction of processing under certain legal conditions.",
+        ],
+      },
+      {
+        p: "To exercise any of these rights, please contact our Data Protection Officer at Support@fogm.com.",
+      },
+      { h2: "9. Third-party links and partner websites" },
+      {
+        p: "Our website and promotional materials contain links to websites, trading platforms, and resources operated by independent Partner Institutions or third parties. We do not control their privacy practices. Once you leave our domain or are redirected to a broker’s onboarding portal, we encourage you to read their respective privacy policies.",
+      },
+      { h2: "10. Changes to this privacy policy" },
+      {
+        p: "We may update this Privacy Policy periodically to reflect operational changes or evolving regulatory standards set by the CMA or UAE Data Protection Authority. Any modifications will be posted on this page with an updated “Effective Date.”",
+      },
+      { h2: "11. Contact us and complaints" },
+      {
+        p: "If you have questions about this Privacy Notice, or have a data protection concern, please contact us: Office #4, Clover Bay, Burj Khalifa Street, Dubai, United Arab Emirates. Email: Support@fogm.com.",
+      },
+    ],
+  },
+
   "mauritius-disclosure": {
     entity: "mauritius",
     name: "Mauritius Legal Disclosure",

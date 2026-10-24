@@ -7,6 +7,20 @@ export default function FaqList({ title, items }) {
           <summary>{item.q}</summary>
           <div className="faq-body">
             <p>{item.a}</p>
+            {item.list &&
+              (item.listType === "ul" ? (
+                <ul>
+                  {item.list.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              ) : (
+                <ol>
+                  {item.list.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ol>
+              ))}
           </div>
         </details>
       ))}

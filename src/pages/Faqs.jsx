@@ -1,7 +1,7 @@
 import PageHero from "../components/PageHero";
 import FaqList from "../components/FaqList";
 import CtaBand from "../components/CtaBand";
-import { FAQ_GROUPS } from "../data/site";
+import { FAQ_DISCLOSURES, FAQ_GROUPS } from "../data/site";
 
 export default function Faqs() {
   return (
@@ -9,13 +9,25 @@ export default function Faqs() {
       <PageHero
         crumbs={[{ name: "FAQs" }]}
         title="Frequently asked questions"
-        description="Answers to the most common questions about accounts, funding, trading and margin."
+        description="Answers about regulation, onboarding, client funds, fees and support, plus licensing and risk disclosures."
       />
 
       <section className="section">
         <div className="container">
           {FAQ_GROUPS.map((g) => (
             <FaqList key={g.title} title={g.title} items={g.items} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section section--soft">
+        <div className="container prose">
+          <h2>Regulatory disclosures &amp; risk warnings</h2>
+          {FAQ_DISCLOSURES.map((item) => (
+            <div key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
           ))}
         </div>
       </section>

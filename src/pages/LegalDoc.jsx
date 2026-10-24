@@ -20,7 +20,7 @@ export default function LegalDoc() {
       />
 
       <section className="section">
-        <div className="container prose">
+        <div className={`container prose${slug === "privacy-policy" ? " prose--justify" : ""}`}>
           <Blocks blocks={doc.body} />
         </div>
       </section>

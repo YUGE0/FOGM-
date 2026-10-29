@@ -1,5 +1,10 @@
-// The official FOGM gradient logo (bull mark + wordmark), trimmed to its
-// content bounds with the white matte removed so it sits on any surface.
+// Official FOGM gradient logo (bull mark + wordmark).
 export default function Logo({ className = "", alt = "FOGM" }) {
-  return <img className={`logo ${className}`.trim()} src="/images/fogm-logo.png" alt={alt} />;
+  return (
+    <img
+      className={`logo ${className}`.trim()}
+      src="/images/19_FOGM_logo_gradient_transparent.svg"
+      alt={alt}
+    />
+  );
 }

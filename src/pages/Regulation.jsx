@@ -16,35 +16,37 @@ export default function Regulation() {
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Our role</div>
-            <h2>FOGM promotes and introduces — it does not hold your money</h2>
+            <h2>FastOne Global Markets LLC arranges and introduces — it does not hold your money</h2>
             <p>
-              Being straight about who does what matters more than a badge. Here is exactly where
-              FOGM sits, and who handles your account.
+              Being transparent about our exact role matters more than a badge. Here is where
+              FastOne Global Markets LLC sits in your trading journey.
             </p>
           </div>
           <div className="feature-grid">
             <div className="feature-card">
-              <h3>UAE CMA licensed</h3>
+              <h3>FastOne Global Markets LLC</h3>
               <p className="method-note">Licence No. C113011860</p>
               <p>
-                FOGM is licensed and regulated by the UAE Capital Market Authority (“CMA”), formerly
-                the Securities and Commodities Authority (“SCA”).
+                FastOne Global Markets LLC is licensed and regulated by the UAE Capital Market
+                Authority (“CMA”), formerly the Securities and Commodities Authority (“SCA”), to
+                facilitate multi-asset market access.
               </p>
             </div>
             <div className="feature-card">
-              <h3>Promoting &amp; introducing only</h3>
+              <h3>FastOne Global Markets LLC introduces</h3>
               <p className="method-note">Scope of our licence</p>
               <p>
-                FOGM does not execute trades, operate trading accounts, provide brokerage services,
-                or receive, hold or control client funds.
+                FastOne Global Markets LLC introduces clients and arranges access to regulated global
+                venues across forex, equities, commodities, indices, and derivatives without
+                executing trades or holding funds.
               </p>
             </div>
             <div className="feature-card">
-              <h3>Your account provider</h3>
-              <p className="method-note">Where your money sits</p>
+              <h3>Your regulated counterparty</h3>
+              <p className="method-note">Where your account sits</p>
               <p>
-                Onboarding, KYC/AML, execution, deposits, withdrawals and custody of funds are
-                handled exclusively by the entity you open an account with.
+                Onboarding, KYC/AML, trade execution, deposits, withdrawals, and custody of funds
+                are handled exclusively by the regulated executing entity you open an account with.
               </p>
             </div>
           </div>

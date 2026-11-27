@@ -43,8 +43,10 @@ export default function Footer() {
           <div className="site-footer__brand">
             <Logo />
             <p>
-              FastOne Global Markets LLC (FOGM) — a UAE CMA-licensed promoting and introducing
-              entity for regulated trading on currencies, metals, energy, indices and futures.
+              FastOne Global Markets LLC operates as a UAE Capital Market Authority (CMA) licensed
+              introducing entity, providing institutional grade access to regulated multi-asset
+              trading across foreign exchange, equities, precious metals, energy, indices, and
+              derivatives including CFDs and futures.
             </p>
             <div className="site-footer__social">
               {socials.map((s) => (
@@ -110,17 +112,17 @@ export default function Footer() {
             No. 20200000326.
           </p>
           <p>
-            FOGM acts solely as a promoting and introducing entity. Under separate Promotion and
-            Introduction Agreements, FOGM introduces eligible clients to FastOne Global Financial
-            Markets Limited, regulated by the Financial Services Commission of Mauritius – License
+            FastOne Global Markets LLC acts solely as a introducing entity. Under separate
+            Introduction Agreements, introduces eligible clients to FastOne Global Financial Markets
+            Limited, regulated by the Financial Services Commission of Mauritius – License
             C113011860.
           </p>
           <p>
-            FOGM does not execute trades, operate trading accounts, provide brokerage services, or
-            receive, hold or control client funds. Client onboarding, KYC and AML verification,
-            account opening, trade execution, deposits, withdrawals and custody of client funds are
-            handled exclusively by the entity with which the client opens an account, subject to its
-            own terms, policies and applicable laws.
+            FastOne Global Markets LLC does not execute trades, operate trading accounts, provide
+            brokerage services, or receive, hold or control client funds. Client onboarding, KYC and
+            AML verification, account opening, trade execution, deposits, withdrawals and custody of
+            client funds are handled exclusively by the entity with which the client opens an
+            account, subject to its own terms, policies and applicable laws.
           </p>
           <p>
             <strong>Risk Warning:</strong> Trading forex, CFDs and other leveraged products involves

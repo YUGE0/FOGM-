@@ -23,7 +23,7 @@ export default function About() {
       <PageHero
         crumbs={[{ name: "Company" }, { name: "About FOGM" }]}
         title="About FastOne Global Markets LLC"
-        description="FastOne Global Markets LLC is a recently established financial intermediary regulated by the Capital Market Authority (CMA) as a promoting and introducing entity. While our UAE entity represents the newest milestone in our expansion, we operate as part of an established global financial group whose journey began in 2013."
+        description="FastOne Global Markets LLC is a recently established financial intermediary regulated by the Capital Market Authority (CMA) as an introducing entity. While our UAE entity represents the newest milestone in our expansion, we operate as part of an established global financial group whose journey began in 2013."
       />
 
       <section className="section">

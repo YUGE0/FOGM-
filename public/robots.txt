@@ -1,0 +1,53 @@
+# ==============================================================================
+# FOGM (FastOne Global Markets) - Official Robots.txt
+# ==============================================================================
+
+User-agent: *
+
+# --- ALLOW PUBLIC LANDING PAGES ---
+Allow: /
+Allow: /accounts
+Allow: /markets
+Allow: /platforms
+Allow: /education
+Allow: /about
+Allow: /partners
+Allow: /legal
+
+# --- DISALLOW PRIVATE PORTALS & BACKEND ENDPOINTS ---
+Disallow: /client-portal/
+Disallow: /portal/
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /register
+Disallow: /kyc/
+Disallow: /deposit/
+Disallow: /withdrawal/
+Disallow: /account-settings/
+Disallow: /checkout/
+
+# --- DISALLOW API & SYSTEM ASSETS ---
+Disallow: /api/
+Disallow: /v1/
+Disallow: /v2/
+Disallow: /graphql
+Disallow: /_next/
+Disallow: /assets/private/
+Disallow: /admin/
+Disallow: /cdn-cgi/
+
+# --- DISALLOW SEARCH, FILTER & INTERNAL QUERY PARAMS ---
+Disallow: /*?*search=
+Disallow: /*?*filter=
+Disallow: /*?*utm_
+Disallow: /*?*gclid=
+Disallow: /*?*fbclid=
+
+# --- DISALLOW STAGING & DRAFT PAGES ---
+Disallow: /staging/
+Disallow: /test/
+Disallow: /draft/
+Disallow: /temp/
+
+# --- SITEMAP REFERENCE ---
+Sitemap: <a href="https://www.fogm.com/sitemap.xml" rel="noreferrer noopener" title="https://www.fogm.com/sitemap.xml" target="_blank">https://www.fogm.com/sitemap.xml</a>

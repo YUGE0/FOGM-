@@ -1,60 +1,91 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
-import "./reset.css";
-import Picker from "./redesign-options/Picker";
-import OptionLayout from "./redesign-options/OptionLayout";
-import OptionHome from "./redesign-options/Homes";
-import {
-  AboutPage,
-  AccountsPage,
-  ArticlePage,
-  ComplaintsPage,
-  ContactPage,
-  DepositsPage,
-  EducationPage,
-  FaqsPage,
-  JourneyPage,
-  LegalDocPage,
-  LegalPage,
-  LiquidityPage,
-  MarketPage,
-  MissingPage,
-  PartnersPage,
-  PlatformPage,
-  PricingPage,
-  RegulationPage,
-  WhyPage,
-} from "./redesign-options/Pages";
-
-const optionRoutes = [
-  { index: true, element: <OptionHome /> },
-  { path: "trading/accounts", element: <AccountsPage /> },
-  { path: "trading/pricing", element: <PricingPage /> },
-  { path: "trading/deposits-withdrawals", element: <DepositsPage /> },
-  { path: "markets/:market", element: <MarketPage /> },
-  { path: "platforms/:platform", element: <PlatformPage /> },
-  { path: "company/about", element: <AboutPage /> },
-  { path: "company/why-fastone", element: <WhyPage /> },
-  { path: "company/regulation", element: <RegulationPage /> },
-  { path: "company/journey", element: <JourneyPage /> },
-  { path: "contact", element: <ContactPage /> },
-  { path: "partners", element: <PartnersPage /> },
-  { path: "liquidity", element: <LiquidityPage /> },
-  { path: "faqs", element: <FaqsPage /> },
-  { path: "education", element: <EducationPage /> },
-  { path: "education/:slug", element: <ArticlePage /> },
-  { path: "legal", element: <LegalPage /> },
-  { path: "legal/:slug", element: <LegalDocPage /> },
-  { path: "complaints", element: <ComplaintsPage /> },
-  { path: "*", element: <MissingPage /> },
-];
+import { createBrowserRouter, RouterProvider, Navigate, useParams } from "react-router-dom";
+import "./styles/global.css";
+import "./styles/v17.css";
+import Layout from "./components/Layout";
+import Home from "./pages/Home";
+import Accounts from "./pages/Accounts";
+import Pricing from "./pages/Pricing";
+import Deposits from "./pages/Deposits";
+import MarketPage from "./pages/MarketPage";
+import PlatformPage from "./pages/PlatformPage";
+import About from "./pages/About";
+import WhyFastone from "./pages/WhyFastone";
+import Regulation from "./pages/Regulation";
+import Journey from "./pages/Journey";
+import Contact from "./pages/Contact";
+import Partners from "./pages/Partners";
+import Liquidity from "./pages/Liquidity";
+import Faqs from "./pages/Faqs";
+import Education from "./pages/Education";
+import EducationArticle from "./pages/EducationArticle";
+import Legal from "./pages/Legal";
+import LegalDoc from "./pages/LegalDoc";
+import Complaints from "./pages/Complaints";
+import NotFound from "./pages/NotFound";
 
 const router = createBrowserRouter([
-  { path: "/", element: <Navigate to="/options" replace /> },
-  { path: "/options", element: <Picker /> },
-  { path: "/options/:option", element: <OptionLayout />, children: optionRoutes },
+  {
+    path: "/",
+    element: <Layout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: "trading/accounts", element: <Accounts /> },
+      { path: "trading/pricing", element: <Pricing /> },
+      { path: "trading/deposits-withdrawals", element: <Deposits /> },
+      { path: "markets/:market", element: <MarketPage /> },
+      { path: "platforms/:platform", element: <PlatformPage /> },
+      { path: "company/about", element: <About /> },
+      { path: "company/why-fastone", element: <WhyFastone /> },
+      { path: "company/regulation", element: <Regulation /> },
+      { path: "company/journey", element: <Journey /> },
+      { path: "contact", element: <Contact /> },
+      { path: "partners", element: <Partners /> },
+      { path: "liquidity", element: <Liquidity /> },
+      { path: "faqs", element: <Faqs /> },
+      { path: "education", element: <Education /> },
+      { path: "education/:slug", element: <EducationArticle /> },
+      { path: "legal", element: <Legal /> },
+      { path: "legal/:slug", element: <LegalDoc /> },
+      { path: "complaints", element: <Complaints /> },
+
+      // Redirects from old site URLs
+      { path: "account-comparison", element: <Navigate to="/trading/accounts" replace /> },
+      { path: "pricing-model", element: <Navigate to="/trading/pricing" replace /> },
+      { path: "deposits-and-withdrawls", element: <Navigate to="/trading/deposits-withdrawals" replace /> },
+      { path: "currencies", element: <Navigate to="/markets/currencies" replace /> },
+      { path: "metals", element: <Navigate to="/markets/metals" replace /> },
+      { path: "energy", element: <Navigate to="/markets/energy" replace /> },
+      { path: "indices", element: <Navigate to="/markets/indices" replace /> },
+      { path: "cfd", element: <Navigate to="/markets/futures" replace /> },
+      { path: "markets/cfd", element: <Navigate to="/markets/futures" replace /> },
+      { path: "about", element: <Navigate to="/company/about" replace /> },
+      { path: "why-choose-us", element: <Navigate to="/company/why-fastone" replace /> },
+      { path: "regulation", element: <Navigate to="/company/regulation" replace /> },
+      { path: "journey", element: <Navigate to="/company/journey" replace /> },
+      { path: "introducing-broker", element: <Navigate to="/partners" replace /> },
+      { path: "education-hub", element: <Navigate to="/education" replace /> },
+      { path: "education-hub/:slug", element: <EducationHubRedirect /> },
+      { path: "kyc-aml", element: <Navigate to="/legal/kyc-aml" replace /> },
+      { path: "data-protection", element: <Navigate to="/legal/data-protection" replace /> },
+      { path: "desktop/metatrader4", element: <Navigate to="/platforms/metatrader-4" replace /> },
+      { path: "desktop/metatrader5", element: <Navigate to="/platforms/metatrader-5" replace /> },
+      { path: "mobile/metatrader4", element: <Navigate to="/platforms/metatrader-4" replace /> },
+      { path: "mobile/metatrader5", element: <Navigate to="/platforms/metatrader-5" replace /> },
+      { path: "web/metatrader4", element: <Navigate to="/platforms/metatrader-4" replace /> },
+      { path: "web/metatrader5", element: <Navigate to="/platforms/metatrader-5" replace /> },
+
+      { path: "*", element: <NotFound /> },
+    ],
+  },
 ]);
+
+// /education-hub/<article> → /education/<article>
+function EducationHubRedirect() {
+  const { slug } = useParams();
+  return <Navigate to={`/education/${slug}`} replace />;
+}
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

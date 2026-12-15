@@ -1,8 +1,5 @@
 import React from "react";
-import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider, Navigate, useParams } from "react-router-dom";
-import "./styles/global.css";
-import "./styles/v17.css";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Accounts from "./pages/Accounts";
@@ -87,8 +84,6 @@ function EducationHubRedirect() {
   return <Navigate to={`/education/${slug}`} replace />;
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <RouterProvider router={router} />
-  </React.StrictMode>
-);
+export default function App() {
+  return <RouterProvider router={router} />;
+}

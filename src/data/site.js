@@ -1,57 +1,56 @@
 export const LOGIN_URL = "https://app.fogm.com/";
-export const REGISTER_URL = "https://app.fogm.com/signup";
+export const REGISTER_URL = "https://app.fogm.com/ref/2NW2CQ4N";
 
 export const NAV = [
   {
     title: "Trading",
     items: [
-      { title: "Accounts", href: "/trading/accounts" },
-      { title: "Pricing & Execution", href: "/trading/pricing" },
-      { title: "Deposits & Withdrawals", href: "/trading/deposits-withdrawals" },
+      { title: "Accounts", href: "/trading/accounts", desc: "Standard, Raw Spread and Zero Spread, side by side." },
+      { title: "Pricing & Execution", href: "/trading/pricing", desc: "NDD execution, speed and fill statistics." },
+      { title: "Deposits & Withdrawals", href: "/trading/deposits-withdrawals", desc: "Fund your account from $10." },
+      { title: "Margin calculator", href: "/#calculator", desc: "Work out margin, spread and pip value." },
     ],
   },
   {
     title: "Markets",
     items: [
-      { title: "Currencies", href: "/markets/currencies" },
-      { title: "Metals", href: "/markets/metals" },
-      { title: "Energy", href: "/markets/energy" },
-      { title: "Indices", href: "/markets/indices" },
-      { title: "Futures", href: "/markets/futures" },
+      { title: "Currencies", href: "/markets/currencies", desc: "Majors, minors and exotics, 24/5." },
+      { title: "Metals", href: "/markets/metals", desc: "Gold, silver, platinum and palladium." },
+      { title: "Energy", href: "/markets/energy", desc: "Brent, WTI and natural gas." },
+      { title: "Indices", href: "/markets/indices", desc: "US, European and Asian benchmarks." },
+      { title: "Futures", href: "/markets/futures", desc: "Metals, currencies, indices and energies." },
     ],
   },
   {
     title: "Platforms",
     items: [
-      { title: "MetaTrader 4", href: "/platforms/metatrader-4" },
-      { title: "MetaTrader 5", href: "/platforms/metatrader-5" },
+      { title: "MetaTrader 4", href: "/platforms/metatrader-4", desc: "The classic — lightweight and EA-friendly." },
+      { title: "MetaTrader 5", href: "/platforms/metatrader-5", desc: "More timeframes, depth of market, calendar." },
     ],
   },
   {
     title: "Education",
     items: [
-      { title: "Education Hub", href: "/education" },
-      { title: "Trading 101", href: "/education/trading-101" },
-      { title: "Your Risk Guide", href: "/education/risk-guide" },
-      { title: "Trading Strategies 101", href: "/education/trading-strategies-101" },
-      { title: "Trading Psychology", href: "/education/trading-psychology" },
+      { title: "Education Hub", href: "/education", desc: "All guides in one place." },
+      { title: "Trading 101", href: "/education/trading-101", desc: "CFDs, markets, margin and leverage." },
+      { title: "Your Risk Guide", href: "/education/risk-guide", desc: "The risks of trading and how to manage them." },
+      { title: "Trading Strategies 101", href: "/education/trading-strategies-101", desc: "Day, swing, scalping, trend and position." },
+      { title: "Trading Psychology", href: "/education/trading-psychology", desc: "Discipline under pressure." },
     ],
   },
   {
     title: "Company",
     items: [
-      { title: "About FOGM", href: "/company/about" },
-      // { title: "Our Journey", href: "/company/journey" },
-      { title: "Why Choose Us", href: "/company/why-fastone" },
-      { title: "Regulation", href: "/company/regulation" },
-      // { title: "Legal & Documents", href: "/legal" },
-      //{ title: "Complaints", href: "/complaints" },
-      { title: "Contact Us", href: "/contact" },
+      { title: "About Fastone", href: "/company/about", desc: "Who we are and what we do." },
+      { title: "Why Choose Us", href: "/company/why-fastone", desc: "Instruments, spreads, execution, support." },
+      { title: "Liquidity", href: "/liquidity", desc: "Institutional liquidity and direct pricing." },
+      { title: "Partners", href: "/partners", desc: "Earn up to 75% as an Introducing Broker." },
+      { title: "Legal & Documents", href: "/legal", desc: "Risk disclosure, data protection, restrictions." },
+      { title: "Complaints", href: "/complaints", desc: "How to raise a complaint with us." },
     ],
   },
-  { title: "Liquidity", href: "/liquidity" },
-  { title: "Partners", href: "/partners" },
   { title: "FAQs", href: "/faqs" },
+  { title: "Contact Us", href: "/contact" },
 ];
 
 export const ACCOUNTS = [

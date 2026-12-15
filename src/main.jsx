@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider, Navigate, useParams } from "react-router-dom";
 import "./styles/global.css";
+import "./styles/v17.css";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Accounts from "./pages/Accounts";

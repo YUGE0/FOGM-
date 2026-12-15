@@ -1,29 +1,50 @@
 import { Link } from "react-router-dom";
-import { REGISTER_URL } from "../data/site";
+import DotField from "./DotField";
+import Roll from "./Roll";
+import { LOGIN_URL, REGISTER_URL } from "../data/site";
+
+function Action({ href, className, children }) {
+  const label = <Roll>{children}</Roll>;
+  if (href.startsWith("http")) {
+    return (
+      <a className={className} href={href} data-fx target="_blank" rel="noopener noreferrer">
+        {label}
+      </a>
+    );
+  }
+  return (
+    <Link className={className} to={href} data-fx>
+      {label}
+    </Link>
+  );
+}
 
 export default function CtaBand({
-  title = "Ready to start trading?",
-  text = "Open an account in minutes and access global markets with FOGM.",
-  buttonText = "Open Account",
+  title = "Make your move.",
+  text = "Open a Standard account from $10 and trade currencies, metals, energy, indices and futures on MT4 and MT5.",
+  buttonText = "Create Account",
   buttonHref = REGISTER_URL,
-  kicker = "Get started",
+  secondaryText = "Log in",
+  secondaryHref = LOGIN_URL,
 }) {
-  const external = buttonHref.startsWith("http");
   return (
-    <section className="cta-full">
-      <div className="container">
-        <div className="cta-full__kicker">{kicker}</div>
-        <h2>{title}</h2>
-        {text && <p>{text}</p>}
-        {external ? (
-          <a href={buttonHref} className="btn btn--primary">
+    <section className="sec cta-sec">
+      <div className="cta-band">
+        <DotField gap={24} a0={0.25} dot="#BFD0FF" hi="#FFFFFF" />
+        <div>
+          <h2>{title}</h2>
+          {text && <p>{text}</p>}
+        </div>
+        <div className="acts">
+          <Action href={buttonHref} className="btn btn--light btn-lg">
             {buttonText}
-          </a>
-        ) : (
-          <Link to={buttonHref} className="btn btn--primary">
-            {buttonText}
-          </Link>
-        )}
+          </Action>
+          {secondaryHref && (
+            <Action href={secondaryHref} className="btn btn--on-blue btn-lg">
+              {secondaryText}
+            </Action>
+          )}
+        </div>
       </div>
     </section>
   );

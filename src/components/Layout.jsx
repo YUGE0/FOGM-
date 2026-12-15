@@ -28,14 +28,20 @@ const REVEAL_SELECTORS = [
 ].join(", ");
 
 export default function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
-  // Jump to top INSTANTLY on navigation. `html { scroll-behavior: smooth }` is
-  // set for in-page anchors, and it would otherwise animate this reset — making
-  // a route change look identical to a same-page "scroll to top" link.
+  // Jump to top on navigation. A hash (the margin calculator) scrolls to that
+  // section after the new page has mounted.
   useEffect(() => {
+    if (hash) {
+      const id = hash.slice(1);
+      requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      });
+      return;
+    }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   // Scroll-reveal: fade/slide elements in as they enter the viewport,
   // staggering siblings inside the same parent.
@@ -69,6 +75,29 @@ export default function Layout() {
       els.forEach((el) => el.classList.remove("reveal", "reveal--in"));
     };
   }, [pathname]);
+
+  // Click ripple used on buttons in the reference site.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const onDown = (e) => {
+      const el = e.target.closest?.(".btn, [data-fx], .seg button");
+      if (!el) return;
+      if (getComputedStyle(el).position === "static") el.style.position = "relative";
+      el.style.overflow = "hidden";
+      const r = el.getBoundingClientRect();
+      const s = Math.max(r.width, r.height) * 2.2;
+      const sp = document.createElement("span");
+      sp.style.cssText = `position:absolute;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px;width:${s}px;height:${s}px;border-radius:50%;background:currentColor;opacity:.12;transform:scale(0);pointer-events:none;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s ease`;
+      el.appendChild(sp);
+      requestAnimationFrame(() => {
+        sp.style.transform = "scale(1)";
+        sp.style.opacity = "0";
+      });
+      setTimeout(() => sp.remove(), 600);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, []);
 
   // Cursor-tracking glow on cards (feeds --mx/--my used by card ::before layers).
   useEffect(() => {

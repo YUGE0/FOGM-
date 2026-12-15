@@ -1,59 +1,53 @@
 /* ==========================================================================
-   FOGM — design system v5
-   Brand palette: #000000 · #333333 · #3533CD · #FFFFFF (+ blue gradients).
-
-   Single light theme: white surfaces, black type, brand-blue accents.
+   Fastone Markets — dark navy theme (v17)
+   Surfaces: #060D1C · #0C1830 · #08132A. Accent: #1747E6 / #7EA0FF.
    ========================================================================== */
 
-/* ---- Shared, theme-independent tokens ---- */
 :root {
-  --blue: #3533cd;
-  --blue-2: #5a58ff;
-  --mint-soft: rgba(53, 51, 205, 0.16);
-  --violet: #3533cd;
-  --cyan: #5a58ff;
+  --blue: #1747e6;
+  --blue-2: #7ea0ff;
+  --mint-soft: rgba(23, 71, 230, 0.22);
+  --violet: #1747e6;
+  --cyan: #7ea0ff;
   --radius: 16px;
-  --radius-lg: 24px;
+  --radius-lg: 26px;
   --container: 1200px;
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ---- Surface tokens (single light theme) ---- */
-:root {
-  --bg: #ffffff;
-  --bg-2: #f5f6f9;
-  --surface: #ffffff;
-  --surface-2: #f5f6f9;
-  --line: #e6e8ee;
-  --line-2: #d2d5de;
-  --ink: #000000;
-  --body: #43485a;
-  --muted: #6b7180;
-  --mint: #3533cd;
-  --red: #6f7484;
-  --glass: rgba(0, 0, 0, 0.025);
-  --glass-2: rgba(0, 0, 0, 0.05);
-  --ticket-bg: linear-gradient(180deg, #ffffff, #f7f8fb);
-  --stroke-faint: rgba(0, 0, 0, 0.08);
-  --stroke-mid: rgba(0, 0, 0, 0.15);
-  --stroke-strong: rgba(0, 0, 0, 0.24);
-  --pill-bg: rgba(255, 255, 255, 0.78);
-  --pill-bg-solid: rgba(255, 255, 255, 0.94);
-  --dropdown-bg: rgba(255, 255, 255, 0.97);
-  --overlay-bg: #ffffff;
-  --btn-invert-bg: #000000;
-  --btn-invert-fg: #ffffff;
-  --shadow-pill: 0 10px 30px rgba(16, 20, 40, 0.09);
-  --shadow-drop: 0 24px 54px rgba(16, 20, 40, 0.14);
-  --shadow-img: 0 30px 64px rgba(16, 20, 40, 0.16);
-  --shadow-btn: 0 14px 32px rgba(16, 20, 40, 0.2);
-  --logo-mark: #000000;
-  --h1-a: #3533cd;
-  --h1-b: #6a68ff;
-  --h1-c: #2a28a0;
-  color-scheme: light;
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Geist", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bg: #060d1c;
+  --bg-2: #0c1830;
+  --surface: #0c1830;
+  --surface-2: #08132a;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-2: rgba(255, 255, 255, 0.16);
+  --ink: #eaf0ff;
+  --body: #a3b3d1;
+  --muted: #8394b5;
+  --mint: #7ea0ff;
+  --red: #ff8a90;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-2: rgba(255, 255, 255, 0.08);
+  --ticket-bg: linear-gradient(180deg, #0c1830, #08132a);
+  --stroke-faint: rgba(255, 255, 255, 0.1);
+  --stroke-mid: rgba(255, 255, 255, 0.16);
+  --stroke-strong: rgba(255, 255, 255, 0.24);
+  --pill-bg: rgba(10, 20, 40, 0.55);
+  --pill-bg-solid: rgba(10, 20, 40, 0.88);
+  --dropdown-bg: rgba(10, 20, 40, 0.92);
+  --overlay-bg: #08132a;
+  --btn-invert-bg: #eaf0ff;
+  --btn-invert-fg: #06102a;
+  --shadow-pill: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-drop: 0 24px 60px rgba(0, 0, 0, 0.35);
+  --shadow-img: 0 30px 64px rgba(0, 0, 0, 0.4);
+  --shadow-btn: 0 10px 24px rgba(23, 71, 230, 0.32);
+  --logo-mark: #ffffff;
+  --h1-a: #ffffff;
+  --h1-b: #c4c0ff;
+  --h1-c: #7ea0ff;
+  color-scheme: dark;
 }
 
 /* ============ Reset / base ============ */
@@ -72,7 +66,7 @@ html {
 body {
   font-family: var(--font);
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--body);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -115,9 +109,9 @@ h4,
 h5 {
   font-family: var(--font-display);
   color: var(--ink);
-  line-height: 1.08;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.035em;
 }
 
 ul {
@@ -2236,7 +2230,7 @@ button {
   gap: 14px;
   font-size: 0.78rem;
   line-height: 1.7;
-  color: #414c63;
+  color: #8a9bbe;
   text-align: justify;
   hyphens: manual;
 }

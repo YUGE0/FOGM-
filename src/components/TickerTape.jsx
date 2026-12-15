@@ -41,6 +41,12 @@ export default function TickerTape() {
 
     const tape = document.createElement("tv-ticker-tape");
     tape.setAttribute("symbols", SYMBOLS);
+    tape.setAttribute("direction", "horizontal");
+    tape.setAttribute("line-chart-type", "Area");
+    tape.setAttribute("item-size", "normal");
+    tape.setAttribute("hover-type", "chart-performance-grid");
+    tape.setAttribute("theme", "dark");
+    tape.setAttribute("transparent", "");
     el.appendChild(tape);
 
     return () => {

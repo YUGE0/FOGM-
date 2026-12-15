@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
-import { REGISTER_URL } from "../data/site";
 
 const socials = [
   {
@@ -27,31 +26,17 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="site-footer__top">
-          <div>
-            <h2>Markets move fast. So should you.</h2>
-            <p>Open a live account in minutes — or practice first with a free demo.</p>
-          </div>
-          <a href={REGISTER_URL} className="btn btn--primary">
-            Start Trading
-          </a>
-        </div>
-
-        <div className="site-footer__grid">
-          <div className="site-footer__brand">
+    <footer className="ftr">
+      <div className="wrap">
+        <div className="ftr-top">
+          <div className="ftr-brand">
             <Logo />
-            <p>
-              FastOne Global Markets LLC operates as a UAE Capital Market Authority (CMA) licensed
-              introducing entity, providing institutional grade access to regulated multi-asset
-              trading across foreign exchange, equities, precious metals, energy, indices, and
-              derivatives including CFDs and futures.
-            </p>
-            <div className="site-footer__social">
+            <p>Fastone Markets Limited — trading on currencies, metals, energy, indices and futures through MetaTrader 4 and MetaTrader 5.</p>
+            <a href="mailto:support@fogm.com">support@fogm.com</a>
+            <div className="ftr-social">
               {socials.map((s) => (
                 <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
-                  <svg width="17" height="17" viewBox="0 0 24 24">
+                  <svg width="16" height="16" viewBox="0 0 24 24">
                     <path d={s.path} />
                   </svg>
                 </a>
@@ -59,8 +44,8 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="site-footer__col">
-            <h3>Trading</h3>
+          <div>
+            <h4>Trading</h4>
             <ul>
               <li><Link to="/trading/accounts">Accounts</Link></li>
               <li><Link to="/trading/pricing">Pricing &amp; Execution</Link></li>
@@ -70,8 +55,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="site-footer__col">
-            <h3>Markets</h3>
+          <div>
+            <h4>Markets</h4>
             <ul>
               <li><Link to="/markets/currencies">Currencies</Link></li>
               <li><Link to="/markets/metals">Metals</Link></li>
@@ -81,87 +66,45 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="site-footer__col">
-            <h3>Company</h3>
+          <div>
+            <h4>Company</h4>
             <ul>
-              <li><Link to="/company/about">About FOGM</Link></li>
-              {/* <li><Link to="/company/journey">Our Journey</Link></li> */}
-              <li><Link to="/company/why-fastone">Why Choose Us</Link></li>
-              <li><Link to="/company/regulation">Regulation</Link></li>
+              <li><Link to="/company/about">About Fastone</Link></li>
+              <li><Link to="/liquidity">Liquidity</Link></li>
               <li><Link to="/partners">Partners</Link></li>
+              <li><Link to="/education">Education</Link></li>
+              <li><Link to="/faqs">FAQs</Link></li>
               <li><Link to="/contact">Contact Us</Link></li>
             </ul>
           </div>
 
-          <div className="site-footer__col">
-            <h3>Support</h3>
+          <div>
+            <h4>Legal</h4>
             <ul>
-              <li><Link to="/education">Education Hub</Link></li>
-              <li><Link to="/faqs">FAQs</Link></li>
               <li><Link to="/legal">Legal &amp; Documents</Link></li>
-              <li><Link to="/legal/privacy-policy">Privacy Policy</Link></li>
+              <li><Link to="/legal/risk-warning">Risk Disclosure Notice</Link></li>
+              <li><Link to="/legal/data-protection">Data Protection Policy</Link></li>
               <li><Link to="/complaints">Complaints</Link></li>
             </ul>
           </div>
         </div>
 
-        <div className="site-footer__legal">
+        <div className="ftr-legal">
           <p>
-            FastOne Global Markets LLC (FOGM) is licensed and regulated by the UAE Capital Market
-            Authority (“CMA”), formerly the Securities and Commodities Authority (“SCA”), Licence
-            No. 20200000326.
+            <b>Legal &amp; Corporate Information:</b> This website is owned and operated by Fastone Markets Limited (the “Company”), an International Business Company incorporated in Saint Lucia under Registration Number 2024-00240, with its registered office at Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia.
           </p>
           <p>
-            FastOne Global Markets LLC acts solely as a introducing entity. Under separate
-            Introduction Agreements, introduces eligible clients to FastOne Global Financial Markets
-            Limited, regulated by the Financial Services Commission of Mauritius – License
-            C113011860.
+            <b>Risk Warning:</b> Trading leveraged over-the-counter (OTC) products, including Contracts for Differences (CFDs) and rolling spot foreign exchange contracts, carries a high level of risk to your capital and may not be suitable for all investors. Leverage can work both to your advantage and disadvantage, and you may lose all of your invested capital. Before deciding to trade, you should carefully consider your investment objectives, level of experience, and risk appetite, and read our full <Link to="/legal/risk-warning">Risk Disclosure Notice</Link> and Client Agreement. Do not invest money you cannot afford to lose.
           </p>
           <p>
-            FastOne Global Markets LLC does not execute trades, operate trading accounts, provide
-            brokerage services, or receive, hold or control client funds. Client onboarding, KYC and
-            AML verification, account opening, trade execution, deposits, withdrawals and custody of
-            client funds are handled exclusively by the entity with which the client opens an
-            account, subject to its own terms, policies and applicable laws.
+            <b>Regional Restrictions:</b> Fastone Markets Limited does not provide services to FATF blacklist countries and any jurisdiction where the licensee is restricted or prohibited to provide its services, or any jurisdiction currently subject to comprehensive international sanctions. Fastone Markets Limited does not accept clients from the United Arab Emirates (UAE). See the full list on our <Link to="/legal">Legal &amp; Documents</Link> page.
           </p>
           <p>
-            <strong>Risk Warning:</strong> Trading forex, CFDs and other leveraged products involves
-            a high level of risk and may result in the loss of all invested capital. These products
-            may not be suitable for all investors.
+            <b>Disclaimer:</b> Information on this site is not directed at residents in any country or jurisdiction where such distribution or use would be contrary to local law or regulation. You are strongly advised to obtain independent financial, legal and tax advice before proceeding with any currency or spot metals trade. Nothing on this site should be read or construed as constituting advice on the part of Fastone Markets Limited or any of its affiliates, directors, officers or employees.
           </p>
         </div>
 
-        <div className="site-footer__policies">
-          <div className="site-footer__policy-row">
-            <span className="site-footer__policy-label">Legal Documents Of Our Partner Entity</span>
-            <nav>
-              <Link to="/legal/terms-and-conditions">Terms and Conditions</Link>
-              <Link to="/legal/risk-warning">Risk Disclosure</Link>
-              <Link to="/legal/privacy-policy">Privacy Policy</Link>
-              <Link to="/complaints">Complaints Procedure</Link>
-              <Link to="/legal/kyc-aml">AML &amp; KYC Policy</Link>
-            </nav>
-          </div>
-          {/* <div className="site-footer__policy-row">
-            <span className="site-footer__policy-label">Entity Disclosures</span>
-            <nav>
-              <Link to="/legal/mauritius-disclosure">Mauritius Legal Disclosure</Link>
-            </nav>
-          </div> */}
-        </div>
-
-        <div className="site-footer__bottom">
-          <p>© {new Date().getFullYear()} FastOne Global Markets LLC. All rights reserved.</p>
-          {/* <nav>
-            <Link to="/faqs">FAQs</Link>
-            <Link to="/legal">Legal</Link>
-            <Link to="/contact">Contact</Link>
-          </nav> */}
-        </div>
-
-        <div className="site-footer__wordmark" aria-hidden="true">
-          FOGM
-        </div>
+        <p className="ftr-bottom">© {new Date().getFullYear()} FASTONE MARKETS LIMITED. All rights reserved.</p>
       </div>
     </footer>
   );

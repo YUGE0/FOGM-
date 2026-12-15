@@ -21,7 +21,7 @@ export default function PageTransition() {
 
   useLayoutEffect(() => {
     const title = getPageTitle(pathname);
-    document.title = `${title} | FOGM`;
+    document.title = `${title} | Fastone Markets`;
     setAnnounced(title);
 
     if (pathname === lastPath.current) return;

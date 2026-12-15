@@ -1,23 +1,30 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Logo from "./Logo";
+import Roll from "./Roll";
 import { NAV, LOGIN_URL, REGISTER_URL } from "../data/site";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
-  const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const lastY = useRef(0);
-  const location = useLocation();
-  const pathname = location.pathname;
+  const { pathname } = useLocation();
 
   useEffect(() => {
     setMobileOpen(false);
     setOpenMenu(null);
-  }, [location.pathname]);
+  }, [pathname]);
 
-  // Lock page scroll while the mobile menu is open.
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
@@ -25,113 +32,119 @@ export default function Header() {
     };
   }, [mobileOpen]);
 
-  // Hide on scroll down, reveal on scroll up.
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 8);
-      setHidden(y > 140 && y > lastY.current && !mobileOpen);
-      lastY.current = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [mobileOpen]);
+  const isActive = (href) => {
+    const path = href.split("#")[0] || "/";
+    if (path === "/") return pathname === "/";
+    return pathname === path || pathname.startsWith(path + "/");
+  };
 
-  // A dropdown parent counts as active when any of its children match, so the
-  // top-level menu always shows which section you're in.
-  const isActive = (href) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
-  const groupActive = (item) => item.items?.some((s) => isActive(s.href));
+  const activeGroup = NAV.find((item) => item.items && item.title === openMenu);
 
   return (
-    <header
-      className={`topbar ${scrolled || mobileOpen ? "topbar--solid" : ""} ${
-        hidden ? "topbar--hidden" : ""
-      }`}
-    >
-      <div className="topbar__inner">
-        <Link to="/" className="topbar__logo" aria-label="FOGM home">
-          <Logo />
+    <header className="hdr" onMouseLeave={() => setOpenMenu(null)}>
+      <div className="hdr-bar">
+        <Link to="/" className="hdr-logo" aria-label="Fastone Markets home">
+          <Logo alt="" />
         </Link>
 
-        <button
-          className="nav-toggle"
-          aria-label="Toggle navigation"
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((v) => !v)}
-        >
-          {mobileOpen ? (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          )}
-        </button>
-
-        <nav className={`topbar__nav ${mobileOpen ? "topbar__nav--open" : ""}`}>
+        <nav className="hdr-nav" aria-label="Main">
           {NAV.map((item) =>
             item.items ? (
-              <div
+              <button
                 key={item.title}
-                className={`topbar__item ${openMenu === item.title ? "topbar__item--open" : ""}`}
-                onMouseEnter={() => window.matchMedia("(min-width: 1061px)").matches && setOpenMenu(item.title)}
-                onMouseLeave={() => window.matchMedia("(min-width: 1061px)").matches && setOpenMenu(null)}
+                className="hdr-btn"
+                type="button"
+                aria-expanded={openMenu === item.title}
+                aria-haspopup="true"
+                onMouseEnter={() => setOpenMenu(item.title)}
+                onClick={() => setOpenMenu(openMenu === item.title ? null : item.title)}
               >
-                <button
-                  className={`topbar__link ${groupActive(item) ? "topbar__link--active" : ""}`}
-                  aria-current={groupActive(item) ? "true" : undefined}
-                  onClick={() => setOpenMenu(openMenu === item.title ? null : item.title)}
-                >
-                  {item.title}
-                  <span className="topbar__caret" />
-                </button>
-                <div className="topbar__dropdown">
+                {item.title}
+                <span className="hdr-caret" aria-hidden="true">▾</span>
+              </button>
+            ) : (
+              <Link
+                key={item.title}
+                to={item.href}
+                className={`hdr-link ${isActive(item.href) ? "on" : ""}`}
+              >
+                {item.title}
+              </Link>
+            )
+          )}
+        </nav>
+
+        <div className="hdr-cta">
+          <a className="hdr-login" href={LOGIN_URL} data-fx target="_blank" rel="noopener noreferrer">
+            <Roll>Log in</Roll>
+          </a>
+          <a className="btn btn--primary btn-sm" href={REGISTER_URL} data-fx target="_blank" rel="noopener noreferrer">
+            <Roll>Create Account</Roll>
+          </a>
+          <button
+            className="hdr-burger"
+            type="button"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            {mobileOpen ? "✕" : "≡"}
+          </button>
+        </div>
+      </div>
+
+      {activeGroup && (
+        <div className="mega" role="menu" onMouseEnter={() => setOpenMenu(activeGroup.title)}>
+          <div className="mega-items">
+            {activeGroup.items.map((sub) => (
+              <Link key={sub.href} to={sub.href} className={isActive(sub.href) ? "on" : ""}>
+                <b>{sub.title}</b>
+                {sub.desc && <small>{sub.desc}</small>}
+              </Link>
+            ))}
+          </div>
+          <div className="mega-side">
+            <div className="eyebrow">Fastone Markets</div>
+            <div className="t">Markets move fast. So should you.</div>
+            <a className="btn btn--light btn-sm" href={REGISTER_URL} data-fx target="_blank" rel="noopener noreferrer">
+              <Roll>Open an account →</Roll>
+            </a>
+          </div>
+        </div>
+      )}
+
+      {mobileOpen && (
+        <div className="mob">
+          {NAV.map((item) =>
+            item.items ? (
+              <div className="mob-grp" key={item.title}>
+                <div className="lbl">{item.title}</div>
+                <div className="row">
                   {item.items.map((sub) => (
-                    <Link
-                      key={sub.href}
-                      to={sub.href}
-                      className={isActive(sub.href) ? "is-active" : ""}
-                      aria-current={isActive(sub.href) ? "page" : undefined}
-                    >
+                    <Link key={sub.href} to={sub.href}>
                       {sub.title}
                     </Link>
                   ))}
                 </div>
               </div>
             ) : (
-              <div key={item.title} className="topbar__item">
-                <Link
-                  to={item.href}
-                  className={`topbar__link ${isActive(item.href) ? "topbar__link--active" : ""}`}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                >
-                  {item.title}
-                </Link>
+              <div className="mob-grp" key={item.title}>
+                <div className="row">
+                  <Link to={item.href}>{item.title}</Link>
+                </div>
               </div>
             )
           )}
-          <div className="topbar__actions-mobile">
-            <a href={LOGIN_URL} className="btn btn--ghost">
+          <div className="mob-cta">
+            <a className="btn btn--ghost" href={LOGIN_URL} target="_blank" rel="noopener noreferrer">
               Log in
             </a>
-            <a href={REGISTER_URL} className="btn btn--primary">
+            <a className="btn btn--primary" href={REGISTER_URL} target="_blank" rel="noopener noreferrer">
               Create Account
             </a>
           </div>
-        </nav>
-
-        <div className="topbar__actions">
-          <a href={LOGIN_URL} className="btn btn--ghost">
-            Log in
-          </a>
-          <a href={REGISTER_URL} className="btn btn--primary">
-            Create Account
-          </a>
         </div>
-      </div>
+      )}
     </header>
   );
 }

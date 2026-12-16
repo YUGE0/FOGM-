@@ -1,5 +1,5 @@
 export const LOGIN_URL = "https://app.fogm.com/";
-export const REGISTER_URL = "https://app.fogm.com/signup";
+export const REGISTER_URL = "https://app.fogm.com/";
 
 export const NAV = [
   {

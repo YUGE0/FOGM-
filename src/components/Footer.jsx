@@ -93,13 +93,16 @@ export default function Footer() {
 
         <div className="ftr-legal">
           <p>
-            <b>Legal &amp; Corporate Information:</b> Global market infrastructure is supported by FastOne Global Financial Markets Limited, a Mauritius entity regulated by the Financial Services Commission (FSC), Mauritius, under Investment Dealer Licence No. C113011860, which operates separately from Fastone Markets Limited in accordance with applicable laws and permissions. This website is owned and operated by Fastone Markets, an International Business Company incorporated in Saint Lucia under Registration Number 2024-00240, with its registered office at Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia.
+            <b>Legal &amp; Corporate Information:</b> Global market infrastructure is provided by FastOne Global Financial Markets Limited, a company incorporated in Mauritius and regulated by the Financial Services Commission (FSC), Mauritius, under Investment Dealer Licence No. C113011860. It operates separately from Fastone Markets Limited, in accordance with applicable laws and regulatory permissions.
           </p>
           <p>
-            <b>Risk Warning:</b> Trading leveraged over-the-counter (OTC) products, including Contracts for Differences (CFDs) and rolling spot foreign exchange contracts, carries a high level of risk to your capital and may not be suitable for all investors. Leverage can work both to your advantage and disadvantage, and you may lose all of your invested capital. Before deciding to trade, you should carefully consider your investment objectives, level of experience, and risk appetite, and read our full <Link to="/legal/risk-warning">Risk Disclosure Notice</Link> and Client Agreement. Do not invest money you cannot afford to lose.
+            This website is owned and operated by Fastone Markets Limited, an International Business Company incorporated in Saint Lucia under Registration Number 2024-00240, with its registered office at Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia.
           </p>
           <p>
-            <b>Disclaimer:</b> Information on this site is not directed at residents in any country or jurisdiction where such distribution or use would be contrary to local law or regulation. You are strongly advised to obtain independent financial, legal and tax advice before proceeding with any currency or spot metals trade. Nothing in this site should be read or construed as constituting advice on the part of FASTONE MARKETS LIMITED or any of its affiliates, directors, officers or employees.
+            <b>Risk Warning:</b> Trading leveraged over-the-counter (OTC) products, including Contracts for Difference (CFDs) and rolling spot foreign exchange contracts, carries a high level of risk to your capital and may not be suitable for all investors. Leverage can work both for and against you, and you may lose all of your invested capital. Before deciding to trade, you should carefully consider your investment objectives, level of experience and risk appetite, and read our full <Link to="/legal/risk-warning">Risk Disclosure Notice</Link> and Client Agreement. Do not invest money you cannot afford to lose.
+          </p>
+          <p>
+            <b>Disclaimer:</b> The information on this website is not directed at residents of any country or jurisdiction where its distribution or use would be contrary to local law or regulation. You are strongly advised to obtain independent financial, legal and tax advice before engaging in any currency or spot metals trading. Nothing on this website should be read or construed as constituting advice on the part of Fastone Markets Limited or any of its affiliates, directors, officers or employees.
           </p>
         </div>
 

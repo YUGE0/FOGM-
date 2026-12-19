@@ -1,30 +1,32 @@
+import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
+import { REGISTER_URL } from "../data/site";
 
 const advantages = [
   {
     title: "75+ instruments",
-    text: "Multiple options to choose from — currencies, bullion, CFDs, indices. You name it, we have it.",
+    text: "Currencies, bullion, indices and more CFDs.",
   },
   {
     title: "Competitive spreads",
-    text: "The spreads we offer are unbeatable. Our raw spreads mean really raw spreads.",
+    text: "Raw spreads that are actually raw.",
   },
   {
     title: "Sharp trading execution",
-    text: "The accuracy and speed of execution at FOGM will surprise you. Come and experience it for yourself.",
+    text: "Fast, accurate execution.",
   },
   {
-    title: "Trusted & regulated broker",
-    text: "Authorised and regulated by the CMA, with a significant presence in Europe, MENA and South East Asia and 25+ years of aggregate management experience.",
+    title: "Global presence",
+    text: "Present in Europe, MENA and South East Asia, with 25+ years of combined management experience.",
   },
   {
     title: "Powerful trading terminals",
-    text: "Trade on the world's most popular platforms — MT4 and MT5 — plus EA and AI tools.",
+    text: "MT4 and MT5, plus EA and AI tools.",
   },
   {
     title: "Customer experience",
-    text: "24/7 customer support services available throughout the year.",
+    text: "Customer support 24/7, all year round.",
   },
 ];
 
@@ -32,13 +34,24 @@ export default function WhyFastone() {
   return (
     <>
       <PageHero
-        crumbs={[{ name: "Company" }, { name: "Why FOGM" }]}
-        title="The Advantages of Introducing Your Trades Through FOGM"
-        description="Once you connect and trade through our regulated partner execution venues, you will experience the difference here are the key reasons why clients choose our introducing model."
-      />
+        crumbs={[{ name: "Company" }, { name: "Why Choose Us" }]}
+        title="The advantages of trading with Fastone."
+        description="The main reasons clients choose us."
+      >
+        <a href={REGISTER_URL} className="btn btn--primary" target="_blank" rel="noopener noreferrer">
+          Open Account
+        </a>
+        <Link to="/contact" className="btn btn--ghost">
+          Contact Us
+        </Link>
+      </PageHero>
 
       <section className="section">
         <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">Six reasons</div>
+            <h2>Why traders choose us.</h2>
+          </div>
           <div className="feature-grid">
             {advantages.map((a) => (
               <div className="feature-card" key={a.title}>
@@ -50,7 +63,13 @@ export default function WhyFastone() {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand
+        title="Ready to start trading?"
+        text="Open an account in minutes."
+        buttonText="Open Account"
+        secondaryText="Contact Us"
+        secondaryHref="/contact"
+      />
     </>
   );
 }

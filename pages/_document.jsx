@@ -7,7 +7,7 @@ export default function Document() {
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <meta name="theme-color" content="#060D1C" />
         <meta name="color-scheme" content="dark" />
-        <meta name="description" content="Fastone Markets — forex and CFD trading on MetaTrader 4 and MetaTrader 5. Currencies, metals, energy, indices and futures." />
+        <meta name="description" content="Fastone Markets — forex and CFD trading on MetaTrader 4 and MetaTrader 5. Currencies, metals, energy, indices, futures and crypto." />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="512x512" href="/images/fogm-mark.png" />
         <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />

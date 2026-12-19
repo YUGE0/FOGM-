@@ -79,7 +79,7 @@ export default function Header() {
             <Roll>Log in</Roll>
           </a>
           <a className="btn btn--primary btn-sm" href={REGISTER_URL} data-fx target="_blank" rel="noopener noreferrer">
-            <Roll>Create Account</Roll>
+            <Roll>Open an Account</Roll>
           </a>
           <button
             className="hdr-burger"
@@ -140,7 +140,7 @@ export default function Header() {
               Log in
             </a>
             <a className="btn btn--primary" href={REGISTER_URL} target="_blank" rel="noopener noreferrer">
-              Create Account
+              Open an Account
             </a>
           </div>
         </div>

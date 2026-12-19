@@ -1,16 +1,24 @@
+import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import FaqList from "../components/FaqList";
 import CtaBand from "../components/CtaBand";
-import { FAQ_DISCLOSURES, FAQ_GROUPS } from "../data/site";
+import { FAQ_GROUPS } from "../data/site";
 
 export default function Faqs() {
   return (
     <>
       <PageHero
         crumbs={[{ name: "FAQs" }]}
-        title="Frequently asked questions"
-        description="Answers about regulation, onboarding, client funds, fees and support, plus licensing and risk disclosures."
-      />
+        title="Frequently asked questions."
+        description="Answers about onboarding, client funds, fees and support, plus complaints and risk disclosures."
+      >
+        <Link to="/contact" className="btn btn--primary">
+          Contact Us
+        </Link>
+        <Link to="/legal" className="btn btn--ghost">
+          Legal &amp; Documents
+        </Link>
+      </PageHero>
 
       <section className="section">
         <div className="container">
@@ -20,23 +28,13 @@ export default function Faqs() {
         </div>
       </section>
 
-      <section className="section section--soft">
-        <div className="container prose">
-          <h2>Regulatory disclosures &amp; risk warnings</h2>
-          {FAQ_DISCLOSURES.map((item) => (
-            <div key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <CtaBand
         title="Didn't find your answer?"
-        text="Call us on +971 52 165 1531 or email Support@fogm.com."
+        text="Email us at support@fogm.com or send a message from our Contact Us page."
         buttonText="Contact Us"
         buttonHref="/contact"
+        secondaryText="Email us"
+        secondaryHref="mailto:support@fogm.com"
       />
     </>
   );

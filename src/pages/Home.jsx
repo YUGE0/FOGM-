@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import AccountCards from "../components/AccountCards";
 import CtaBand from "../components/CtaBand";
-import DotField from "../components/DotField";
 import Roll from "../components/Roll";
 import TickerTape from "../components/TickerTape";
 import { REGISTER_URL } from "../data/site";
@@ -25,7 +24,7 @@ const SLIDES = [
   {
     k: "03 — ENERGY",
     title: "Crude oil and natural gas in one account.",
-    text: "Brent, WTI and natural gas — markets moved by supply, geopolitics and the pace of the global economy.",
+    text: "Brent, WTI and natural gas. Markets moved by supply and geopolitics.",
     img: "/images/hero-3.jpg",
     alt: "Rows of stacked oil barrels on a harbour pier at dusk",
   },
@@ -54,14 +53,18 @@ const SYM = {
   GC: { n: "Gold Futures", desc: "COMEX gold, front month", p: 4703.2, d: 1, spr: 0.4, cs: 100, mu: 1, ml: "$1 move" },
   CL: { n: "Crude Oil Futures", desc: "NYMEX WTI, front month", p: 62.58, d: 2, spr: 0.03, cs: 1000, mu: 0.01, ml: "$0.01 move" },
   DX: { n: "US Dollar Index", desc: "Dollar vs a basket of 6", p: 99.12, d: 3, spr: 0.02, cs: 1000, mu: 0.01, ml: "$0.01 move" },
+  BTCUSD: { n: "BTC/USD", desc: "Bitcoin vs US Dollar" },
+  ETHUSD: { n: "ETH/USD", desc: "Ethereum vs US Dollar" },
+  LTCUSD: { n: "LTC/USD", desc: "Litecoin vs US Dollar" },
 };
 
 const CLASSES = [
-  { label: "Currencies", hours: "24/5", syms: ["EURUSD", "GBPUSD", "USDJPY"], href: "/markets/currencies", blurb: "The world’s most liquid market. Trade major and cross currency pairs around the clock, five days a week." },
-  { label: "Metals", hours: "Near 24/5", syms: ["XAUUSD", "XAGUSD"], href: "/markets/metals", blurb: "Gold and silver priced against the US dollar, a traditional hedge in uncertain markets. Gold spreads from 30 cents on Standard." },
-  { label: "Energy", hours: "Near 24/5", syms: ["USOIL", "UKOIL", "NATGAS"], href: "/markets/energy", blurb: "Crude oil and natural gas — markets driven by supply, geopolitics and the pace of the global economy." },
-  { label: "Indices", hours: "Exchange-linked", syms: ["US500", "NAS100", "US30", "GER40"], href: "/markets/indices", blurb: "Take a view on a whole stock market in one position, from the US benchmarks to Germany’s DAX." },
-  { label: "Futures", hours: "Exchange-linked", syms: ["GC", "CL", "DX"], href: "/markets/futures", blurb: "Contracts that track exchange-traded futures on gold, crude oil and the US dollar." },
+  { label: "Currencies", hours: "24/5", syms: ["EURUSD", "GBPUSD", "USDJPY"], href: "/markets/currencies", blurb: "The world’s most liquid market, open 24 hours a day, five days a week." },
+  { label: "Metals", hours: "Near 24/5", syms: ["XAUUSD", "XAGUSD"], href: "/markets/metals", blurb: "Gold and silver against the US dollar. Gold spreads from 30 cents on Standard." },
+  { label: "Energy", hours: "Near 24/5", syms: ["USOIL", "UKOIL", "NATGAS"], href: "/markets/energy", blurb: "Crude oil and natural gas, moved by supply and geopolitics." },
+  { label: "Indices", hours: "Exchange-linked", syms: ["US500", "NAS100", "US30", "GER40"], href: "/markets/indices", blurb: "A whole stock market in one position, from the US benchmarks to Germany’s DAX." },
+  { label: "Futures", hours: "Exchange-linked", syms: ["GC", "CL", "DX"], href: "/markets/futures", blurb: "Futures on gold, crude oil and the US dollar." },
+  { label: "Crypto", hours: "24/7", syms: ["BTCUSD", "ETHUSD", "LTCUSD"], href: "/markets/crypto", blurb: "Bitcoin, Ethereum and other major coins as CFDs, so you can trade the price without holding a wallet." },
 ];
 
 const LEV = { std: [50, 100, 200, 500], raw: [50, 100, 200], zero: [50, 100, 200] };
@@ -71,7 +74,7 @@ const PLATFORMS = {
   mt4: {
     name: "MetaTrader 4",
     href: "/platforms/metatrader-4",
-    text: "The most widely used retail trading platform. Fast, lightweight and built for automated trading with Expert Advisors.",
+    text: "Fast, lightweight and built for automated trading.",
     stats: [["9", "Timeframes"], ["30", "Built-in indicators"], ["23", "Analytical objects"]],
     ticks: [
       ["Expert Advisors", "Automate strategies written in MQL4, or use thousands from the community."],
@@ -83,7 +86,7 @@ const PLATFORMS = {
   mt5: {
     name: "MetaTrader 5",
     href: "/platforms/metatrader-5",
-    text: "The next generation of MetaTrader, with more timeframes, more analysis tools and a built-in economic calendar.",
+    text: "More timeframes, more tools and a built-in economic calendar.",
     stats: [["21", "Timeframes"], ["38", "Built-in indicators"], ["44", "Analytical objects"]],
     ticks: [
       ["Depth of market", "See the liquidity available at each price level."],
@@ -95,11 +98,11 @@ const PLATFORMS = {
 };
 
 const HOME_FAQ = [
-  ["Who operates this website?", "This website is owned and operated by Fastone Markets Limited, an International Business Company incorporated in Saint Lucia under Registration Number 2024-00240, with its registered office at Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia."],
+  ["Who operates this website?", "This website is owned and operated by Fastone Markets Limited, an International Business Company. Its registration number and registered office are shown in the footer of every page."],
   ["What is the minimum deposit?", "The Standard Account starts from a $10 minimum deposit and the Raw Spread Account from $100. The Zero Spread Account has a $1,000 maximum deposit."],
   ["What is the difference between the three accounts?", "Standard has all-inclusive spreads from 1.2, no commission and leverage up to 1:500. Raw Spread has spreads from 0.0 with a $3.5 per side commission and leverage up to 1:200. Zero Spread offers true 0.0 spreads, zero commission and leverage up to 1:200, with negative balance protection."],
   ["Which platforms can I use?", "All accounts are available on MetaTrader 4 and MetaTrader 5, on desktop, web and mobile."],
-  ["Do you accept clients from every country?", "No. Fastone Markets Limited does not accept clients from the United Arab Emirates and a number of other jurisdictions. See the full list of restricted countries on our Legal & Documents page."],
+  ["Do you accept clients from every country?", "We welcome clients from most parts of the world. A small number of jurisdictions are not served because of local rules or international sanctions. Your eligibility is confirmed when you register, and our team is happy to check for you before you apply."],
   ["Can I lose money?", "Yes. Leveraged trading carries a high level of risk and you may lose all of your invested capital. Use the calculator to understand your margin and exposure before you place a trade, and read the Risk Disclosure Notice."],
 ];
 
@@ -111,10 +114,10 @@ const GUIDES = [
 ];
 
 const STEPS = [
-  ["01", "Open account", "Register using your full name, email and password."],
-  ["02", "Verify your identity", "Upload your proof of identity and address so we can verify you."],
+  ["01", "Open account", "Sign up with your name, email and password."],
+  ["02", "Verify your identity", "Upload proof of identity and address."],
   ["03", "Fund your account", "Deposit from $10. See Deposits & Withdrawals for methods."],
-  ["04", "Trade on MT4 or MT5", "Log in with your account details on desktop, web or mobile."],
+  ["04", "Trade on MT4 or MT5", "Log in on desktop, web or mobile."],
 ];
 
 function usd(x) {
@@ -314,7 +317,7 @@ function Hero() {
               <span className="story-count" ref={countRef}>01 / 04</span>
               <div className="story-actions">
                 <a className="btn btn--primary btn-lg" href={REGISTER_URL} data-fx target="_blank" rel="noopener noreferrer">
-                  <Roll>Create Account →</Roll>
+                  <Roll>Open an Account →</Roll>
                 </a>
                 <a className="btn btn--ghost btn-lg" href="#calculator" data-fx>
                   <Roll>Try the margin calculator</Roll>
@@ -457,7 +460,7 @@ function MarketDrum() {
           ))}
         </div>
         <div className="drum-foot">
-          <span ref={posRef} style={{ fontSize: 12, color: "#9FB2D6" }}>01 / 05 · Currencies</span>
+          <span ref={posRef} style={{ fontSize: 12, color: "#9FB2D6" }}>Use the arrows to browse</span>
           <div style={{ display: "flex", gap: 6 }}>
             <button className="circ" style={{ width: 40, height: 40, fontSize: 16 }} type="button" aria-label="Previous market" onClick={() => api.current(-1)}>↑</button>
             <button className="circ" style={{ width: 40, height: 40, fontSize: 16 }} type="button" aria-label="Next market" onClick={() => api.current(1)}>↓</button>
@@ -523,7 +526,7 @@ function MarginCalc() {
       <div>
         <div className="eyebrow">Know before you trade</div>
         <h2 className="h2">See your margin and cost in seconds.</h2>
-        <p className="lead">Choose an account, a market and a trade size. The numbers update as you change the inputs.</p>
+        <p className="lead">Pick an account, a market and a size. The numbers update as you go.</p>
         <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 22 }}>
           <div>
             <div style={{ fontSize: 13, fontWeight: 600, color: "#A3B3D1", marginBottom: 8 }}>Account</div>
@@ -536,7 +539,7 @@ function MarginCalc() {
           <div>
             <label htmlFor="c-sym" style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#A3B3D1", marginBottom: 8 }}>Market</label>
             <select id="c-sym" className="calc-select" value={sym} onChange={(e) => setSym(e.target.value)}>
-              {Object.entries(SYM).map(([k, v]) => (
+              {Object.entries(SYM).filter(([, v]) => v.p != null).map(([k, v]) => (
                 <option key={k} value={k}>{v.n} — {v.desc}</option>
               ))}
             </select>
@@ -617,8 +620,8 @@ export default function Home() {
       <section className="sec bg-a" id="markets">
         <div className="wrap">
           <div className="eyebrow">What you can trade</div>
-          <h2 className="h2">Five markets. One account.</h2>
-          <p className="lead">Spin the wheel to pick a market and see the instruments it includes. Every instrument is available on MT4 and MT5.</p>
+          <h2 className="h2">Multiple asset classes. One account.</h2>
+          <p className="lead">Spin the wheel to pick an asset class. Every instrument trades on MT4 and MT5.</p>
           <MarketDrum />
         </div>
       </section>
@@ -632,7 +635,7 @@ export default function Home() {
           <div className="center">
             <div className="eyebrow">Make your move</div>
             <h2 className="h2">Explore our account types</h2>
-            <p className="lead">Three accounts, all on MT4 and MT5. Choose all-inclusive spreads from $10, raw spreads with a low commission from $100, or true zero spreads with zero commission.</p>
+            <p className="lead">Three accounts on MT4 and MT5. All-inclusive from $10, raw spreads from $100, or zero spreads with zero commission.</p>
           </div>
           <div className="mt40">
             <AccountCards />
@@ -644,7 +647,7 @@ export default function Home() {
         <div className="wrap">
           <div className="eyebrow">Platforms</div>
           <h2 className="h2">Trade on MetaTrader 4 and 5.</h2>
-          <p className="lead">All accounts work on both platforms, across desktop, web and mobile. Not sure which to pick? Compare them here.</p>
+          <p className="lead">Every account works on both, on desktop, web and mobile. Not sure which to pick? Compare them here.</p>
           <div className="seg" role="tablist" style={{ marginTop: 32 }}>
             <button type="button" className={plat === "mt4" ? "on" : ""} role="tab" aria-selected={plat === "mt4"} onClick={() => setPlat("mt4")}>MetaTrader 4</button>
             <button type="button" className={plat === "mt5" ? "on" : ""} role="tab" aria-selected={plat === "mt5"} onClick={() => setPlat("mt5")}>MetaTrader 5</button>
@@ -690,35 +693,6 @@ export default function Home() {
                 </p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="sec bg-c fx-host" id="about">
-        <div className="fx-glow" aria-hidden="true" />
-        <DotField gap={24} a0={0.22} dot="#7EA0FF" hi="#C9D6FF" />
-        <div className="wrap grid g2" style={{ alignItems: "start" }}>
-          <div>
-            <div className="eyebrow">Who you trade with</div>
-            <h2 className="h2">Clear about who we are.</h2>
-            <p className="lead">This website is owned and operated by Fastone Markets Limited. Your trades are off-exchange (OTC) contracts executed with us, so please read the Risk Disclosure Notice before you trade.</p>
-            <div className="chips" style={{ marginTop: 28 }}>
-              <Link className="btn btn--ghost" to="/legal" style={{ padding: "11px 18px", fontSize: 14 }}>Legal &amp; Documents</Link>
-              <Link className="btn btn--ghost" to="/legal/risk-warning" style={{ padding: "11px 18px", fontSize: 14 }}>Risk Disclosure Notice</Link>
-            </div>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <div className="vcard glass">
-              <div className="eyebrow" style={{ fontSize: 12 }}>International Business Company · Saint Lucia</div>
-              <div style={{ fontSize: 20, fontWeight: 600, marginTop: 10, color: "#fff" }}>Fastone Markets Limited</div>
-              <p style={{ color: "#B7C4DE" }}>Incorporated in Saint Lucia</p>
-              <div style={{ fontFamily: "Geist Mono, monospace", fontSize: 15, marginTop: 14 }}>Registration No. 2024-00240</div>
-            </div>
-            <div className="vcard glass">
-              <div className="eyebrow" style={{ fontSize: 12 }}>Registered office</div>
-              <div style={{ fontSize: 20, fontWeight: 600, marginTop: 10, color: "#fff" }}>Rodney Court Building</div>
-              <p style={{ color: "#B7C4DE" }}>Ground Floor, Rodney Bay, Gros Islet, Saint Lucia</p>
-            </div>
           </div>
         </div>
       </section>

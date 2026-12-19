@@ -43,6 +43,8 @@ export default function EducationArticle() {
         text="Our team is happy to walk you through anything covered in this guide."
         buttonText="Talk to an Expert"
         buttonHref="/contact"
+        secondaryText="Education Hub"
+        secondaryHref="/education"
       />
     </>
   );

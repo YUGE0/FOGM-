@@ -1,7 +1,22 @@
-import { useParams, Navigate } from "react-router-dom";
+import { useParams, Navigate, Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
-import { PLATFORMS } from "../data/site";
+import { PLATFORMS, LOGIN_URL } from "../data/site";
+
+const STATS = {
+  "metatrader-4": [
+    ["9", "Timeframes"],
+    ["30", "Built-in indicators"],
+    ["23", "Analytical objects"],
+    ["6", "Pending order types"],
+  ],
+  "metatrader-5": [
+    ["21", "Timeframes"],
+    ["38", "Built-in indicators"],
+    ["44", "Analytical objects"],
+    ["200+", "Instruments"],
+  ],
+};
 
 export default function PlatformPage() {
   const { platform } = useParams();
@@ -17,22 +32,27 @@ export default function PlatformPage() {
         description={data.intro}
       >
         <a href={data.downloadUrl} className="btn btn--primary" target="_blank" rel="noopener noreferrer">
-          Download {data.name}
+          Get {data.short}
         </a>
+        <Link to="/trading/accounts" className="btn btn--ghost">
+          Compare accounts
+        </Link>
       </PageHero>
 
       <section className="section">
-        <div className="container split">
-          <div className="split__img">
-            <img src="/images/metatrader-about.jpg" alt={`${data.name} platform`} />
+        <div className="container">
+          <div className="section-head">
+            <div className="eyebrow">At a glance</div>
+            <h2>Why traders choose {data.short}.</h2>
+            <p>Flexible trading systems, algorithmic trading and mobile apps for traders of every level.</p>
           </div>
-          <div>
-            <h2>Why traders choose {data.short}</h2>
-            <p>
-              The many tools of the terminal — flexible trading systems, algorithmic trading and
-              mobile trading — provide investment opportunities for traders of all skill levels,
-              helping you determine entry and exit points and identify market trends.
-            </p>
+          <div className="stats">
+            {(STATS[platform] || []).map(([value, label]) => (
+              <div className="stat" key={label}>
+                <h3>{value}</h3>
+                <p>{label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -53,10 +73,10 @@ export default function PlatformPage() {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <h2>What you can trade on {data.short}</h2>
+            <div className="eyebrow">Markets</div>
+            <h2>What you can trade on {data.short}.</h2>
             <p>
-              Enjoy trading CFDs on more than 200 instruments — forex currency pairs, metals,
-              cryptocurrencies, stocks, indices and energies.
+              CFDs on more than 200 instruments: currency pairs, metals, cryptocurrencies, stocks, indices and energies.
             </p>
           </div>
           <div className="feature-grid">
@@ -72,9 +92,11 @@ export default function PlatformPage() {
 
       <CtaBand
         title={`Get started with ${data.name}`}
-        text="Better-than-market conditions, cutting-edge security and excellent customer service."
-        buttonText={`Download ${data.short}`}
+        text="Download the platform, or log in to start trading."
+        buttonText={`Get ${data.short}`}
         buttonHref={data.downloadUrl}
+        secondaryText="Log in"
+        secondaryHref={LOGIN_URL}
       />
     </>
   );

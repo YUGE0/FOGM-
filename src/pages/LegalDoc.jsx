@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
 import Blocks from "../components/Blocks";
@@ -24,6 +24,14 @@ export default function LegalDoc() {
           <Blocks blocks={doc.body} />
         </div>
       </section>
+
+      {slug === "service-availability" && (
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <Link to="/contact" className="btn btn--primary">Contact Us</Link>
+          </div>
+        </section>
+      )}
 
       <CtaBand
         title="Have a question about our policies?"

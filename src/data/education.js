@@ -1,4 +1,4 @@
-// Education Hub articles. Content migrated from the previous site (FOGM-main).
+// Education Hub articles aligned with Fastone-Markets-Website-v192-white-logo.html
 // Each article body is a list of blocks rendered by pages/EducationArticle.jsx:
 //   { h2 } | { h3 } | { p } | { ul: [] } | { ol: [] } | { table: { head, rows } }
 
@@ -6,125 +6,127 @@ export const EDUCATION_ARTICLES = {
   "trading-101": {
     name: "Trading 101",
     level: "Beginner",
-    title: "An introduction to trading: what is trading?",
-    summary:
-      "Get everything you need in one place with our comprehensive beginner's guide to trading.",
+    title: "An introduction to trading.",
+    summary: "The beginner’s guide to trading, in one place.",
     body: [
+      { h2: "What is trading?" },
       {
-        p: "Trading refers to the process of buying and selling financial instruments, such as stocks, currencies, commodities, indices, and other assets, with the goal of earning a profit. It involves speculating on price movements and often makes use of leverage, allowing traders to control large positions with relatively small amounts of capital. However, while leverage can increase potential profits, it also magnifies potential losses, making effective risk management essential. Traders rely on various strategies and tools to forecast price changes, including fundamental analysis of macroeconomic factors and technical analysis of key support and resistance levels.",
+        p: "Trading is buying and selling financial instruments such as stocks, currencies, commodities and indices to make a profit. Traders speculate on price movements, often with leverage, which lets a small amount of capital control a large position. Leverage increases potential profits and magnifies losses in the same way, so risk management matters. To forecast prices, traders use fundamental analysis of the economy and technical analysis of support and resistance levels.",
       },
       { h2: "What are CFDs?" },
       {
-        p: "Contracts for Difference (CFDs) are a popular financial instrument that allows traders to speculate on the price movements of cryptocurrencies, stocks, indices, commodities, and forex without owning the underlying assets. Instead of purchasing the asset itself, traders engage in transactions based on whether they expect its price to rise or fall, typically over a short period.",
+        p: "Contracts for Difference (CFDs) let you speculate on the price of cryptocurrencies, stocks, indices, commodities and forex without owning the underlying asset. You trade on whether you expect the price to rise or fall, usually over a short period.",
       },
       {
-        p: "A CFD is essentially an agreement between a trader and a counterparty — often a broker or the market itself — to exchange the difference in the value of an asset between the opening and closing of a trade.",
+        p: "A CFD is an agreement between a trader and a counterparty, often a broker or the market itself, to exchange the difference in an asset's value between the opening and the closing of a trade.",
       },
       {
-        p: "With CFDs, traders can profit by speculating on price increases (going long) or price decreases (going short). Additionally, CFDs enable trading on margin, also known as leveraged trading, allowing traders to control larger positions with only a fraction of the total value. This amplifies both potential profits and risks.",
+        p: "With CFDs you can trade a rising price (going long) or a falling one (going short). CFDs are also traded on margin, or with leverage, so you control a larger position with a fraction of its total value. That amplifies both potential profits and risks.",
       },
       { h2: "Stocks & shares" },
       { h3: "What is share trading?" },
       {
-        p: "Share trading involves buying and selling company shares to profit from price fluctuations. You can trade shares directly on a stock exchange or use over-the-counter (OTC) derivatives to speculate on their price movements.",
+        p: "Share trading is buying and selling company shares to profit from price changes. You can trade shares directly on a stock exchange or use over-the-counter (OTC) derivatives to speculate on their price.",
       },
       {
-        p: "Traders typically focus on short-term market movements, buying shares they expect to increase in value, holding them briefly, and selling once the price rises. This approach differs from traditional stock investing, which involves holding shares long-term. Like all trading and investment products, share trading carries the risk of loss as well as the potential for gain.",
+        p: "Traders usually focus on the short term: they buy shares they expect to rise, hold them briefly and sell once the price is higher. Traditional investing holds shares for the long term. Like all trading and investment products, share trading carries the risk of loss as well as the potential for gain.",
       },
       { h3: "Why trade shares?" },
       {
-        p: "Shares are one of the most popular markets for trading. They provide an opportunity to gain exposure to the performance of individual companies and broader global economic trends. Trading CFDs on shares allows you to speculate on price movements — whether rising or falling — without owning the actual shares.",
+        p: "Shares are one of the most traded markets. They give you exposure to individual companies and to wider economic trends. With CFDs on shares you can speculate on prices rising or falling without owning the shares.",
       },
       {
-        p: "CFD trading also offers access to leverage, enabling you to control larger positions with a smaller initial investment. However, leverage magnifies both potential profits and losses, as they are calculated based on the full value of the position.",
+        p: "CFDs also come with leverage, so a smaller initial outlay controls a larger position. Leverage magnifies both profits and losses, because both are calculated on the full value of the position.",
       },
       { h2: "Indices" },
       { h3: "What is indices trading?" },
       {
-        p: "Indices are financial instruments that track the performance of a group of assets, such as stocks. Trading indices allows you to gain exposure to an entire group of assets through a single trade.",
+        p: "An index tracks the performance of a group of assets, such as stocks. Trading an index gives you exposure to the whole group through a single trade.",
       },
       {
-        p: "By monitoring the performance of multiple shares, a stock index reflects the overall state of a broader market. For example, stock indices can represent an entire country's stock market, like the S&P 500, or a specific sector, such as the NASDAQ Biotechnology Index, which tracks around 200 companies in the biotechnology industry.",
+        p: "Because it follows many shares, a stock index shows the state of a broader market. For example, stock indices can represent an entire country's stock market, like the S&P 500, or a specific sector, such as the NASDAQ Biotechnology Index, which tracks around 200 companies in the biotechnology industry.",
       },
       {
-        p: "As a result, indices offer diversification, granting access to a whole sector or economy with one trade. Many beginners in the financial markets prefer trading indices over individual stocks or other assets.",
+        p: "Indices are diversified by nature: one trade covers a whole sector or economy. Many beginners prefer them to individual stocks.",
       },
       { h3: "Why trade indices?" },
       {
-        p: "Since indices are a measure rather than a tangible asset, you can't buy a portion of the FTSE 100 directly. Instead, you would need to buy shares of all the constituent companies in the correct proportions.",
+        p: "An index is a measure, not an asset, so you can't buy a piece of the FTSE 100 directly. You would have to buy shares in every constituent company in the right proportions.",
       },
       {
-        p: "Trading indices makes them more accessible by offering exposure to their price movements without needing to own the underlying assets. This allows you to gain access to a complete sector or economy with a single trade and immediately diversify your portfolio. Additionally, because you're not owning the assets directly, you can take both long and short positions with ease. Many trading providers also offer continuous pricing of indices after market hours, meaning they can be traded 24/7.",
+        p: "Trading an index gives you its price movements without owning the underlying assets. One trade covers a complete sector or economy and diversifies your portfolio at once. Because you don't own the assets, you can go long or short just as easily. Many trading providers also offer continuous pricing of indices after market hours, meaning they can be traded 24/7.",
       },
       { h2: "Forex" },
       { h3: "What is forex trading?" },
       {
-        p: 'The term "forex" is short for foreign exchange. Forex trading involves buying and selling international currencies to profit from changes in their exchange rates.',
+        p: 'The term "forex" is short for foreign exchange. Forex trading is buying and selling currencies to profit from changes in their exchange rates.',
       },
       {
-        p: "For example, you might trade the euro against the US dollar (EUR/USD). Buying the EUR/USD pair means you are speculating that the euro will increase in value relative to the dollar. Currency pairs are typically priced to the fourth decimal place, so a one-point movement (known as a pip) corresponds to a change in the fourth decimal digit.",
+        p: "Take the euro against the US dollar (EUR/USD). Buying the pair means you expect the euro to rise against the dollar. Currency pairs are usually priced to the fourth decimal place, and a one-point move in that digit is called a pip.",
       },
       { h3: "Why trade forex?" },
       {
-        p: "The forex market is the largest in the world by trading volume, operating 24 hours a day, five days a week. Its high liquidity makes it easy to enter and exit trades at almost any time. Additionally, the tight spreads in forex trading mean that the market doesn't need to move significantly in your favor for your trade to become profitable, unlike some less-liquid asset classes.",
+        p: "Forex is the largest market in the world by trading volume and runs 24 hours a day, five days a week. It is highly liquid, so you can enter and exit trades at almost any time. Spreads are tight, so the market doesn't need to move far in your favor before a trade becomes profitable.",
       },
       {
-        p: "Although daily currency movements are often small — averaging less than 1% under normal conditions — the precision of pricing to the fourth decimal place creates numerous trading opportunities. Furthermore, the leverage offered by brokers can amplify a trader's exposure, sometimes up to 200:1, allowing even minor market moves to result in significant profits or losses.",
+        p: "Daily currency moves are often small, averaging less than 1% under normal conditions, but pricing to the fourth decimal place still creates plenty of opportunities. Brokers also offer leverage, sometimes up to 200:1, so even a minor move can produce a significant profit or loss.",
       },
       { h2: "Commodities" },
       { h3: "What is commodities trading?" },
       {
-        p: "Commodities trading involves buying and selling raw materials or primary agricultural products. These can be categorized into hard commodities, such as gold or oil, which are typically mined, and soft commodities, including livestock or agricultural goods like wheat or coffee.",
+        p: "Commodities trading is buying and selling raw materials and agricultural products. Hard commodities, such as gold or oil, are mined or extracted. Soft commodities include livestock and crops like wheat or coffee.",
       },
       {
-        p: "This form of trading is the oldest, dating back to early civilizations where bartering for essential goods was common. Today, the physical commodities market heavily relies on futures contracts, allowing producers like farmers to lock in prices with buyers ahead of time.",
+        p: "It is the oldest form of trading and goes back to the barter of early civilizations. Today the physical market relies on futures contracts, which let producers such as farmers agree prices with buyers ahead of time.",
       },
-      {
-        p: "Modern commodities exchanges have created a sophisticated platform where speculative traders can engage with short-term price movements, offering access to this dynamic and essential market.",
-      },
+      { p: "Modern commodities exchanges also let speculative traders trade short-term price movements." },
       { h3: "Why trade commodities?" },
       {
-        p: "Commodities trading allows you to gain exposure to the prices of resources like oil, gas, and metals without needing to take physical delivery or handle storage. Unlike futures contracts, CFDs on commodities have no set expiry date, offering greater flexibility in managing your positions.",
+        p: "You get exposure to the price of oil, gas and metals without taking delivery or paying for storage. Unlike futures contracts, CFDs on commodities have no set expiry date, which makes positions easier to manage.",
       },
       {
-        p: "Commodities are often seen as a hedge against inflation, as their prices typically have a low correlation with other asset classes. Gold, in particular, is regarded as a safe haven, maintaining its value during periods of economic uncertainty.",
+        p: "Commodities are often seen as a hedge against inflation, because their prices tend to have a low correlation with other asset classes. Gold in particular is regarded as a safe haven in periods of economic uncertainty.",
       },
       {
-        p: "Additionally, trading CFDs on commodities lets you use leverage to increase your market exposure. While this can enhance potential profits, it also magnifies potential losses, as both are calculated based on the full value of the position.",
+        p: "CFDs on commodities can also be traded with leverage. That increases potential profits and potential losses alike, as both are calculated on the full value of the position.",
       },
       { h2: "Cryptocurrency" },
       { h3: "What is cryptocurrency trading?" },
       {
-        p: "Cryptocurrency trading involves speculating on the price movements of digital assets like Bitcoin or Ethereum with the aim of making a profit. This is often done using derivatives such as CFDs, allowing traders to profit from price changes without owning the actual asset. This approach is similar to trading other asset classes like stocks or commodities, as it focuses solely on the asset's underlying price.",
+        p: "Cryptocurrency trading is speculating on the price of digital assets like Bitcoin or Ethereum. It is often done with derivatives such as CFDs, so you trade the price without owning the asset, much as you would with stocks or commodities.",
       },
       {
-        p: "CFD cryptocurrency trading is typically conducted using leverage, which allows traders to control the full value of a position with a smaller upfront investment, known as margin. While leverage can amplify profits, it also increases the risk of larger losses, making margin trading inherently risky.",
+        p: "Crypto CFDs are usually traded with leverage: a smaller upfront amount, the margin, controls the full value of a position. Leverage can amplify profits and it increases the risk of larger losses, which makes margin trading inherently risky.",
       },
       {
-        p: "Alternatively, traders can buy cryptocurrencies directly through wallets and exchanges, enabling long-term ownership of the digital asset. However, this approach requires the full value of the investment upfront and does not allow for speculation on price declines.",
+        p: "You can also buy cryptocurrencies directly through wallets and exchanges and own them for the long term. That requires the full value of the investment upfront and does not let you trade a falling price.",
       },
       { h3: "Why trade cryptocurrencies?" },
       {
-        p: "People trade cryptocurrencies for various reasons, including the potential for high profits, portfolio diversification, and the decentralized nature of these assets. The 24/7 accessibility of cryptocurrency markets is also a significant draw. Assets like Bitcoin have experienced periods of extreme volatility, which have garnered widespread media attention, increasing their appeal to speculators. Additionally, some view cryptocurrencies as a hedge against fiat currency risk or inflation, while others are attracted to the innovative blockchain technology that supports them.",
+        p: "People trade cryptocurrencies for the potential profits, for diversification and because the assets are decentralized. The markets are open 24/7. Bitcoin and others have had periods of extreme volatility, which attracts speculators. Some see cryptocurrencies as a hedge against fiat currency risk or inflation, and others are interested in the blockchain technology behind them.",
       },
-      { h2: "What is margin / leverage?" },
+      { h2: "Margin & leverage" },
+      { h3: "What is margin / leverage?" },
       {
-        p: "Leverage trading, also known as trading on margin, allows you to control a large position with a relatively small amount of capital. When trading CFDs with leverage, you only need to deposit a fraction of the total trade value, known as the margin, while still being exposed to the full price movements of the position.",
+        p: "Leverage, or trading on margin, lets you control a large position with a small amount of capital. You deposit a fraction of the trade's value, the margin, and are still exposed to the full price movement of the position.",
       },
       {
-        p: "For example, a 5% margin means you would need to have 5% of the total value of the position in your account. The remaining funds are essentially provided by the broker.",
+        p: "A 5% margin means you need 5% of the position's total value in your account. The broker in effect provides the rest.",
       },
       {
         p: "If you open a long position on a $100 stock with 5% margin, your margin requirement would be $5. If the stock rises to $105 and you close the position, your profit would be $5, minus any fees, despite having only invested 5% of the position's value. Conversely, if the stock price drops to $95 and you close the position, your loss would also be $5, despite only having $5 on margin.",
       },
       {
-        p: "Trading with leverage means you can both profit and lose amounts greater than your initial deposit, making it essential to trade cautiously and have a solid risk management strategy in place.",
+        p: "With leverage you can make or lose more than your initial deposit, so trade cautiously and have a risk management strategy in place.",
       },
       {
         p: "Margin requirements vary depending on the market you are trading. The lowest margin requirement currently offered is 0.05% (with a maximum leverage of 200:1). You can find the margin requirements for each instrument on their respective asset pages.",
       },
       {
-        p: "It's important to note that if the equity in your account falls below a certain threshold, you may receive a margin call, prompting you to either fund your account or reduce your position size. In extreme cases, if no action is taken, the broker may be forced to close your positions.",
+        p: "If the equity in your account falls below a certain threshold, you may receive a margin call asking you to fund your account or reduce your position. If you take no action, the broker may be forced to close your positions.",
+      },
+      {
+        p: "Try it yourself: the margin calculator shows the margin, position value and cost of a trade before you place it.",
       },
     ],
   },
@@ -132,176 +134,151 @@ export const EDUCATION_ARTICLES = {
   "risk-guide": {
     name: "Your Risk Guide",
     level: "Beginner",
-    title: "Your risk guide",
-    summary:
-      "Learn to manage risks effectively and trade confidently with our essential guide.",
+    title: "Your risk guide.",
+    summary: "How to manage risk and trade with confidence.",
     body: [
       { h2: "What is risk management?" },
       {
-        p: "Risk management in trading involves the strategies and techniques used to protect capital and minimize losses, both before opening and while managing positions. In CFD trading, risk management covers various aspects, including market risk, credit risk, and liquidity risk, all of which can impact your capital and trading activities.",
+        p: "Risk management is how you protect your capital and limit losses, before you open a position and while you hold it. In CFD trading that means dealing with market risk, credit risk and liquidity risk.",
       },
       {
-        p: "Whether it's using stop-loss orders, adjusting position sizes based on market volatility, or evaluating your overall risk tolerance, a solid understanding of the different elements involved in a comprehensive risk management plan is essential for serious traders.",
+        p: "Stop-loss orders, position sizes that fit the volatility, and an honest view of how much risk you can take are the parts of a plan every serious trader needs.",
       },
       { h2: "What are the risks in trading?" },
       {
-        p: "Trading involves various risks, not just the potential loss of capital when a trade moves against you. From liquidity risks to operational risks, here's an overview of the different types of risks associated with margin trading:",
+        p: "Losing money when a trade moves against you is only one kind of risk. These are the main risks in margin trading:",
       },
       {
         ul: [
-          "Market risk — also known as systematic risk, refers to potential losses due to unfavorable price movements in assets. Events such as changes in interest rates, economic data, geopolitical issues, and shifts in market sentiment can influence asset prices. Market risk affects all securities and cannot be diversified away.",
-          "Liquidity risk — the risk of being unable to quickly buy or sell an asset at its current market price due to insufficient trading volume. Illiquid assets often have wider bid-ask spreads and higher transaction costs, leading to slippage.",
-          "Credit risk — also known as counterparty risk, arises when the other party in a trade fails to meet their contractual obligations. To reduce this risk, it's essential to choose a regulated and reliable broker.",
-          "Operational risk — arises from internal processes, system failures, or human errors in trading operations, including errors in order execution, technological failures, cybersecurity breaches, or compliance problems.",
-          "Model risk — occurs when trading decisions are based on faulty models, algorithms, or quantitative strategies. Errors in these models can result in unexpected losses.",
-          "Regulatory risk — the potential for changes in laws or regulations that impact trading activities, market structure, trading rules, margin requirements, and reporting obligations.",
-          "Event risk — unexpected events that can significantly affect financial markets, such as natural disasters, terrorist attacks, political upheavals, or corporate scandals.",
-          "Country risk — also called sovereign risk, applies to assets denominated in foreign currencies or issued by foreign governments. Political instability, economic downturns, and currency fluctuations can all influence the value of these assets.",
-          "Concentration risk — occurs when a large portion of your capital is invested in a single asset, sector, or market. To minimize this risk, spread your investments across different assets with varied risk profiles.",
-          "Psychological risk — emotional and cognitive biases that affect trading decisions. Fear, greed, overconfidence, and herd behavior can lead to poor decision-making.",
+          "Market risk — Also called systematic risk: the chance of losses when prices move against you. Interest rates, economic data, geopolitics and market sentiment all move prices. Market risk affects all securities and cannot be diversified away.",
+          "Liquidity risk — The risk that you cannot buy or sell quickly at the current price because too little is trading. Illiquid assets often have wider bid-ask spreads and higher costs, which leads to slippage.",
+          "Credit risk — Also called counterparty risk: the other party in a trade fails to meet its obligations. Choosing a regulated, reliable broker reduces it.",
+          "Operational risk — Comes from failed processes, systems or people: execution errors, technology failures, security breaches or compliance problems.",
+          "Model risk — Trading decisions that rest on a faulty model, algorithm or quantitative strategy can produce unexpected losses.",
+          "Regulatory risk — Laws and regulations can change, and with them trading rules, market structure, margin requirements and reporting obligations.",
+          "Event risk — Unexpected events that move markets sharply, such as natural disasters, terrorist attacks, political upheavals or corporate scandals.",
+          "Country risk — Also called sovereign risk. It applies to assets in foreign currencies or issued by foreign governments, whose value can change with political instability, economic downturns and currency moves.",
+          "Concentration risk — Too much of your capital sits in a single asset, sector or market. Spread it across assets with different risk profiles.",
+          "Psychological risk — Emotional and cognitive biases that affect your decisions. Fear, greed, overconfidence and herd behavior all lead to poor ones.",
         ],
       },
       { h2: "Why is risk management important in trading?" },
       {
-        p: "Risk management is crucial in trading because it helps protect your capital and ensures the longevity of your trading career. Given the inherent risks and volatility in the markets, conditions can fluctuate dramatically across different assets and market environments. By effectively managing risk, you can maintain consistency in your trading performance, improve your strategy, and maximize your chances of achieving your financial objectives.",
+        p: "Risk management protects your capital and keeps you in the market for longer. Markets are volatile and conditions change quickly from one asset to the next. Managing risk well makes your results more consistent and gives your strategy a fair chance to work.",
       },
       { h2: "How can I manage my risk when trading?" },
       {
-        p: "There are several ways to manage risk when trading, depending on the specific risks involved. One of the most common methods is using well-planned stop-loss orders to mitigate market risk. Other risk management strategies include hedging, backtesting, and maintaining emotional discipline to avoid impulsive decisions. You can also practice risk-free trading by opening a demo account with us.",
+        p: "How you manage risk depends on the risk. Well-placed stop-loss orders are the most common answer to market risk. Hedging, backtesting and emotional discipline help with others. You can also practice risk-free trading by opening a demo account with us.",
       },
       {
         table: {
           head: ["Type of risk", "Potential risk management solution"],
           rows: [
             ["Market risk", "Use stop-loss orders to limit potential losses on trades."],
-            [
-              "Liquidity risk",
-              "Diversify your portfolio with both risk-on and risk-off assets to improve liquidity.",
-            ],
-            [
-              "Credit / operational risk",
-              "Trade with reputable brokers who have strong compliance and operational credentials.",
-            ],
-            [
-              "Model risk",
-              "Thoroughly validate and backtest trading models before use, and regularly reassess them.",
-            ],
-            [
-              "Regulatory risk",
-              "Stay informed about regulatory changes in the jurisdictions where you operate.",
-            ],
-            [
-              "Event risk",
-              "Implement hedging strategies to protect against unforeseen events that could disrupt the markets.",
-            ],
-            [
-              "Country risk",
-              "Diversify your investments across different countries to reduce single-country exposure.",
-            ],
-            [
-              "Concentration risk",
-              "Avoid overexposure to a single asset or sector by diversifying your portfolio.",
-            ],
-            [
-              "Psychological risk",
-              "Follow disciplined trading strategies, maintain emotional control, and set predefined trading rules.",
-            ],
+            ["Liquidity risk", "Diversify your portfolio with both risk-on and risk-off assets to improve liquidity."],
+            ["Credit risk", "Trade with reputable brokers who have strong compliance and operational credentials."],
+            ["Operational risk", "Trade with reputable brokers who have strong compliance and operational credentials."],
+            ["Model risk", "Thoroughly validate and backtest trading models before use, and regularly reassess them."],
+            ["Regulatory risk", "Stay informed about regulatory changes in the jurisdictions where you operate."],
+            ["Event risk", "Implement hedging strategies to protect against unforeseen events that could disrupt the markets."],
+            ["Country risk", "Diversify your investments across different countries to reduce single-country exposure."],
+            ["Concentration risk", "Avoid overexposure to a single asset or sector by diversifying your portfolio."],
+            ["Psychological risk", "Follow disciplined trading strategies, maintain emotional control, and set predefined trading rules."],
           ],
         },
       },
       { h2: "What are risk management strategies?" },
       {
-        p: "Risk management strategies are plans designed to handle various types of risk. Your strategy should identify the relevant risks to your trading activities and assess their likelihood in different scenarios through a thorough evaluation.",
+        p: "A risk management strategy is a plan for handling each type of risk. It should name the risks that apply to your trading and judge how likely each one is.",
       },
       {
-        p: "Once you have a clear risk assessment, you'll be better equipped to avoid or mitigate risks as they arise. It's essential to regularly review and adjust your risk management strategy in response to market conditions, your personal risk tolerance, and other influencing factors.",
+        p: "With a clear assessment you can avoid or reduce risks as they come up. Review the strategy regularly as markets and your own risk tolerance change.",
       },
       { h2: "What are risk management tools?" },
       {
-        p: "Risk management tools are essential technical instruments, such as stop-loss orders, used in derivatives trading to protect against substantial losses. Below are some commonly used risk management tools in CFD trading:",
+        p: "Risk management tools, such as stop-loss orders, protect you against large losses. These are the ones most used in CFD trading:",
       },
       {
         ul: [
-          "Standard stop-loss orders — automatically close a trade when the market moves against you by a specified amount, helping to limit potential losses.",
-          "Take-profit orders — automatically close a trade when the market moves in your favor by a specific amount, locking in profits before a reversal can occur.",
-          "Guaranteed stop-loss orders (GSLOs) — ensure that your trade closes at the specified price, regardless of market volatility or gaps. A fee is charged if this order is triggered.",
-          "Trailing stops — adjust the stop-loss level as the market price moves in your favor, securing profits while protecting against unfavorable price movements.",
-          "Leverage and margin control — managing leverage is crucial for maintaining a comfortable risk level and avoiding margin calls or forced position closures.",
-          "Hedging — opening new positions to offset potential losses from existing trades, helping to manage risk exposure in volatile market conditions.",
-          "Position sizing — determining how much capital to allocate to each trade, ensuring no single trade can significantly affect the overall portfolio.",
-          "Diversification — spreading investments across multiple assets or markets to reduce exposure to any one asset or market risk.",
-          "Risk-reward ratio analysis — evaluating the potential risk compared to the expected reward for each trade.",
-          "Regular monitoring and analysis — ongoing monitoring of market conditions and reviewing strategies and positions.",
-          "Market alerts and notifications — alerts notify traders of significant market movements or conditions that could impact their positions.",
-          "Trading plan and discipline — a comprehensive trading plan that includes risk management strategies, combined with strict adherence to the plan, helps prevent emotional decision-making.",
+          "Standard stop-loss orders — close a trade automatically when the market moves against you by a set amount.",
+          "Take-profit orders — close a trade automatically when the market moves in your favor by a set amount, locking in the profit before a reversal.",
+          "Guaranteed stop-loss orders (GSLOs) — close your trade at the exact price you set, whatever the volatility or gaps. A fee is charged if the order is triggered.",
+          "Trailing stops — move the stop-loss level as the price moves in your favor, so profits are protected if it turns.",
+          "Leverage and margin control — keeping leverage in check keeps risk at a level you are comfortable with and helps you avoid margin calls or forced closures.",
+          "Hedging — opening new positions to offset possible losses on existing trades in volatile markets.",
+          "Position sizing — deciding how much capital goes into each trade, so that no single trade can do serious damage to the portfolio.",
+          "Diversification — spreading investments across several assets or markets to reduce exposure to any one of them.",
+          "Risk-reward ratio analysis — weighing the risk of each trade against its expected reward.",
+          "Regular monitoring and analysis — watching market conditions and reviewing your strategies and positions.",
+          "Market alerts and notifications — alerts that tell you about market moves or conditions that could affect your positions.",
+          "Trading plan and discipline — a trading plan that includes risk management, and that you actually follow, prevents emotional decisions.",
         ],
       },
-      {
-        p: "Effectively using these tools enables CFD traders to manage risk and enhances their chances of long-term success in the markets.",
-      },
+      { p: "Used well, these tools help CFD traders manage risk over the long run." },
     ],
   },
 
   "trading-strategies-101": {
     name: "Trading Strategies 101",
     level: "Experienced",
-    title: "Trading Strategies 101",
-    summary:
-      "Learn expert trading techniques to build a solid foundation for success.",
+    title: "Trading Strategies 101.",
+    summary: "The main trading styles and when each one fits.",
     body: [
       { h2: "Popular strategies for trading" },
       {
-        p: "Popular trading strategies include day trading, swing trading, scalping, trend following, and position trading. Each strategy focuses on different timeframes and risk profiles, aiming to capitalize on market movements for profit.",
-      },
-      {
-        p: "Two of the most widely used long-horizon approaches are covered in depth in their own guides:",
+        p: "The most common strategies are day trading, swing trading, scalping, trend following and position trading. Each works on a different timeframe and carries a different risk profile.",
       },
       {
         ul: [
-          "Position Trading — a long-term strategy focusing on holding positions for extended periods.",
-          "Trend Trading — capturing profits by following the market's prevailing direction.",
+          "Day trading — opening and closing positions within the same trading day.",
+          'Swing trading — holding positions for several days to capture a price "swing".',
+          "Scalping — many short trades that aim to capture small price moves.",
+          "Trend following — trading in the direction of the market's prevailing move.",
+          "Position trading — holding positions for weeks or months based on a longer-term view.",
         ],
       },
+      { h2: "Position trading" },
+      {
+        p: "Position trading is a long-term strategy: positions are held for extended periods. Position traders pay less attention to short-term fluctuations and more to the broader direction of a market, which means wider stops and smaller position sizes are usually needed to absorb normal price swings.",
+      },
+      { h2: "Trend trading" },
+      {
+        p: "Trend trading follows the market's prevailing direction. Traders identify an established trend, look for entries in the direction of that trend and use stops to exit if the trend breaks down.",
+      },
+      {
+        p: "Whatever strategy you choose, leverage magnifies both gains and losses. Read Your Risk Guide before you trade.",
+      },
     ],
-    related: ["position-trading", "trend-trading"],
+    related: ["position-trading", "trend-trading", "risk-guide"],
   },
 
   "trading-psychology": {
     name: "Trading Psychology",
     level: "Experienced",
-    title: "Trading psychology",
-    summary:
-      "Master the mental discipline needed to thrive in high-pressure trading environments.",
+    title: "Trading psychology.",
+    summary: "Staying disciplined when markets are under pressure.",
     body: [
       { h2: "What is trading psychology?" },
+      { p: "Trading psychology is the set of emotional and mental factors that shape a trader's decisions." },
       {
-        p: "Trading psychology refers to the emotional and mental factors that can impact a trader's decision-making in the financial markets.",
+        p: "Whatever your experience, better decisions take more than reading charts and following trends. They also take emotional control.",
       },
       {
-        p: "Regardless of where you are in your trading journey, improving decision-making goes beyond analyzing charts and understanding market trends; it also involves mastering emotional control.",
+        p: "Fear, greed, impatience and overconfidence all affect a trader's choices, and learning to manage them is part of the job.",
       },
-      {
-        p: "Ultimately, it's about learning how to manage the psychological aspects of trading. Trading psychology includes emotions like fear, greed, impatience, and overconfidence, all of which can affect a trader's choices.",
-      },
-      {
-        p: "To effectively navigate trading psychology, one must develop emotional resilience, discipline, and a strategic approach.",
-      },
+      { p: "That takes resilience, discipline and a plan." },
       { h2: "How can psychology impact trading?" },
+      { p: "Psychology influences how you decide, and so how you behave in the markets." },
+      { p: "Fear, greed and regret lead to impulsive decisions. Overconfidence leads to unnecessary risks." },
       {
-        p: "Psychology plays a significant role in trading by influencing decision-making and, consequently, behavior in the markets.",
+        p: "Emotional triggers are natural, but traders who don't manage them, and the biases that come with them, are more likely to stray from their plans.",
       },
       {
-        p: "Emotions like fear, greed, or regret can lead to impulsive decisions, while overconfidence may encourage taking unnecessary risks.",
-      },
-      {
-        p: "Although emotional triggers are natural, traders who fail to manage their psychological states and the biases they bring may be more prone to straying from their trading plans.",
-      },
-      {
-        p: "Furthermore, psychological factors can affect risk management, making it harder to cut losses or allow profits to grow.",
+        p: "The same factors affect risk management: they make it harder to cut losses or let profits run.",
       },
       { h2: "Trading psychology in practice" },
       {
-        p: "To master trading psychology, traders must understand various cognitive biases, as well as the effects, fallacies, and sentiment that influence trading decisions. Awareness of these patterns — and a written trading plan that you actually follow — is the most reliable defence against them.",
+        p: "Learn the cognitive biases, fallacies and shifts in sentiment that influence trading decisions. Knowing these patterns, and following a written trading plan, is the most reliable defence against them.",
       },
     ],
   },
@@ -310,8 +287,7 @@ export const EDUCATION_ARTICLES = {
     name: "Position Trading",
     level: "Experienced",
     title: "Position trading",
-    summary:
-      "A long-term strategy focused on holding positions for extended periods.",
+    summary: "A long-term strategy focused on holding positions for extended periods.",
     body: [
       { h2: "What is position trading?" },
       {
@@ -413,8 +389,7 @@ export const EDUCATION_ARTICLES = {
     name: "Trend Trading",
     level: "Experienced",
     title: "Trend trading",
-    summary:
-      "Capture profits by following the market's prevailing direction.",
+    summary: "Trading in the direction of the prevailing trend.",
     body: [
       { h2: "What is trend trading?" },
       {
@@ -439,7 +414,7 @@ export const EDUCATION_ARTICLES = {
       },
       { h2: "Trend trading explained" },
       {
-        p: 'The concept of trend trading gained significant popularity in the 1980s with the famous Turtle Trading experiment, led by renowned commodities trader Richard Dennis. Dennis believed that successful trading was a skill that could be taught to anyone, regardless of prior experience.',
+        p: "The concept of trend trading gained significant popularity in the 1980s with the famous Turtle Trading experiment, led by renowned commodities trader Richard Dennis. Dennis believed that successful trading was a skill that could be taught to anyone, regardless of prior experience.",
       },
       {
         p: 'To test his theory, Dennis selected a group of novice traders, nicknamed the "Turtles," and trained them in his trend-following strategy. This system relied on technical analysis to identify and trade market trends, and the experiment proved highly successful.',

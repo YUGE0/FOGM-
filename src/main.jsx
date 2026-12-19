@@ -9,8 +9,6 @@ import MarketPage from "./pages/MarketPage";
 import PlatformPage from "./pages/PlatformPage";
 import About from "./pages/About";
 import WhyFastone from "./pages/WhyFastone";
-import Regulation from "./pages/Regulation";
-import Journey from "./pages/Journey";
 import Contact from "./pages/Contact";
 import Partners from "./pages/Partners";
 import Liquidity from "./pages/Liquidity";
@@ -35,8 +33,8 @@ const router = createBrowserRouter([
       { path: "platforms/:platform", element: <PlatformPage /> },
       { path: "company/about", element: <About /> },
       { path: "company/why-fastone", element: <WhyFastone /> },
-      { path: "company/regulation", element: <Regulation /> },
-      { path: "company/journey", element: <Journey /> },
+      { path: "company/regulation", element: <Navigate to="/legal" replace /> },
+      { path: "company/journey", element: <Navigate to="/company/about" replace /> },
       { path: "contact", element: <Contact /> },
       { path: "partners", element: <Partners /> },
       { path: "liquidity", element: <Liquidity /> },
@@ -57,14 +55,17 @@ const router = createBrowserRouter([
       { path: "indices", element: <Navigate to="/markets/indices" replace /> },
       { path: "cfd", element: <Navigate to="/markets/futures" replace /> },
       { path: "markets/cfd", element: <Navigate to="/markets/futures" replace /> },
+      { path: "crypto", element: <Navigate to="/markets/crypto" replace /> },
+      { path: "legal/risk-disclosure", element: <Navigate to="/legal/risk-warning" replace /> },
+      { path: "legal/restricted", element: <Navigate to="/legal/service-availability" replace /> },
       { path: "about", element: <Navigate to="/company/about" replace /> },
       { path: "why-choose-us", element: <Navigate to="/company/why-fastone" replace /> },
       { path: "regulation", element: <Navigate to="/company/regulation" replace /> },
-      { path: "journey", element: <Navigate to="/company/journey" replace /> },
+      { path: "journey", element: <Navigate to="/company/about" replace /> },
       { path: "introducing-broker", element: <Navigate to="/partners" replace /> },
       { path: "education-hub", element: <Navigate to="/education" replace /> },
       { path: "education-hub/:slug", element: <EducationHubRedirect /> },
-      { path: "kyc-aml", element: <Navigate to="/legal/kyc-aml" replace /> },
+      { path: "kyc-aml", element: <Navigate to="/legal/data-protection" replace /> },
       { path: "data-protection", element: <Navigate to="/legal/data-protection" replace /> },
       { path: "desktop/metatrader4", element: <Navigate to="/platforms/metatrader-4" replace /> },
       { path: "desktop/metatrader5", element: <Navigate to="/platforms/metatrader-5" replace /> },

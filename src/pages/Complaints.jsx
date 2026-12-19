@@ -1,83 +1,81 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
 
-const steps = [
-  {
-    title: "1. Contact us",
-    text: "Raise your complaint with our support team by email or phone. Include your account number, the date of the issue, and a clear description of what happened.",
-  },
-  {
-    title: "2. Acknowledgement",
-    text: "We will acknowledge your complaint promptly and investigate it fairly, in accordance with our regulatory obligations as a CMA-regulated broker.",
-  },
-  {
-    title: "3. Resolution",
-    text: "We aim to resolve complaints as quickly as possible and will keep you informed of progress and the outcome of our investigation.",
-  },
-];
-
 export default function Complaints() {
+  const [sent, setSent] = useState(false);
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone") || "-"}\nAccount: ${data.get("account") || "-"}\n\n${data.get("complaint")}`;
+    window.location.href = `mailto:admin@fastonemarkets.com?subject=${encodeURIComponent("Complaint")}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  };
+
   return (
     <>
       <PageHero
-        crumbs={[{ name: "Company" }, { name: "Complaints" }]}
-        title="Complaints"
-        description="If you are unhappy with any aspect of our service, we want to hear about it. Complaints are handled promptly, fairly and in accordance with our regulatory obligations."
+        crumbs={[{ name: "Legal", href: "/legal" }, { name: "Complaints" }]}
+        title="Complaints."
+        description="If you have any complaint, tell us using the form below. We will respond to your complaints within 1 day."
       />
 
       <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">How it works</span>
-            <h2>Our complaints process</h2>
+        <div className="container split">
+          <div>
+            <h2>Fastone Markets Limited</h2>
+            <p>Address information</p>
+            <p>PKF CORPORATE SERVICES LTD, 1st floor, Meridian Place, Choc Estate, Castries, Saint Lucia.</p>
+            <p>
+              Mail<br />
+              <a href="mailto:admin@fastonemarkets.com">admin@fastonemarkets.com</a>
+            </p>
+            <h3>General questions?</h3>
+            <p>
+              For anything that isn't a complaint, our support team is at{" "}
+              <a href="mailto:support@fogm.com">support@fogm.com</a>.
+            </p>
+            <Link to="/contact" className="btn btn--ghost">Contact Us</Link>
           </div>
-          <div className="feature-grid">
-            {steps.map((s) => (
-              <div key={s.title} className="feature-card">
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--soft">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">FastOne Global Markets LLC (Dubai, UAE)</span>
-            <h2>Where to send your complaint</h2>
-          </div>
-          <div className="contact-grid" style={{ maxWidth: 900, marginInline: "auto" }}>
-            <div className="contact-card">
-              <h3>Email</h3>
-              <p>
-                <a href="mailto:Support@fogm.com">Support@fogm.com</a>
+          <form className="site-form" onSubmit={onSubmit}>
+            <h2>Submit a complaint</h2>
+            <p>If you have any complaint, please fill in the form below. We will respond to your complaints within 1 day.</p>
+            <label>
+              Full name *
+              <input name="name" required />
+            </label>
+            <label>
+              Email *
+              <input name="email" type="email" required />
+            </label>
+            <label>
+              Phone (optional)
+              <input name="phone" />
+            </label>
+            <label>
+              Trading account number (optional)
+              <input name="account" />
+            </label>
+            <label>
+              Your complaint *
+              <textarea name="complaint" required />
+            </label>
+            <button className="btn btn--primary" type="submit">Send</button>
+            {sent && (
+              <p className="form-ok">
+                Your email app should now be open with your complaint. If nothing happened, email us directly at{" "}
+                <a href="mailto:admin@fastonemarkets.com">admin@fastonemarkets.com</a>.
               </p>
-              <p>Mark the subject line "Complaint" so we can prioritise it.</p>
-            </div>
-            <div className="contact-card">
-              <h3>Phone</h3>
-              <p>
-                <a href="tel:+971521651531">+971 52 165 1531</a>
-              </p>
-              <p>Support is available 24 hours, Monday to Friday.</p>
-            </div>
-            <div className="contact-card">
-              <h3>Registered office</h3>
-              <p>
-                Office #4, Clover Bay, Burj Khalifa Street,
-                <br />
-                Dubai, United Arab Emirates
-              </p>
-            </div>
-          </div>
+            )}
+          </form>
         </div>
       </section>
 
       <CtaBand
-        title="Prefer to talk it through first?"
-        text="Our support team can often resolve issues on the spot."
+        title="Have a general question?"
+        text="For anything that isn't a complaint, our support team is at support@fogm.com."
         buttonText="Contact Us"
         buttonHref="/contact"
       />

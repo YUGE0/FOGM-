@@ -5,7 +5,7 @@ import { LOGIN_URL, REGISTER_URL } from "../data/site";
 
 function Action({ href, className, children }) {
   const label = <Roll>{children}</Roll>;
-  if (href.startsWith("http")) {
+  if (href.startsWith("http") || href.startsWith("mailto:")) {
     return (
       <a className={className} href={href} data-fx target="_blank" rel="noopener noreferrer">
         {label}
@@ -21,8 +21,8 @@ function Action({ href, className, children }) {
 
 export default function CtaBand({
   title = "Make your move.",
-  text = "Open a Standard account from $10 and trade currencies, metals, energy, indices and futures on MT4 and MT5.",
-  buttonText = "Create Account",
+  text = "Open a Standard account from $10. Multiple asset classes on MT4 and MT5.",
+  buttonText = "Open an Account",
   buttonHref = REGISTER_URL,
   secondaryText = "Log in",
   secondaryHref = LOGIN_URL,

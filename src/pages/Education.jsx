@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
 import { EDUCATION_ARTICLES } from "../data/education";
+import { REGISTER_URL } from "../data/site";
 
 const order = [
   "trading-101",
@@ -16,21 +17,25 @@ export default function Education() {
   return (
     <>
       <PageHero
-        crumbs={[{ name: "Education Hub" }]}
+        crumbs={[{ name: "Education" }, { name: "Education Hub" }]}
         title="Learn the craft. Keep the edge."
-        description="Guides for every stage of your trading journey — from first principles to advanced strategy, risk management and trading psychology."
+        description="Guides for every stage, from first principles to strategy, risk and psychology."
         watermark="Learn"
-      />
+      >
+        <Link to="/education/trading-101" className="btn btn--primary">
+          Start with Trading 101
+        </Link>
+        <a href={REGISTER_URL} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+          Open Demo Account
+        </a>
+      </PageHero>
 
       <section className="section">
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">The library</div>
-            <h2>Six guides, zero fluff</h2>
-            <p>
-              Start at the top if you're new, or jump straight to strategy and psychology if you've
-              been around the charts.
-            </p>
+            <h2>Six guides, zero fluff.</h2>
+            <p>New? Start at the top. Experienced? Jump to strategy and psychology.</p>
           </div>
           <div className="article-rows">
             {order.map((slug, i) => {
@@ -58,6 +63,8 @@ export default function Education() {
         title="Put it into practice, risk-free."
         text="Open a demo account and trade with virtual funds while you learn."
         buttonText="Open Demo Account"
+        secondaryText="Talk to an Expert"
+        secondaryHref="/contact"
       />
     </>
   );

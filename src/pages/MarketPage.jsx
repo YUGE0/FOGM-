@@ -12,14 +12,18 @@ export default function MarketPage() {
   return (
     <>
       <PageHero crumbs={[{ name: "Markets" }, { name: data.name }]} title={data.title} description={data.intro}>
-        <a href={REGISTER_URL} className="btn btn--primary">
+        <a href={REGISTER_URL} className="btn btn--primary" target="_blank" rel="noopener noreferrer">
           Start Trading {data.name}
         </a>
+        <Link to="/trading/accounts" className="btn btn--ghost">
+          Compare accounts
+        </Link>
       </PageHero>
 
       <section className="section">
         <div className="container split">
           <div>
+            <div className="eyebrow">Why Fastone</div>
             <h2>{data.whyTitle}</h2>
             <ul className="checklist">
               {data.benefits.map((b, i) => (
@@ -47,8 +51,8 @@ export default function MarketPage() {
         <div className="container">
           <div className="section-head">
             <div className="eyebrow">Platforms</div>
-            <h2>Trade {data.name} on MT4 and MT5</h2>
-            <p>Available on desktop, web and mobile — wherever your trading takes you.</p>
+            <h2>Trade {data.name.toLowerCase()} on MT4 and MT5.</h2>
+            <p>On desktop, web and mobile.</p>
           </div>
           <div className="platform-grid">
             <Link to="/platforms/metatrader-4" className="platform-card">
@@ -60,17 +64,25 @@ export default function MarketPage() {
             <Link to="/platforms/metatrader-5" className="platform-card">
               <img src="/images/mt5.svg" alt="" />
               <h3>MetaTrader 5</h3>
-              <p>A step up in trading function.</p>
+              <p>More timeframes and more order types.</p>
               <span className="link">Explore MT5 →</span>
             </Link>
           </div>
+          {market === "crypto" && (
+            <p className="section-footnote">
+              New to crypto? Read the cryptocurrency guide in{" "}
+              <Link to="/education/trading-101">Trading 101</Link>.
+            </p>
+          )}
         </div>
       </section>
 
       <CtaBand
-        kicker={data.name}
         title={`Ready to trade ${data.name.toLowerCase()}?`}
-        text="Open an account in minutes and access global markets with FOGM."
+        text="Open an account in minutes."
+        buttonText="Open Account"
+        secondaryText="Contact Us"
+        secondaryHref="/contact"
       />
     </>
   );

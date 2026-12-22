@@ -118,7 +118,7 @@ h1, h2, h3, h4, h5 { font-weight: 600; letter-spacing: -0.035em; }
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
 }
-.hdr-nav { display: flex; align-items: center; gap: 2px; margin-left: 8px; flex: 1; min-width: 0; }
+.hdr-nav { display: flex; align-items: center; justify-content: center; gap: 2px; flex: 1; min-width: 0; }
 .hdr-btn, .hdr-link {
   border: 0;
   background: transparent;
@@ -140,9 +140,8 @@ h1, h2, h3, h4, h5 { font-weight: 600; letter-spacing: -0.035em; }
 }
 .hdr-link.on { background: rgba(23, 71, 230, 0.25); }
 .hdr-caret { font-size: 10px; opacity: 0.5; }
-.hdr-cta { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.hdr-cta { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
 .hdr-login { color: #eaf0ff; font: 500 14px/1.2 "Geist", sans-serif; padding: 10px 12px; white-space: nowrap; flex: none; }
-.hdr-cta { flex: none; }
 .hdr-cta .btn { flex: none; }
 @media (max-width: 1180px) {
   .hdr-btn, .hdr-link, .hdr-login { font-size: 13px; padding: 8px 8px; }

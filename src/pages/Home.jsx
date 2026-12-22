@@ -145,9 +145,34 @@ function Hero() {
     const SECS = 6000;
     let cur = 0;
     let timer = 0;
-    let paused = false;
+    let settle = 0;
     let visible = true;
     let gen = 0;
+
+    const stopAnims = (el) => {
+      el.getAnimations?.({ subtree: true }).forEach((a) => a.cancel());
+    };
+
+    const pinRest = (s) => {
+      s.style.setProperty("clip-path", "none", "important");
+      s.style.setProperty("transform", "none", "important");
+      s.style.setProperty("filter", "none", "important");
+      s.querySelector("img")?.style.setProperty("transform", "scale(1.04)", "important");
+    };
+
+    const unpinForAnim = (s) => {
+      s.style.removeProperty("clip-path");
+      s.style.removeProperty("transform");
+      s.style.removeProperty("filter");
+      s.querySelector("img")?.style.removeProperty("transform");
+    };
+
+    const resetSlide = (s, on) => {
+      stopAnims(s);
+      pinRest(s);
+      s.style.opacity = on ? "1" : "0";
+      s.style.zIndex = on ? "1" : "0";
+    };
 
     const textPaint = (i) => {
       texts.forEach((el, idx) => {
@@ -166,7 +191,7 @@ function Hero() {
         const inner = bar.firstElementChild;
         inner.getAnimations?.().forEach((a) => a.cancel());
         if (idx < i) inner.style.transform = "scaleX(1)";
-        else if (idx === i && !reduce && !paused && visible) {
+        else if (idx === i && !reduce && visible) {
           inner.style.transform = "scaleX(0)";
           inner.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
             duration: SECS,
@@ -182,10 +207,15 @@ function Hero() {
       const token = ++gen;
       const incoming = slides[next];
       const outgoing = slides[cur];
+      window.clearTimeout(settle);
+      slides.forEach((s, idx) => resetSlide(s, idx === cur));
       if (!reduce && incoming !== outgoing) {
         const fromRight = d > 0;
+        unpinForAnim(incoming);
+        unpinForAnim(outgoing);
         incoming.style.zIndex = "2";
         outgoing.style.zIndex = "1";
+        outgoing.style.opacity = "1";
         incoming.style.opacity = "1";
         incoming.style.clipPath = fromRight ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)";
         incoming.animate([{ clipPath: incoming.style.clipPath }, { clipPath: "inset(0)" }], {
@@ -208,21 +238,12 @@ function Hero() {
           ],
           { duration: 1750, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }
         );
-        window.setTimeout(() => {
+        settle = window.setTimeout(() => {
           if (token !== gen) return;
-          slides.forEach((s, idx) => {
-            const on = idx === next;
-            s.style.opacity = on ? "1" : "0";
-            s.style.clipPath = "none";
-            s.style.transform = "none";
-            s.style.filter = "none";
-            s.style.zIndex = on ? "1" : "0";
-          });
-        }, 1280);
+          slides.forEach((s, idx) => resetSlide(s, idx === next));
+        }, 1800);
       } else {
-        slides.forEach((s, idx) => {
-          s.style.opacity = idx === next ? "1" : "0";
-        });
+        slides.forEach((s, idx) => resetSlide(s, idx === next));
       }
       cur = next;
       textPaint(cur);
@@ -232,30 +253,18 @@ function Hero() {
 
     const schedule = () => {
       window.clearTimeout(timer);
-      if (paused || !visible || reduce) return;
+      if (!visible || reduce) return;
       timer = window.setTimeout(() => go(1), SECS);
     };
 
     const pauseBars = () => bars.forEach((b) => b.firstElementChild.getAnimations?.().forEach((a) => a.pause()));
     const playBars = () => bars.forEach((b) => b.firstElementChild.getAnimations?.().forEach((a) => a.play()));
-    const onEnter = () => {
-      paused = true;
-      window.clearTimeout(timer);
-      pauseBars();
-    };
-    const onLeave = () => {
-      paused = false;
-      playBars();
-      schedule();
-    };
 
-    slides[0].style.opacity = "1";
+    slides.forEach((s, idx) => resetSlide(s, idx === 0));
     textPaint(0);
     fill(0);
     schedule();
 
-    sec.addEventListener("mouseenter", onEnter);
-    sec.addEventListener("mouseleave", onLeave);
     const prev = sec.querySelector("[data-story-prev]");
     const nextBtn = sec.querySelector("[data-story-next]");
     const onPrev = () => go(-1);
@@ -269,7 +278,7 @@ function Hero() {
         if (!visible) {
           window.clearTimeout(timer);
           pauseBars();
-        } else if (!paused) {
+        } else {
           playBars();
           schedule();
         }
@@ -280,9 +289,9 @@ function Hero() {
 
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(settle);
+      slides.forEach((s) => stopAnims(s));
       io.disconnect();
-      sec.removeEventListener("mouseenter", onEnter);
-      sec.removeEventListener("mouseleave", onLeave);
       prev?.removeEventListener("click", onPrev);
       nextBtn?.removeEventListener("click", onNext);
     };

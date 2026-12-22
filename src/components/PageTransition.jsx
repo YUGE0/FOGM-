@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { getPageTitle, getPageSection } from "../lib/pageTitle";
+import { getPageTitle, getPageSection, getDocumentTitle } from "../lib/pageTitle";
 
 /**
  * Full-screen curtain shown briefly on every route change, naming the page you
@@ -21,7 +21,7 @@ export default function PageTransition() {
 
   useLayoutEffect(() => {
     const title = getPageTitle(pathname);
-    document.title = `${title} | Fastone Markets`;
+    document.title = getDocumentTitle(pathname);
     setAnnounced(title);
 
     if (pathname === lastPath.current) return;

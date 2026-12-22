@@ -1,5 +1,5 @@
 export const LOGIN_URL = "https://app.fogm.com/";
-export const REGISTER_URL = "https://app.fogm.com/ref/2NW2CQ4N";
+export const REGISTER_URL = "https://app.fogm.com/";
 
 export const NAV = [
   {
@@ -69,15 +69,6 @@ export const ACCOUNTS = [
     marginCall: "100%",
     stopout: "30%",
     platform: "MT4 / MT5",
-    features: [
-      "Leverage up to 1:500",
-      "No commission",
-      "Spreads from 1.2",
-      "Gold spread from 30 cents",
-      "Minimum trade size 0.01 lot",
-      "Margin call 100% / stop-out 30%",
-      "Platform: MT4 / MT5",
-    ],
     featured: false,
   },
   {
@@ -94,15 +85,6 @@ export const ACCOUNTS = [
     marginCall: "100%",
     stopout: "30%",
     platform: "MT4 / MT5",
-    features: [
-      "Leverage up to 1:200",
-      "Commission $3.5 per side",
-      "Spreads from 0",
-      "Gold spread from 5 cents",
-      "Minimum trade size 0.01 lot",
-      "Margin call 100% / stop-out 30%",
-      "Platform: MT4 / MT5",
-    ],
     featured: true,
   },
   {
@@ -119,138 +101,94 @@ export const ACCOUNTS = [
     marginCall: "100%",
     stopout: "30%",
     platform: "MT4 / MT5",
-    features: [
-      "Leverage up to 1:200",
-      "Commission 0",
-      "Spreads 0",
-      "Gold spread 0",
-      "Minimum trade size 0.01 lot",
-      "Margin call 100% / stop-out 30%",
-      "Platform: MT4 / MT5",
-    ],
     featured: false,
   },
 ];
 
 const SHARED_BENEFITS = [
-  {
-    strong: "Raw spreads from 0.0 pips",
-    text: "Low commissions and no hidden charges.",
-  },
+  { strong: "Raw spreads from 0.0 pips", text: "Low commissions and no hidden charges." },
   { strong: "Leverage up to 1:500", text: "On the Standard account." },
-  {
-    strong: "Fast execution, deep liquidity",
-    text: "Orders routed straight to the market.",
-  },
+  { strong: "Fast execution, deep liquidity", text: "Orders routed straight to the market." },
   { strong: "24/7 customer support", text: "Reach us by email or the contact form." },
 ];
 
 export const MARKETS = {
   currencies: {
     name: "Currencies",
-    title: "Trade CFDs on the world's largest financial market",
+    title: "Trade CFDs on the world's largest financial market.",
     intro: "Major, minor and exotic pairs with raw spreads and fast execution.",
+    image: "/images/market-currencies.jpg",
     whyTitle: "Why trade currencies with us?",
     benefits: [
-      {
-        strong: "100+ currency pairs",
-        text: "Majors like EURUSD, GBPUSD and USDJPY, plus minors and exotics.",
-      },
+      { strong: "100+ currency pairs", text: "Majors like EURUSD, GBPUSD and USDJPY, plus minors and exotics." },
       ...SHARED_BENEFITS,
     ],
-    stats: [["Pairs", "100+"], ["Spreads from", "0.0 pips"], ["Hours", "24/5"]],
     instruments: ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD", "EURGBP"],
   },
   metals: {
     name: "Metals",
-    title: "Take advantage of volatility in gold, silver, platinum and palladium",
-    intro:
-      "Spot gold (XAUUSD, XAUEUR, XAUGBP), silver (XAGUSD and more), platinum and palladium as CFDs.",
+    title: "Take advantage of volatility in gold, silver, platinum and palladium.",
+    intro: "Spot gold (XAUUSD, XAUEUR, XAUGBP), silver (XAGUSD and more), platinum and palladium as CFDs.",
+    image: "/images/market-metals.jpg",
     whyTitle: "Why trade precious metals with us?",
     benefits: [
-      {
-        strong: "Gold spreads from 5 cents",
-        text: "On our Raw Spread account, among the tightest in the industry.",
-      },
+      { strong: "Gold spreads from 5 cents", text: "On our Raw Spread account, among the tightest in the industry." },
       ...SHARED_BENEFITS,
     ],
-    stats: [["Instruments", "8"], ["Gold spread from", "5 cents"], ["Hours", "24/5"]],
     instruments: ["XAUUSD", "XAGUSD", "XAUEUR", "XAUGBP", "XPTUSD", "XPDUSD", "XCUUSD", "XALUSD"],
   },
   energy: {
     name: "Energy",
-    title: "Trade CFDs on Brent, WTI and natural gas",
+    title: "Trade CFDs on Brent, WTI and natural gas.",
     intro: "CFDs on Brent crude, WTI crude and natural gas.",
+    image: "/images/market-energy.jpg",
+    imageFilter: "saturate(.7) contrast(1.08) brightness(1.08)",
     whyTitle: "Why trade energy with us?",
     benefits: [
-      {
-        strong: "Popular energy products",
-        text: "Brent (UKOIL), WTI (USOIL) and natural gas (XNGUSD).",
-      },
+      { strong: "Popular energy products", text: "Brent (UKOIL), WTI (USOIL) and natural gas (XNGUSD)." },
       ...SHARED_BENEFITS,
     ],
-    stats: [["Instruments", "3"], ["Products", "Brent · WTI · Gas"], ["Hours", "24/5"]],
     instruments: ["UKOIL", "USOIL", "XNGUSD"],
   },
   indices: {
     name: "Indices",
-    title: "Trade indices covering the US, Eurozone and emerging markets",
+    title: "Trade indices covering the US, Eurozone and emerging markets.",
     intro: "Whole stock markets in a single trade: the Dow Jones, NASDAQ, FTSE 100, NIKKEI 225 and more.",
+    image: "/images/market-indices.jpg",
     whyTitle: "Why trade indices with us?",
     benefits: [
-      {
-        strong: "Major global indices",
-        text: "From the US, UK, Germany, Japan and China.",
-      },
+      { strong: "Major global indices", text: "From the US, UK, Germany, Japan and China." },
       ...SHARED_BENEFITS,
     ],
-    stats: [["Indices", "6"], ["Regions", "US · UK · DE · JP"], ["Hours", "24/5"]],
     instruments: ["US30", "NAS100", "SPX500", "FTSE100", "GER40", "JPN225"],
   },
   futures: {
     name: "Futures",
-    title: "Trade futures across metals, currencies, indices and energies",
+    title: "Trade futures across metals, currencies, indices and energies.",
     intro: "Futures across metals, currencies, indices and energies, from a single account.",
+    image: "/images/market-futures.jpg",
     whyTitle: "Why trade futures with us?",
     benefits: [
-      {
-        strong: "Four asset groups in one account",
-        text: "Metals, currencies, indices and energies, all on the same platform.",
-      },
+      { strong: "Four asset groups in one account", text: "Metals, currencies, indices and energies, all on the same platform." },
       ...SHARED_BENEFITS,
     ],
-    stats: [["Asset groups", "4"], ["Products", "Metals · FX · Indices · Energies"], ["Hours", "24/5"]],
     instruments: ["Gold", "Silver", "Crude", "Copper", "Nasdaq", "S&P", "Dow Jones", "Currencies"],
   },
   crypto: {
     name: "Crypto",
-    title: "Trade crypto CFDs on Bitcoin, Ethereum and more",
+    title: "Trade crypto CFDs on Bitcoin, Ethereum and more.",
     intro: "Take a view on the price of major coins without a wallet or an exchange account.",
     whyTitle: "Why trade crypto with us?",
     benefits: [
-      {
-        strong: "No wallet needed",
-        text: "You trade the price as a CFD, so there are no keys or exchange accounts to manage.",
-      },
-      {
-        strong: "Trade both directions",
-        text: "Go long if you expect a coin to rise, or short if you expect it to fall.",
-      },
-      {
-        strong: "One account for every market",
-        text: "Crypto sits alongside currencies, metals, energy, indices and futures.",
-      },
-      {
-        strong: "MT4 and MT5",
-        text: "The same platforms and tools you use for every other market.",
-      },
-      {
-        strong: "Know the risk",
-        text: "Crypto prices can move sharply, and leverage magnifies both gains and losses.",
-      },
+      { strong: "No wallet needed", text: "You trade the price as a CFD, so there are no keys or exchange accounts to manage." },
+      { strong: "Trade both directions", text: "Go long if you expect a coin to rise, or short if you expect it to fall." },
+      { strong: "One account for every market", text: "Crypto sits alongside currencies, metals, energy, indices and futures." },
+      { strong: "MT4 and MT5", text: "The same platforms and tools you use for every other market." },
+      { strong: "Know the risk", text: "Crypto prices can move sharply, and leverage magnifies both gains and losses." },
     ],
-    stats: [["Coins", "BTC · ETH · LTC"], ["Hours", "24/7"], ["Platforms", "MT4 · MT5"]],
     instruments: ["Bitcoin", "Ethereum", "Litecoin"],
+    note: "New to crypto? Read the cryptocurrency guide in Trading 101.",
+    noteHref: "/education/trading-101#crypto",
   },
 };
 
@@ -264,23 +202,17 @@ export const PLATFORMS = {
       "Free to download and used by traders at every level. Trade currency pairs and other instruments through CFDs.",
     downloadUrl:
       "https://download.mql5.com/cdn/web/fastone.global.financial/mt4/fastoneglobal4setup.exe",
+    stats: [
+      ["9", "Timeframes"],
+      ["30", "Built-in indicators"],
+      ["23", "Analytical objects"],
+      ["6", "Pending order types"],
+    ],
     features: [
-      {
-        title: "Trading flexibility",
-        text: "6 pending order types and 2 execution types: Instant and Market. Build strategies of any complexity.",
-      },
-      {
-        title: "Analytical tools",
-        text: "30 built-in indicators and 23 analytical objects, with trailing stops and signals.",
-      },
-      {
-        title: "Automated trading",
-        text: "Automate with Expert Advisors. Write your own in MQL4 or import an existing one.",
-      },
-      {
-        title: "Security",
-        text: "All traffic between server and platform is encrypted with 128-bit keys.",
-      },
+      { title: "Trading flexibility", text: "6 pending order types and 2 execution types: Instant and Market. Build strategies of any complexity." },
+      { title: "Analytical tools", text: "30 built-in indicators and 23 analytical objects, with trailing stops and signals." },
+      { title: "Automated trading", text: "Automate with Expert Advisors. Write your own in MQL4 or import an existing one." },
+      { title: "Security", text: "All traffic between server and platform is encrypted with 128-bit keys." },
     ],
     markets: [
       { name: "Forex", text: "More than 100 currency pairs: majors, minors and exotics." },
@@ -299,23 +231,17 @@ export const PLATFORMS = {
     intro:
       "A multi-asset platform with more timeframes, more order types, an economic calendar and faster processing.",
     downloadUrl: "https://www.metatrader5.com/en/download",
+    stats: [
+      ["21", "Timeframes"],
+      ["38", "Built-in indicators"],
+      ["44", "Analytical objects"],
+      ["200+", "Instruments"],
+    ],
     features: [
-      {
-        title: "Multi-asset platform",
-        text: "Forex, metals, energies and indices from one account, with market depth and an economic calendar.",
-      },
-      {
-        title: "Advanced charting",
-        text: "21 timeframes, 38 indicators and 44 analytical objects.",
-      },
-      {
-        title: "Algorithmic trading",
-        text: "Faster back-testing, a multi-currency strategy tester and a large Expert Advisor marketplace.",
-      },
-      {
-        title: "Anywhere access",
-        text: "Desktop, web and mobile, always in sync.",
-      },
+      { title: "Multi-asset platform", text: "Forex, metals, energies and indices from one account, with market depth and an economic calendar." },
+      { title: "Advanced charting", text: "21 timeframes, 38 indicators and 44 analytical objects." },
+      { title: "Algorithmic trading", text: "Faster back-testing, a multi-currency strategy tester and a large Expert Advisor marketplace." },
+      { title: "Anywhere access", text: "Desktop, web and mobile, always in sync." },
     ],
     markets: [
       { name: "Forex", text: "More than 100 currency pairs: majors, minors and exotics." },
@@ -411,5 +337,3 @@ export const FAQ_GROUPS = [
     ],
   },
 ];
-
-export const FAQ_DISCLOSURES = [];

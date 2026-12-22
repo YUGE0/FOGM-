@@ -1,4 +1,4 @@
-// Legal documents aligned with Fastone-Markets-Website-v192-white-logo.html
+// Legal documents for Fastone Markets Limited. Rendered by pages/LegalDoc.jsx.
 
 export const LEGAL_DOCS = {
   "risk-warning": {
@@ -95,7 +95,6 @@ export const LEGAL_DOCS = {
       },
     ],
   },
-
   "data-protection": {
     name: "Data Protection Policy",
     summary:
@@ -151,7 +150,7 @@ export const LEGAL_DOCS = {
       {
         p: "The data we collect depends on the context of your interactions with the Company, the choices you make, including your privacy settings, and the service and features you use.",
       },
-      { h2: "Use of Cookies" },
+      { h2: "Use of Cookies", id: "cookies" },
       {
         p: "Cookies are small text files sent from the Web server to your computer. We use cookies to assist us in securing your trading activities and to enhance the performance of our Website. Cookies used by us do not contain any personal information, nor do they contain account or password information. They merely allow the site to recognise that a page request comes from someone who has already logged on.",
       },
@@ -255,26 +254,6 @@ export const LEGAL_DOCS = {
       { h2: "Contact" },
       {
         p: "If you have a privacy concern, complaint or a question for the Data Protection Officer, please contact us via admin@fastonemarkets.com. We will respond to questions or concerns within 30 days.",
-      },
-    ],
-  },
-
-  "service-availability": {
-    name: "Service Availability",
-    summary: "Where our services are offered and how eligibility is confirmed.",
-    body: [
-      {
-        p: "Fastone serves clients in many countries around the world. Our services are offered only where local law and regulation allow, so they are not available in every jurisdiction.",
-      },
-      {
-        p: "Your country of residence is checked when you register, as part of identity verification. If we are unable to open an account where you live, we will let you know during registration.",
-      },
-      {
-        p: "Availability can change as regulations change. To check whether we can serve you before you apply, contact our team.",
-      },
-      { h2: "Regional restrictions" },
-      {
-        p: "Fastone Markets Limited does not provide services to FATF blacklist countries and any jurisdiction where the licensee is restricted/prohibited to provide its services and other jurisdiction currently subject to comprehensive international sanctions.",
       },
     ],
   },

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import AccountCards from "../components/AccountCards";
+import CandleField from "../components/CandleField";
 import CtaBand from "../components/CtaBand";
 import Roll from "../components/Roll";
+import Seg from "../components/Seg";
 import TickerTape from "../components/TickerTape";
 import { REGISTER_URL } from "../data/site";
 
@@ -26,7 +28,8 @@ const SLIDES = [
     title: "Crude oil and natural gas in one account.",
     text: "Brent, WTI and natural gas. Markets moved by supply and geopolitics.",
     img: "/images/hero-3.jpg",
-    alt: "Rows of stacked oil barrels on a harbour pier at dusk",
+    alt: "Rows of stacked oil barrels on a harbour pier at dusk, with an offshore rig in the distance",
+    filter: "saturate(.75) contrast(1.06) brightness(1.02)",
   },
   {
     k: "04 — INDICES & FUTURES",
@@ -53,10 +56,14 @@ const SYM = {
   GC: { n: "Gold Futures", desc: "COMEX gold, front month", p: 4703.2, d: 1, spr: 0.4, cs: 100, mu: 1, ml: "$1 move" },
   CL: { n: "Crude Oil Futures", desc: "NYMEX WTI, front month", p: 62.58, d: 2, spr: 0.03, cs: 1000, mu: 0.01, ml: "$0.01 move" },
   DX: { n: "US Dollar Index", desc: "Dollar vs a basket of 6", p: 99.12, d: 3, spr: 0.02, cs: 1000, mu: 0.01, ml: "$0.01 move" },
+};
+
+const XSYM = {
   BTCUSD: { n: "BTC/USD", desc: "Bitcoin vs US Dollar" },
   ETHUSD: { n: "ETH/USD", desc: "Ethereum vs US Dollar" },
   LTCUSD: { n: "LTC/USD", desc: "Litecoin vs US Dollar" },
 };
+const symOf = (k) => SYM[k] || XSYM[k];
 
 const CLASSES = [
   { label: "Currencies", hours: "24/5", syms: ["EURUSD", "GBPUSD", "USDJPY"], href: "/markets/currencies", blurb: "The world’s most liquid market, open 24 hours a day, five days a week." },
@@ -286,7 +293,7 @@ function Hero() {
       <div className="story-in">
         {SLIDES.map((s, n) => (
           <div className={`story-slide ${n === 0 ? "is-on" : ""}`} data-story-slide key={s.img}>
-            <img src={s.img} alt={s.alt} />
+            <img src={s.img} alt={s.alt} style={s.filter ? { filter: s.filter } : undefined} />
             <div className="tint" />
             <div className="vig" />
           </div>
@@ -375,7 +382,7 @@ function MarketDrum() {
         setFront(f);
         const name = nameRef.current;
         if (name && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          name.textContent = CLASSES[f].label.toUpperCase();
+          name.textContent = CLASSES[f].label;
           name.getAnimations?.().forEach((a) => a.cancel());
           name.animate(
             [
@@ -443,6 +450,7 @@ function MarketDrum() {
   return (
     <div className="grid g2 mt40" style={{ gap: 20, alignItems: "stretch" }}>
       <div className="drum" ref={rootRef} tabIndex={0} role="group" aria-label="Markets. Use the arrow buttons or arrow keys to rotate.">
+        <div className="drum-pos" ref={posRef} aria-live="polite">01 / 06 · Currencies</div>
         <div className="drum-name" ref={nameRef} aria-hidden="true" />
         <div className="drum-stage" ref={stageRef}>
           {CLASSES.map((c) => (
@@ -451,7 +459,7 @@ function MarketDrum() {
                 <div className="dc-l">{c.label}</div>
                 <div className="dc-c">{c.syms.length} instruments</div>
               </div>
-              <div className="dc-list">{c.syms.map((k) => SYM[k].n).join(" · ")}</div>
+              <div className="dc-list">{c.syms.map((k) => symOf(k).n).join(" · ")}</div>
               <div className="dc-top">
                 <span className="dc-h">Hours: {c.hours}</span>
                 <span className="dc-c">MT4 · MT5</span>
@@ -460,7 +468,7 @@ function MarketDrum() {
           ))}
         </div>
         <div className="drum-foot">
-          <span ref={posRef} style={{ fontSize: 12, color: "#9FB2D6" }}>Use the arrows to browse</span>
+          <span style={{ fontSize: 12, color: "#9FB2D6" }}>Use the arrows to browse</span>
           <div style={{ display: "flex", gap: 6 }}>
             <button className="circ" style={{ width: 40, height: 40, fontSize: 16 }} type="button" aria-label="Previous market" onClick={() => api.current(-1)}>↑</button>
             <button className="circ" style={{ width: 40, height: 40, fontSize: 16 }} type="button" aria-label="Next market" onClick={() => api.current(1)}>↓</button>
@@ -478,8 +486,8 @@ function MarketDrum() {
           {market.syms.map((k) => (
             <div className="drow" key={k}>
               <div>
-                <b>{SYM[k].n}</b>
-                <span>{SYM[k].desc}</span>
+                <b>{symOf(k).n}</b>
+                <span>{symOf(k).desc}</span>
               </div>
               <span>MT4 · MT5</span>
             </div>
@@ -522,7 +530,7 @@ function MarginCalc() {
   };
 
   return (
-    <div className="wrap grid g2" style={{ position: "relative", alignItems: "center" }}>
+    <div className="wrap grid g2" style={{ position: "relative", zIndex: 1, alignItems: "center" }}>
       <div>
         <div className="eyebrow">Know before you trade</div>
         <h2 className="h2">See your margin and cost in seconds.</h2>
@@ -530,16 +538,21 @@ function MarginCalc() {
         <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 22 }}>
           <div>
             <div style={{ fontSize: 13, fontWeight: 600, color: "#A3B3D1", marginBottom: 8 }}>Account</div>
-            <div className="seg" role="group" aria-label="Account">
-              {[["std", "Standard"], ["raw", "Raw Spread"], ["zero", "Zero Spread"]].map(([k, label]) => (
-                <button key={k} type="button" className={acc === k ? "on" : ""} onClick={() => setAcc(k)}>{label}</button>
-              ))}
-            </div>
+            <Seg
+              ariaLabel="Account"
+              value={acc}
+              onChange={setAcc}
+              options={[
+                { value: "std", label: "Standard" },
+                { value: "raw", label: "Raw Spread" },
+                { value: "zero", label: "Zero Spread" },
+              ]}
+            />
           </div>
           <div>
             <label htmlFor="c-sym" style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#A3B3D1", marginBottom: 8 }}>Market</label>
             <select id="c-sym" className="calc-select" value={sym} onChange={(e) => setSym(e.target.value)}>
-              {Object.entries(SYM).filter(([, v]) => v.p != null).map(([k, v]) => (
+              {Object.entries(SYM).map(([k, v]) => (
                 <option key={k} value={k}>{v.n} — {v.desc}</option>
               ))}
             </select>
@@ -566,7 +579,8 @@ function MarginCalc() {
             >
               <div className="sl-track" />
               <div className="sl-fill" style={{ width: pct }} />
-              <div className="sl-thumb" style={{ left: pct, width: size, height: size, transform: `translate(-50%,-50%) scale(${drag ? 1.06 : 1})` }} />
+              <div className="sl-thumb" style={{ left: pct, width: size, height: size, transform: `translate(-50%,-50%) scale(${drag ? 1.06 : 1})`, boxShadow: `0 4px 14px rgba(23,71,230,.35),0 0 0 ${drag ? 10 : 0}px rgba(23,71,230,.14)` }} />
+              <div className="sl-bub" style={{ left: pct, bottom: 28 + size / 2 + (drag ? 8 : 0), opacity: drag ? 1 : 0, transform: `translateX(-50%) scale(${drag ? 1 : 0.8})` }}>{lotsLabel}</div>
             </div>
             <div style={{ display: "flex", gap: 6, marginTop: 8 }}>
               {LOT_CHIPS.map((n) => (
@@ -578,11 +592,13 @@ function MarginCalc() {
             <div style={{ fontSize: 13, fontWeight: 600, color: "#A3B3D1", marginBottom: 8 }}>
               Leverage <span style={{ fontWeight: 500, color: "#8394B5" }}>· {note}</span>
             </div>
-            <div className="seg mono" role="group" aria-label="Leverage">
-              {levs.map((l) => (
-                <button key={l} type="button" className={leverage === l ? "on" : ""} onClick={() => setLev(l)}>1:{l}</button>
-              ))}
-            </div>
+            <Seg
+              className="mono"
+              ariaLabel="Leverage"
+              value={leverage}
+              onChange={setLev}
+              options={levs.map((l) => ({ value: l, label: `1:${l}` }))}
+            />
           </div>
         </div>
       </div>
@@ -627,6 +643,8 @@ export default function Home() {
       </section>
 
       <section className="sec bg-a" id="calculator" style={{ overflow: "hidden" }}>
+        <CandleField bg="#060D1C" />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg,rgba(12,24,48,.92) 0%,rgba(12,24,48,.6) 45%,rgba(12,24,48,.35) 100%)", pointerEvents: "none" }} />
         <MarginCalc />
       </section>
 
@@ -648,11 +666,19 @@ export default function Home() {
           <div className="eyebrow">Platforms</div>
           <h2 className="h2">Trade on MetaTrader 4 and 5.</h2>
           <p className="lead">Every account works on both, on desktop, web and mobile. Not sure which to pick? Compare them here.</p>
-          <div className="seg" role="tablist" style={{ marginTop: 32 }}>
-            <button type="button" className={plat === "mt4" ? "on" : ""} role="tab" aria-selected={plat === "mt4"} onClick={() => setPlat("mt4")}>MetaTrader 4</button>
-            <button type="button" className={plat === "mt5" ? "on" : ""} role="tab" aria-selected={plat === "mt5"} onClick={() => setPlat("mt5")}>MetaTrader 5</button>
+          <div style={{ marginTop: 32 }}>
+            <Seg
+              role="tablist"
+              ariaLabel="Platform"
+              value={plat}
+              onChange={setPlat}
+              options={[
+                { value: "mt4", label: "MetaTrader 4" },
+                { value: "mt5", label: "MetaTrader 5" },
+              ]}
+            />
           </div>
-          <div className="grid g2" style={{ gap: 20, marginTop: 20 }}>
+          <div className="grid g2 plat-swap" key={plat} style={{ gap: 20, marginTop: 20 }}>
             <div className="vcard" style={{ borderRadius: 32, padding: 32 }}>
               <div style={{ fontSize: 28, fontWeight: 600, letterSpacing: "-0.03em", color: "#fff" }}>{p.name}</div>
               <p style={{ fontSize: 16 }}>{p.text}</p>
@@ -716,7 +742,6 @@ export default function Home() {
       </section>
 
       <section className="sec bg-a fx-host" id="faq">
-        {/* <DotField gap={26} a0={0.22} dot="#7EA0FF" hi="#C9D6FF" /> */}
         <div className="wrap-s">
           <h2 className="h2 center" style={{ margin: 0 }}>Frequently asked questions</h2>
           <div className="faq mt40">
@@ -726,7 +751,7 @@ export default function Home() {
                   <span>{q}</span>
                   <span className="pm" aria-hidden="true">+</span>
                 </button>
-                <div className="faq-a"><div><div className="in">{a}</div></div></div>
+                <div className="faq-a"><div><div className="in"><p>{a}</p></div></div></div>
               </div>
             ))}
           </div>

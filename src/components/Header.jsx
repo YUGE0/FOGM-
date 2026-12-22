@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Logo from "./Logo";
 import Roll from "./Roll";
@@ -7,9 +7,28 @@ import { NAV, LOGIN_URL, REGISTER_URL } from "../data/site";
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
+  const closeTimer = useRef(null);
   const { pathname } = useLocation();
 
+  const cancelClose = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+
+  const openNav = (title) => {
+    cancelClose();
+    setOpenMenu(title);
+  };
+
+  const closeNavSoon = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 240);
+  };
+
   useEffect(() => {
+    cancelClose();
     setMobileOpen(false);
     setOpenMenu(null);
   }, [pathname]);
@@ -17,6 +36,7 @@ export default function Header() {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") {
+        cancelClose();
         setOpenMenu(null);
         setMobileOpen(false);
       }
@@ -24,6 +44,8 @@ export default function Header() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, []);
+
+  useEffect(() => () => cancelClose(), []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -41,7 +63,7 @@ export default function Header() {
   const activeGroup = NAV.find((item) => item.items && item.title === openMenu);
 
   return (
-    <header className="hdr" onMouseLeave={() => setOpenMenu(null)}>
+    <header className="hdr" onMouseEnter={cancelClose} onMouseLeave={closeNavSoon}>
       <div className="hdr-bar">
         <Link to="/" className="hdr-logo" aria-label="Fastone Markets home">
           <Logo alt="" />
@@ -56,7 +78,7 @@ export default function Header() {
                 type="button"
                 aria-expanded={openMenu === item.title}
                 aria-haspopup="true"
-                onMouseEnter={() => setOpenMenu(item.title)}
+                onMouseEnter={() => openNav(item.title)}
                 onClick={() => setOpenMenu(openMenu === item.title ? null : item.title)}
               >
                 {item.title}
@@ -94,7 +116,7 @@ export default function Header() {
       </div>
 
       {activeGroup && (
-        <div className="mega" role="menu" onMouseEnter={() => setOpenMenu(activeGroup.title)}>
+        <div className="mega" role="menu" onMouseEnter={() => openNav(activeGroup.title)}>
           <div className="mega-items">
             {activeGroup.items.map((sub) => (
               <Link key={sub.href} to={sub.href} className={isActive(sub.href) ? "on" : ""}>

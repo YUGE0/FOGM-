@@ -1,167 +1,148 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
-
-function mailto(subject, body) {
-  window.location.href = `mailto:support@fogm.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
+import MailForm from "../components/MailForm";
 
 export default function Contact() {
-  const [sent, setSent] = useState("");
-  const [callbackSent, setCallbackSent] = useState(false);
-
-  const onMessage = (e) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    mailto(
-      `Website message: ${data.get("topic") || "Other"}`,
-      `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nPhone: ${data.get("phone") || "-"}\nCountry: ${data.get("country") || "-"}\n\n${data.get("message")}`
-    );
-    setSent("message");
-  };
-
-  const onCallback = (e) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    mailto(
-      "Call back request",
-      `Name: ${data.get("name")}\nPhone: ${data.get("phone")}\n\n${data.get("question")}`
-    );
-    setCallbackSent(true);
-  };
-
   return (
     <>
       <PageHero
         crumbs={[{ name: "Contact Us" }]}
         title="Contact us."
         description="Support is open 24 hours a day, Monday to Friday. Email us, send a message or ask us to call you back."
+        contactCard={
+          <div className="vcard glass ct-cb">
+            <div className="eyebrow">Call back?</div>
+            <h2>Want a call back?</h2>
+            <p>Leave your number and your question, and a member of our team will ring you to talk it through.</p>
+            <div className="acts" style={{ marginTop: 22 }}>
+              <a href="#callback" className="btn btn--light btn-lg" data-fx>
+                Request a call back →
+              </a>
+            </div>
+          </div>
+        }
       >
-        <a href="mailto:support@fogm.com" className="btn btn--primary">
+        <a href="mailto:support@fogm.com" className="btn btn--primary btn-lg" data-fx>
           Email support@fogm.com
         </a>
-        <a href="#message" className="btn btn--ghost">
+        <a href="#message" className="btn btn--ghost btn-lg" data-fx>
           Send a message
         </a>
       </PageHero>
 
-      <section className="section">
-        <div className="container">
-          <div className="contact-grid">
-            <div className="contact-card">
-              <h3>Email</h3>
-              <p>
-                <a href="mailto:support@fogm.com">support@fogm.com</a>
-              </p>
+      <section className="sec bg-b" id="message" style={{ paddingTop: 64 }}>
+        <div className="wrap grid g2" style={{ alignItems: "start" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <div className="vcard">
+              <div className="eyebrow" style={{ fontSize: 12 }}>Email</div>
+              <a href="mailto:support@fogm.com" style={{ display: "block", fontSize: 24, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 10, color: "#fff" }}>
+                support@fogm.com
+              </a>
               <p>Account, funding, platform and partnership questions. 24 hours, Monday to Friday.</p>
             </div>
-            <div className="contact-card">
-              <h3>Call back</h3>
-              <p>Prefer to talk it through?</p>
+            <div className="vcard">
+              <div className="eyebrow" style={{ fontSize: 12 }}>Call back</div>
+              <div style={{ fontSize: 18, fontWeight: 600, marginTop: 10, color: "#fff" }}>Prefer to talk it through?</div>
               <p>Leave your number and question and a member of our team will call you.</p>
-              <a href="#callback">Request a call back</a>
+              <div className="mt16">
+                <a href="#callback" className="btn btn--ghost btn-sm" data-fx>
+                  Request a call back
+                </a>
+              </div>
             </div>
-            <div className="contact-card">
-              <h3>Have a complaint?</h3>
+            <div className="vcard navy">
+              <div className="h3">Have a complaint?</div>
               <p>Use our complaints form and we will respond within 10-15 minutes.</p>
-              <Link to="/complaints">Complaints</Link>
+              <div className="mt16">
+                <Link to="/complaints" className="btn btn--light btn-sm" data-fx>
+                  Complaints
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="section section--soft" id="message">
-        <div className="container">
-          <div className="section-head">
-            <h2>Send us a message</h2>
-            <p>Fill in the form and press send. Your email app opens with the message addressed to support@fogm.com.</p>
-          </div>
-          <form className="site-form" onSubmit={onMessage}>
-            <div className="two">
-              <label>
-                Full name *
-                <input name="name" required />
-              </label>
-              <label>
-                Email *
-                <input name="email" type="email" required />
-              </label>
-            </div>
-            <div className="two">
-              <label>
-                Phone (optional)
-                <input name="phone" />
-              </label>
-              <label>
-                Country of residence (optional)
-                <input name="country" />
-              </label>
-            </div>
-            <label>
-              Topic
-              <select name="topic" defaultValue="Opening an account">
-                <option>Opening an account</option>
-                <option>Deposits &amp; withdrawals</option>
-                <option>Trading platforms (MT4 / MT5)</option>
-                <option>Partnership / Introducing Broker</option>
-                <option>Liquidity desk</option>
-                <option>Other</option>
-              </select>
-            </label>
-            <label>
-              Message *
-              <textarea name="message" required />
-            </label>
-            <button className="btn btn--primary" type="submit">Send message →</button>
-            {sent === "message" && (
-              <p className="form-ok">
+          <MailForm
+            id="contact-form"
+            title="Send us a message"
+            intro={
+              <>
+                Fill in the form and press send. Your email app opens with the message addressed to{" "}
+                <a href="mailto:support@fogm.com">support@fogm.com</a>.
+              </>
+            }
+            mailto="support@fogm.com"
+            subject="Website enquiry"
+            submitLabel="Send message →"
+            success={
+              <>
                 Your email app should now be open with your message. If nothing happened, email us directly at{" "}
                 <a href="mailto:support@fogm.com">support@fogm.com</a>.
-              </p>
-            )}
-          </form>
+              </>
+            }
+            fields={[
+              { name: "name", label: "Full name", required: true, autoComplete: "name", half: true },
+              { name: "email", label: "Email", type: "email", required: true, autoComplete: "email", half: true, error: "Enter a valid email address." },
+              { name: "phone", label: "Phone", type: "tel", optional: true, autoComplete: "tel", half: true },
+              { name: "country", label: "Country of residence", optional: true, autoComplete: "country-name", half: true },
+              {
+                name: "topic",
+                label: "Topic",
+                type: "select",
+                defaultValue: "Opening an account",
+                options: [
+                  "Opening an account",
+                  "Deposits & withdrawals",
+                  "Trading platforms (MT4 / MT5)",
+                  "Partnership / Introducing Broker",
+                  "Liquidity desk",
+                  "Other",
+                ],
+              },
+              { name: "message", label: "Message", type: "textarea", required: true, error: "Please write a message." },
+            ]}
+          />
         </div>
       </section>
 
-      <section className="section" id="callback">
-        <div className="container split">
+      <section className="sec bg-a" id="callback">
+        <div className="wrap grid g2" style={{ alignItems: "start" }}>
           <div>
             <div className="eyebrow">Request a call back</div>
-            <h2>Have a question? We will call you.</h2>
-            <p>
-              Not sure about an account, a deposit or the platform? Tell us your name, your number and what
-              you would like to know, and a member of our team will phone you back.
+            <h2 className="h2">Have a question? We will call you.</h2>
+            <p className="lead">
+              Not sure about an account, a deposit or the platform? Tell us your name, your number and
+              what you would like to know, and a member of our team will phone you back.
             </p>
-            <ul className="checklist">
-              <li><span><strong>Three fields</strong> Your name, your phone number and your question.</span></li>
-              <li><span><strong>Include your country code</strong> For example +44 or +65, so we can reach you.</span></li>
-              <li><span><strong>Support hours</strong> 24 hours a day, Monday to Friday.</span></li>
-            </ul>
+            <div style={{ marginTop: 24 }}>
+              <div className="tick"><span className="ic">✓</span><div><b>Three fields</b><span>Your name, your phone number and your question.</span></div></div>
+              <div className="tick"><span className="ic">✓</span><div><b>Include your country code</b><span>For example +44 or +65, so we can reach you.</span></div></div>
+              <div className="tick"><span className="ic">✓</span><div><b>Support hours</b><span>24 hours a day, Monday to Friday.</span></div></div>
+            </div>
           </div>
-          <form className="site-form" onSubmit={onCallback}>
-            <h3>Request a call back</h3>
-            <p>Fill in the three fields and press the button. Your email app opens with the request addressed to support@fogm.com.</p>
-            <label>
-              Full name *
-              <input name="name" required />
-            </label>
-            <label>
-              Phone number *
-              <input name="phone" required />
-            </label>
-            <label>
-              Your question *
-              <textarea name="question" required />
-            </label>
-            <button className="btn btn--primary" type="submit">Request call back →</button>
-            {callbackSent && (
-              <p className="form-ok">
+          <MailForm
+            id="callback-form"
+            title="Request a call back"
+            intro={
+              <>
+                Fill in the three fields and press the button. Your email app opens with the request addressed to{" "}
+                <a href="mailto:support@fogm.com">support@fogm.com</a>.
+              </>
+            }
+            mailto="support@fogm.com"
+            subject="Call back request"
+            submitLabel="Request call back →"
+            success={
+              <>
                 Your email app should now be open with your request. If nothing happened, email us directly at{" "}
                 <a href="mailto:support@fogm.com">support@fogm.com</a>.
-              </p>
-            )}
-          </form>
+              </>
+            }
+            fields={[
+              { name: "name", label: "Full name", required: true, autoComplete: "name", half: true },
+              { name: "phone", label: "Phone number", type: "tel", required: true, autoComplete: "tel", inputMode: "tel", half: true, error: "Enter the number we should call." },
+              { name: "message", label: "Your question", type: "textarea", required: true, error: "Please tell us what you would like to ask." },
+            ]}
+          />
         </div>
       </section>
 

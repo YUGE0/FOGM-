@@ -31,7 +31,6 @@ Disallow: /api/
 Disallow: /v1/
 Disallow: /v2/
 Disallow: /graphql
-Disallow: /_next/
 Disallow: /assets/private/
 Disallow: /admin/
 Disallow: /cdn-cgi/

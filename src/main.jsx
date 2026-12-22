@@ -1,5 +1,8 @@
 import React from "react";
+import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider, Navigate, useParams } from "react-router-dom";
+import "./styles/global.css";
+import "./styles/v17.css";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Accounts from "./pages/Accounts";
@@ -55,17 +58,24 @@ const router = createBrowserRouter([
       { path: "indices", element: <Navigate to="/markets/indices" replace /> },
       { path: "cfd", element: <Navigate to="/markets/futures" replace /> },
       { path: "markets/cfd", element: <Navigate to="/markets/futures" replace /> },
-      { path: "crypto", element: <Navigate to="/markets/crypto" replace /> },
-      { path: "legal/risk-disclosure", element: <Navigate to="/legal/risk-warning" replace /> },
-      { path: "legal/restricted", element: <Navigate to="/legal/service-availability" replace /> },
       { path: "about", element: <Navigate to="/company/about" replace /> },
       { path: "why-choose-us", element: <Navigate to="/company/why-fastone" replace /> },
-      { path: "regulation", element: <Navigate to="/company/regulation" replace /> },
+      { path: "regulation", element: <Navigate to="/legal" replace /> },
       { path: "journey", element: <Navigate to="/company/about" replace /> },
+      { path: "crypto", element: <Navigate to="/markets/crypto" replace /> },
+      { path: "legal/service-availability", element: <Navigate to="/legal#restricted" replace /> },
+      { path: "legal/risk-disclosure", element: <Navigate to="/legal/risk-warning" replace /> },
+      { path: "legal/privacy-policy", element: <Navigate to="/legal/data-protection" replace /> },
+      { path: "legal/mauritius-disclosure", element: <Navigate to="/legal" replace /> },
+      { path: "legal/additional-risk-disclosure", element: <Navigate to="/legal/risk-warning" replace /> },
+      { path: "legal/terms-and-conditions", element: <Navigate to="/legal" replace /> },
+      { path: "legal/security-statement-and-privacy-policy", element: <Navigate to="/legal/data-protection" replace /> },
+      { path: "legal/regulatory-disclaimers", element: <Navigate to="/legal" replace /> },
+      { path: "legal/kyc-aml", element: <Navigate to="/legal" replace /> },
       { path: "introducing-broker", element: <Navigate to="/partners" replace /> },
       { path: "education-hub", element: <Navigate to="/education" replace /> },
       { path: "education-hub/:slug", element: <EducationHubRedirect /> },
-      { path: "kyc-aml", element: <Navigate to="/legal/data-protection" replace /> },
+      { path: "kyc-aml", element: <Navigate to="/legal" replace /> },
       { path: "data-protection", element: <Navigate to="/legal/data-protection" replace /> },
       { path: "desktop/metatrader4", element: <Navigate to="/platforms/metatrader-4" replace /> },
       { path: "desktop/metatrader5", element: <Navigate to="/platforms/metatrader-5" replace /> },
@@ -85,6 +95,8 @@ function EducationHubRedirect() {
   return <Navigate to={`/education/${slug}`} replace />;
 }
 
-export default function App() {
-  return <RouterProvider router={router} />;
-}
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <RouterProvider router={router} />
+  </React.StrictMode>
+);

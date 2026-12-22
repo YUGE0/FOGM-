@@ -5,52 +5,61 @@ import { EDUCATION_ARTICLES } from "../data/education";
 import { REGISTER_URL } from "../data/site";
 
 const order = [
-  "trading-101",
-  "risk-guide",
-  "trading-strategies-101",
-  "trading-psychology",
-  "position-trading",
-  "trend-trading",
+  { slug: "trading-101", href: "/education/trading-101" },
+  { slug: "risk-guide", href: "/education/risk-guide" },
+  { slug: "trading-strategies-101", href: "/education/trading-strategies-101" },
+  { slug: "trading-psychology", href: "/education/trading-psychology" },
+  {
+    slug: "position-trading",
+    href: "/education/trading-strategies-101#position",
+    name: "Position Trading",
+    summary: "A long-term strategy focused on holding positions for extended periods.",
+    level: "Experienced",
+  },
+  {
+    slug: "trend-trading",
+    href: "/education/trading-strategies-101#trend",
+    name: "Trend Trading",
+    summary: "Trading in the direction of the prevailing trend.",
+    level: "Experienced",
+  },
 ];
 
 export default function Education() {
   return (
     <>
       <PageHero
-        crumbs={[{ name: "Education" }, { name: "Education Hub" }]}
+        crumbs={[{ name: "Education", href: "/education" }, { name: "Education Hub" }]}
         title="Learn the craft. Keep the edge."
         description="Guides for every stage, from first principles to strategy, risk and psychology."
-        watermark="Learn"
       >
-        <Link to="/education/trading-101" className="btn btn--primary">
+        <Link to="/education/trading-101" className="btn btn--primary btn-lg" data-fx>
           Start with Trading 101
         </Link>
-        <a href={REGISTER_URL} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+        <a href={REGISTER_URL} className="btn btn--ghost btn-lg" target="_blank" rel="noopener noreferrer" data-fx>
           Open Demo Account
         </a>
       </PageHero>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <div className="eyebrow">The library</div>
-            <h2>Six guides, zero fluff.</h2>
-            <p>New? Start at the top. Experienced? Jump to strategy and psychology.</p>
-          </div>
-          <div className="article-rows">
-            {order.map((slug, i) => {
-              const a = EDUCATION_ARTICLES[slug];
+      <section className="sec bg-b">
+        <div className="wrap">
+          <div className="eyebrow">The library</div>
+          <h2 className="h2">Six guides, zero fluff.</h2>
+          <p className="lead">New? Start at the top. Experienced? Jump to strategy and psychology.</p>
+          <div className="grid g3 mt40">
+            {order.map((item, i) => {
+              const a = EDUCATION_ARTICLES[item.slug] || item;
               return (
-                <Link key={slug} to={`/education/${slug}`} className="article-row">
-                  <span className="article-row__idx">0{i + 1}</span>
-                  <span className="article-row__body">
-                    <h3>{a.name}</h3>
-                    <p>{a.summary}</p>
-                  </span>
-                  <span className="article-row__meta">
-                    <span className="article-row__tag">{a.level}</span>
-                    <span className="article-row__arr">→</span>
-                  </span>
+                <Link key={item.slug} to={item.href} className="vcard" style={{ borderRadius: 28 }}>
+                  <div>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <span className="num">0{i + 1}</span>
+                      <span className="badge">{item.level || a.level}</span>
+                    </div>
+                    <div className="h3" style={{ marginTop: 24 }}>{item.name || a.name}</div>
+                    <p>{item.summary || a.summary}</p>
+                  </div>
+                  <span className="go">Read →</span>
                 </Link>
               );
             })}
@@ -59,7 +68,6 @@ export default function Education() {
       </section>
 
       <CtaBand
-        kicker="Practice mode"
         title="Put it into practice, risk-free."
         text="Open a demo account and trade with virtual funds while you learn."
         buttonText="Open Demo Account"

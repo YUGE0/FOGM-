@@ -1,9 +1,15 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import PageHero from "../components/PageHero";
-import CtaBand from "../components/CtaBand";
 import Blocks from "../components/Blocks";
 import NotFound from "./NotFound";
 import { LEGAL_DOCS } from "../data/legal";
+
+function slugify(text) {
+  return String(text)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
 export default function LegalDoc() {
   const { slug } = useParams();
@@ -11,34 +17,34 @@ export default function LegalDoc() {
 
   if (!doc) return <NotFound />;
 
+  const toc = doc.body
+    .filter((b) => b.h2)
+    .map((b) => ({ id: b.id || slugify(b.h2), label: b.h2 }));
+
+  const blocks = doc.body.map((b) => (b.h2 && !b.id ? { ...b, id: slugify(b.h2) } : b));
+
   return (
     <>
       <PageHero
-        crumbs={[{ name: "Legal & Documents", href: "/legal" }, { name: doc.name }]}
-        title={doc.name}
+        crumbs={[{ name: "Legal", href: "/legal" }, { name: doc.name }]}
+        title={`${doc.name}.`}
         description={doc.summary}
       />
 
-      <section className="section">
-        <div className={`container prose${slug === "privacy-policy" ? " prose--justify" : ""}`}>
-          <Blocks blocks={doc.body} />
+      <section className="sec bg-b">
+        <div className="wrap doc">
+          <nav className="toc" aria-label="Sections">
+            {toc.map((item) => (
+              <a key={item.id} href={`#${item.id}`}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <article className="prose">
+            <Blocks blocks={blocks} />
+          </article>
         </div>
       </section>
-
-      {slug === "service-availability" && (
-        <section className="section" style={{ paddingTop: 0 }}>
-          <div className="container">
-            <Link to="/contact" className="btn btn--primary">Contact Us</Link>
-          </div>
-        </section>
-      )}
-
-      <CtaBand
-        title="Have a question about our policies?"
-        text="Our support team is available around the clock, Monday to Friday."
-        buttonText="Contact Us"
-        buttonHref="/contact"
-      />
     </>
   );
 }

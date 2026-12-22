@@ -6,27 +6,10 @@ import PageTransition from "./PageTransition";
 import RedirectModal from "./RedirectModal";
 import CookieBanner from "./CookieBanner";
 
-// Selectors that get a scroll-reveal animation on every page.
-const REVEAL_SELECTORS = [
-  ".section-head",
-  ".stats",
-  ".bento__tile",
-  ".mtabs",
-  ".step-flow__step",
-  ".article-row",
-  ".feature-card",
-  ".account-card",
-  ".step-card",
-  ".platform-card",
-  ".contact-card",
-  ".timeline__item",
-  ".split > *",
-  ".compare-wrap",
-  ".faq-group",
-  ".prose",
-  ".section-footnote",
-  ".cta-full .container",
-].join(", ");
+// Same scroll-reveal targets as the HTML reference: section headings, leads,
+// grid children, FAQ items, and prose blocks. Whole `.prose` articles are not
+// hidden — only their children — so long legal/education pages stay readable.
+const REVEAL_SELECTORS = ".sec .h2, .sec .lead, .sec .grid > *, .sec .faq-i, .sec .prose > *";
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
@@ -59,14 +42,13 @@ export default function Layout() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      { rootMargin: "0px 0px -8% 0px" }
     );
 
     els.forEach((el) => {
-      const siblings = Array.from(el.parentElement.children).filter((c) =>
-        c.matches(REVEAL_SELECTORS)
-      );
-      el.style.setProperty("--reveal-delay", `${Math.min(siblings.indexOf(el), 6) * 0.07}s`);
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+      const idx = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
+      el.style.transitionDelay = `${Math.min(idx, 5) * 70}ms`;
       el.classList.add("reveal");
       io.observe(el);
     });
@@ -124,8 +106,8 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <CookieBanner />
       <RedirectModal />
+      <CookieBanner />
     </>
   );
 }

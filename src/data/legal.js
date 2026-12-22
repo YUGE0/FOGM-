@@ -1,569 +1,126 @@
-// Legal, compliance and policy pages. Content migrated from the previous site (FOGM-main).
-// Rendered by pages/LegalDoc.jsx using the same block format as education.js.
-
-
-// The entity a client can hold an account with. FOGM LLC introduces to it;
-// it publishes its own document set.
-export const LEGAL_ENTITIES = [
-  {
-    id: "fogm",
-    name: "FastOne Global Markets LLC (FOGM)",
-    licence:
-      "Licensed and regulated by the UAE Capital Market Authority (CMA) under Category 5 (Promotion and Introducing) · License No. 20200000326",
-  },
-  {
-    id: "mauritius",
-    name: "FastOne Global Financial Markets Limited",
-    licence: "Regulated by the Financial Services Commission of Mauritius · License C113011860",
-  },
-];
+// Legal documents for Fastone Markets Limited. Rendered by pages/LegalDoc.jsx.
 
 export const LEGAL_DOCS = {
-  "privacy-policy": {
-    entity: "fogm",
-    name: "Privacy Policy",
-    summary:
-      "How FastOne Global Markets LLC collects, uses, shares and protects personal data as a CMA Category 5 introducing firm.",
-    body: [
-      {
-        p: "FastOne Global Markets LLC (FOGM) (“Company”, “we”, “us”, or “our”) respects your privacy and is committed to protecting your personal data in accordance with applicable data privacy laws, including UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data (“UAE Data Protection Law”) and relevant regulatory directives issued by the Capital Market Authority (CMA).",
-      },
-      { h2: "1. Introduction and regulatory scope" },
-      { h3: "Regulatory scope notice" },
-      {
-        p: "We operate strictly as a Category 5 Licensee under the CMA regulatory framework. Our licensed activities are restricted to Promotion and Introducing Services.",
-      },
-      {
-        ul: [
-          "We do not hold client funds, open or maintain trading accounts, execute financial transactions, or provide discretionary investment management services.",
-          "Our role is limited to introducing prospective clients to licensed financial institutions and foreign brokerages (“Partner Institutions”) and promoting financial products and services offered by such regulated entities.",
-        ],
-      },
-      {
-        p: "This Privacy Policy explains how we collect, process, disclose, and protect your personal data when you use our website, interact with our promotional activities, or utilize our introducing services.",
-      },
-      { h2: "2. Personal data we collect" },
-      {
-        p: "We collect personal information necessary to deliver introduction and promotional services, fulfil regulatory due diligence duties, and verify eligibility under CMA rules.",
-      },
-      {
-        ol: [
-          "Contact Information: Full name, business title, company affiliation, email address, physical address, and telephone number.",
-          "Identification & Professional Eligibility Data: Emirates ID details, passport details, nationality, date of birth, and documentation required to verify your status as a Retail client, Professional Investor or qualified counterparty as defined under CMA standards (e.g., net asset declarations, institutional status).",
-          "Inquiry & Investor Preferences: Information submitted via inquiry forms, event sign-ups, or consultations regarding your interest in financial products or trading environments offered by Partner Institutions.",
-          "Technical & Usage Data: IP address, device identifiers, browser type, pages visited, referral URLs, and interaction data collected automatically via cookies and web analytics when accessing our digital platforms.",
-          "Marketing & Communication Preferences: Consent records, subscription preferences for market insights, and records of interaction with direct marketing communications.",
-        ],
-      },
-      {
-        p: "Sensitive Personal Data: We do not knowingly collect “special categories” of personal data (e.g., health information, political opinions, biometric data for identification). Please refrain from sending sensitive data to us through our platforms.",
-      },
-      { h2: "3. How we use your personal data and lawful bases" },
-      { p: "We process personal data for the following specific purposes:" },
-      {
-        ul: [
-          "Facilitating Introductions: Connecting you with recognized Partner Institutions (e.g., foreign/domestic execution brokers, clearing firms) upon your request.",
-          "Financial Promotion & Marketing: Delivering market research, product updates, webinars, and promotional material regarding Partner Institutions.",
-          "Investor Qualification & Due Diligence: Verifying that prospective clients meet the statutory criteria for Professional Investors before engaging in promotional activities, in line with CMA regulations. (Lawful Basis: Legal & Regulatory Obligation)",
-          "Service Analytics & Website Optimization: Monitoring website performance, measuring campaign effectiveness, and securing our digital communications. (Lawful Basis: Legitimate Interest)",
-        ],
-      },
-      { h2: "4. Sharing and disclosure of personal data" },
-      {
-        p: "Because our primary function is Introducing and Promoting, sharing data with third parties is inherent to our services. We do not sell your personal data to third-party data brokers.",
-      },
-      { p: "We may disclose your data to:" },
-      {
-        ol: [
-          "Licensed Partner Institutions: Foreign or domestic regulated brokers, liquidity providers, and financial institutions to whom we introduce you so they can perform onboarding, Know-Your-Customer (KYC) checks, and account opening procedures.",
-          "Regulatory & Government Bodies: The Capital Market Authority (CMA), Central Bank of the UAE (CBUAE), law enforcement agencies, or tax authorities when legally required or mandated by court order.",
-          "Service Providers & IT Vendors: Cloud hosting providers, CRM system vendors, and email delivery platforms operating under strict confidentiality and data-processing agreements.",
-          "Auditors & Professional Advisers: Legal counsel, compliance consultants, and external auditors to maintain our Category 5 license obligations.",
-        ],
-      },
-      { h2: "5. International data transfers" },
-      {
-        p: "When introducing you to offshore regulated brokerages or utilizing global cloud infrastructure, your personal data may be transferred to or stored in countries outside the UAE.",
-      },
-      {
-        p: "When cross-border transfers occur, we ensure adequate protection standards are in place by adhering to standard contractual clauses, ensuring the destination country provides an adequate level of protection under UAE Data Protection Law, or obtaining your explicit consent where required.",
-      },
-      { h2: "6. Data retention" },
-      {
-        p: "We retain personal data only for as long as necessary to fulfill the purposes for which it was collected, including satisfying legal, accounting, compliance, and regulatory record-keeping rules.",
-      },
-      {
-        ul: [
-          "Inquiry & Lead Records: Retained for up to 3–5 years from the date of last contact or until you withdraw consent.",
-          "Compliance & Due Diligence Records: Retained for a minimum of 10 years in accordance with CMA Anti-Money Laundering (AML) and record-keeping regulations.",
-        ],
-      },
-      { h2: "7. Data security" },
-      {
-        p: "We implement appropriate technical, organizational, and physical measures to safeguard personal data against unauthorized access, disclosure, alteration, or destruction. Measures include end-to-end encryption, strict access controls, firewalls, and routine vulnerability assessments.",
-      },
-      { h2: "8. Your legal rights" },
-      {
-        p: "Subject to applicable regulations, you possess specific rights regarding your personal data:",
-      },
-      {
-        ul: [
-          "Right of Access & Data Portability: Request a copy of the personal data we hold about you.",
-          "Right to Rectification: Request correction of inaccurate or incomplete information.",
-          "Right to Erasure (“Right to be Forgotten”): Request deletion of your personal data where retention is no longer legally mandated.",
-          "Right to Object & Opt-Out: Object to direct marketing or withdraw consent for promotional communications at any time by clicking “Unsubscribe” in our emails.",
-          "Right to Restrict Processing: Request restriction of processing under certain legal conditions.",
-        ],
-      },
-      {
-        p: "To exercise any of these rights, please contact our Data Protection Officer at Support@fogm.com.",
-      },
-      { h2: "9. Third-party links and partner websites" },
-      {
-        p: "Our website and promotional materials contain links to websites, trading platforms, and resources operated by independent Partner Institutions or third parties. We do not control their privacy practices. Once you leave our domain or are redirected to a broker’s onboarding portal, we encourage you to read their respective privacy policies.",
-      },
-      { h2: "10. Changes to this privacy policy" },
-      {
-        p: "We may update this Privacy Policy periodically to reflect operational changes or evolving regulatory standards set by the CMA or UAE Data Protection Authority. Any modifications will be posted on this page with an updated “Effective Date.”",
-      },
-      { h2: "11. Contact us and complaints" },
-      {
-        p: "If you have questions about this Privacy Notice, or have a data protection concern, please contact us: Office #4, Clover Bay, Burj Khalifa Street, Dubai, United Arab Emirates. Email: Support@fogm.com.",
-      },
-    ],
-  },
-
-  "mauritius-disclosure": {
-    entity: "mauritius",
-    name: "Mauritius Legal Disclosure",
-    summary:
-      "Disclosure relating to FastOne Global Financial Markets Limited, regulated by the Financial Services Commission of Mauritius.",
-    body: [
-      {
-        p: "This disclosure relates to FastOne Global Financial Markets Limited, one of the regulated entities to which FastOne Global Markets LLC (FOGM) may introduce eligible clients under a separate Promotion and Introduction Agreement.",
-      },
-      { h2: "Regulated entity" },
-      {
-        p: "FastOne Global Financial Markets Limited is regulated by the Financial Services Commission of Mauritius under License C113011860.",
-      },
-      { h2: "Scope of services" },
-      {
-        p: "Where a client opens an account with FastOne Global Financial Markets Limited, that entity is solely responsible for client onboarding, KYC and AML verification, account opening, trade execution, deposits, withdrawals and custody of client funds, subject to its own terms, policies and applicable Mauritian law.",
-      },
-      {
-        p: "FOGM acts only as a promoting and introducing entity. FOGM does not execute trades, operate trading accounts, provide brokerage services, or receive, hold or control client funds.",
-      },
-      { h2: "Risk warning" },
-      {
-        p: "Trading forex, CFDs and other leveraged products involves a high level of risk and may result in the loss of all invested capital. These products may not be suitable for all investors.",
-      },
-      { h2: "Full disclosure document" },
-      {
-        p: "The complete Mauritius legal disclosure is being finalised and will be published here. For a copy in the meantime, contact support@f1globex.com.",
-      },
-    ],
-  },
-
   "risk-warning": {
-    entity: "mauritius",
-    name: "Risk Warning",
+    name: "Risk Disclosure Notice",
     summary:
-      "Detailed information about execution and the various other risks associated with trading at FastOne Global Financial Markets Ltd.",
+      "Please read this notice carefully. Leveraged over-the-counter products carry a high level of risk and are unsuitable for many investors.",
     body: [
       {
-        p: "FastOne Global Financial Markets Ltd, a leading financial intermediary providing trading solutions, is an FSC (Financial Services Commission, Mauritius) regulated company holding a Category 1 Global Business License.",
+        p: "Fastone Markets Limited (the “Company”), incorporated in Saint Lucia with Registration Number 2024-00240, having its Registered Office at Top Floor, Rodney Court Building, Rodney Bay, Gros-Islet, Saint Lucia, hereby confirms the following:",
+      },
+      { h2: "1. General" },
+      {
+        p: 'In this Risk Disclosure Notice, "we", "our" or "us" shall mean Fastone Markets Limited, incorporated in Saint Lucia under Registration Number 2024-00240, with its registered office at Top Floor, Rodney Court Building, Rodney Bay, Gros-Islet, Saint Lucia. In this Risk Disclosure Notice, "you" or "your" shall mean you as the client.',
       },
       {
-        p: 'References to "FastOne Global Financial Markets Ltd" in this risk warning document shall mean FastOne Global Financial Markets Ltd unless otherwise stated. In the best interest of our clients it is imperative for all traders who are keen to become FastOne Global Financial Markets Ltd clients to be informed about the execution and various other risks involved with trading at FastOne Global Financial Markets Ltd. FastOne Global Financial Markets Ltd recommends traders and clients to read this risk document carefully.',
+        p: "This Risk Disclosure Notice is provided to you as a Retail Client in accordance with the Company's Client Agreement and applicable terms of business.",
       },
       {
-        p: "Here our clients and prospects will find detailed information about execution and various other risks associated with FastOne Global Financial Markets Ltd including but not limited to its products/financial instruments, trading technologies, execution types and services.",
-      },
-      { h2: "High risk products / financial instruments" },
-      {
-        p: 'Trading Currency, Commodities, CFDs, Indices and leveraged products/financial instruments on margin carry a high risk and may not be suitable for all traders/clients and investors. Before deciding to trade products/financial instruments offered by FastOne Global Financial Markets Ltd ("FastOne Global Financial Markets Ltd") a client should carefully consider his/her expertise, knowledge, objectives, financial situation, needs and level of experience. FastOne Global Financial Markets Ltd is a registered Global Business License Category 1 company having investment dealer license (full services) and regulated by FSC (Financial Services Commission), Mauritius. FastOne Global Financial Markets Ltd either directly, through its associate company/companies and/or third party may provide general advice, reports, news, data and other materials that do not take into account specific objectives, financial situation or needs of individual clients. The content of this website and any other website of the group companies must not be construed as personal advice or as an attempt by FastOne Global Financial Markets Ltd to solicit business or an attempt of persuasion for trading. The possibility exists that a client could sustain a loss of some or all of his/her deposited funds and therefore, a client should not speculate with capital that he/she cannot afford to lose. A client should be very aware of all the risks associated with trading on margin and associated financial risk. FastOne Global Financial Markets Ltd recommends its clients to seek advice from an independent financial advisor and/or apply his/her own prudent decision.',
-      },
-      { h2: "Market views and opinions" },
-      {
-        p: "News, research, analysis, prices, views on market, market trends and news on economy, opinions or/and other information contained on this website is provided as general market commentary and does not constitute investment/trading advice. FastOne Global Financial Markets Ltd will not accept liability for any loss or damage, including but not limited to, any loss of profit, which may arise directly or indirectly from use of or reliance on such information.",
-      },
-      { h2: "Risks associated with internet and technology" },
-      {
-        p: "There are risks associated with an internet and technology based trade execution system including, but not limited to, the failure of hardware (crash of computer, server), software, and internet connection. FastOne Global Financial Markets Ltd does not control transmission, signal power, its reception or routing via the internet, configuration of your electronic and trading equipment or reliability of internet connection. FastOne Global Financial Markets Ltd together with its shareholders, directors, management, employees, business associates, strategic partners, introducing brokers, white label partners, vendors and service providers cannot be responsible for communication failures, distortions or delays when trading via the internet. FastOne Global Financial Markets Ltd employs backup systems and contingency plans to minimize the possibility of system failure, which includes allowing clients to trade via telephone, live chat service or other means, as an alternative. Execution of orders through telephone or alternative means may attract additional charges and such charges would be notified to the clients.",
-      },
-      { h2: "Market depth and liquidity" },
-      {
-        p: "During the trading hours at various intervals, the market for a particular product/financial instrument may become less liquid/active. This may occur when the market is not very active and due to dramatic turns of socio, economic and political events, terrorist attack, war and civil unrest, etc. Less liquidity or thinner markets may result in wider spreads, as there are fewer market participants. In illiquid markets, clients may find it difficult to enter or exit positions at their requested price, experience delays in execution, and receive a price at execution that is significantly away from the requested price. It may also impact their P/L; clients may get a margin call and/or trading may get suspended for some time.",
+        p: "This notice cannot disclose all the risks and other significant aspects of leveraged derivative products such as Contracts for Differences (CFDs) and rolling spot foreign exchange contracts. You should not deal in these products unless you understand their nature and the extent of your exposure to risk. You should also be satisfied that the product is suitable for you in light of your circumstances and financial position. Certain trading strategies, such as hedged or spread positions, may carry risks comparable to simple 'long' or 'short' positions.",
       },
       {
-        p: "A client must carefully select a product/financial instrument prior to any trading decision as in all financial markets; some instruments within that market will have greater depth of liquidity than others.",
+        p: "Although derivative instruments can be utilised for the management of risk, leveraged over-the-counter products carry a high level of risk and are unsuitable for many investors. Different instruments involve different levels of exposure to risk, and in deciding whether to trade in such instruments, you should be aware of the following points.",
       },
-      { h2: "Execution delay" },
+      { h2: "2. Contracts for Differences (CFDs) and Rolling Spot Contracts" },
       {
-        p: "There is a possibility of delay in execution of clients' orders. This may occur for various reasons, such as technical issues with the client's internet connection or by a lack of available liquidity in the product/financial instrument that the client is attempting to trade. Due to inherent volatility in the markets, it is imperative that clients have a working and reliable internet connection. A disturbance in the connection path can sometimes interrupt the signal and disable the trading station, causing delays in the transmission of data between the trading station and the FastOne Global Financial Markets Ltd server.",
-      },
-      { h2: "Execution slippage" },
-      {
-        p: "It is FastOne Global Financial Markets Ltd's endeavour to provide clients with the best execution available and to get clients' orders filled at the requested rate/price. However, at times, including but not limited to an increase in volatility and spurts in price, orders may be subject to slippage. Slippage most commonly happens due to an increase in volatility during fundamental news events or periods of limited liquidity. During periods such as these, the client's order type, quantity and rate/price demanded, and specific order instruction (e.g. Limit Order) can have an impact on the overall execution of trades.",
+        p: "Contracts for Differences (CFDs) and rolling spot foreign exchange contracts are cash-settled derivative instruments whose value is derived from the price fluctuations of an underlying asset—such as currency pairs, equity indices, commodities, precious metals, or shares—without conferring physical delivery or ownership of the underlying asset.",
       },
       {
-        p: "The high volatility in the market at times creates conditions such that orders are difficult to execute. A client might select a rate/price to execute a trade but in a split second the market may have moved significantly away from that rate/price. The client's order would then be filled at the next available price for that specific order. FastOne Global Financial Markets Ltd provides a number of basic, advanced and specific order types to help clients mitigate execution risk.",
-      },
-      { h2: "Order types" },
-      {
-        p: "FastOne Global Financial Markets Ltd's different trading systems support different types of orders; we caution clients to please be confirmed about the various types of orders that are supported by various systems. It is possible that some order types are removed or new order types introduced without prior notice. FastOne Global Financial Markets Ltd does not promise that the FastOne Global Financial Markets Ltd system will support all order types under all market conditions — there might be certain market scenarios including but not limited to opening session, closing session, immediately before and after economic news events and data releases, and untoward events like war, terrorist attacks, political crisis and civil unrest, where some or all order types are made dysfunctional/non-operative.",
-      },
-      { h2: "Preference between execution and price" },
-      {
-        p: "The high volatility in the market at times creates conditions such that orders are difficult to execute. Where the liquidity depth is not large enough to fill a Limit Entry or Limit Order, the order will not be executed and will instead remain in the system until the order can be filled. Limit Entry and Limit orders guarantee price but not execution. A client should weigh his objective and preference between execution and price depending on his trading strategy and the market conditions.",
-      },
-      { h2: "Enlarged spreads" },
-      {
-        p: "At times, spreads expand beyond the normal spread. Spreads depend on liquidity, and in periods of limited liquidity spreads may expand because of extreme volatility and uncertainty in market movement or thin liquidity. Spreads often expand substantially during news events and may remain expanded momentarily for a few minutes. Widened spreads can adversely affect a client's equity. FastOne Global Financial Markets Ltd strongly encourages clients to employ caution when trading around news events and increased volatility.",
-      },
-      { h2: "Pending orders" },
-      {
-        p: "Where an order is in the process of execution but not executed, execution has not been confirmed. This may happen in cases of high volume and volatility. During periods of heavy trading volume, it is possible that orders are in a queue and there is a delay in getting confirmation of certain orders. It may also happen that orders have been executed and the delay is due to heavy internet traffic.",
+        p: "These products carry a high degree of risk. The 'gearing' or 'leverage' obtainable in CFD trading means that a small initial margin deposit can lead to large losses as well as gains. A relatively small market movement can lead to a proportionately much larger movement in the value of your position, and this can work against you as well as for you.",
       },
       {
-        p: "One should be careful not to place an order repeatedly (clicking multiple times) because order confirmation has not been received — such attempts can unconsciously and unnecessarily open unwanted positions.",
+        p: "Transactions in CFDs carry a contingent liability, and you should be aware of the implications of this, particularly regarding margining requirements as set out in Clause 5 below.",
       },
-      { h2: "Trade rollover" },
+      { h2: "3. Off-Exchange (Over-the-Counter) Transactions" },
       {
-        p: "Trade rollover is the process of extending the settlement date of an open position by simultaneously closing the existing position and re-entering (opening) a new equivalent position. FastOne Global Financial Markets Ltd does not support delivery or receipt of physical currency, CFDs and other financial instruments. In case of rollover of trades of certain products/financial instruments (Currency), interest is either paid or received on overnight open positions. FastOne Global Financial Markets Ltd may also have a system where there are fixed rollover charges or no rollover interest/charges. Rollover charges may be higher than rollover accruals and spreads during rollover may be wider. Clients are requested to understand the implications of the rollover.",
-      },
-      { h2: "Tick size" },
-      {
-        p: "Tick size is defined as the value given to a tick movement for a particular product/financial instrument, also referred to as minimum price movement. This is the amount that will be gained or lost with each tick movement of the respective product/financial instrument, expressed in a particular currency. On the FastOne Global Financial Markets Ltd platforms, the tick size for all products/financial instruments and equivalent values are defined.",
-      },
-      { h2: "Inverted spread" },
-      {
-        p: "In the event spreads become inverted because of (including but not limited to) some technical snag, FastOne Global Financial Markets Ltd advises clients to avoid placing orders on such unreal prices. All trades executed on such prices may be revoked.",
-      },
-      { h2: "Impact of weekend, holidays, opening and closing hours" },
-      {
-        p: "The lack of liquidity and volume during the weekend and holidays at major global financial centres hampers execution and price delivery. Markets may also be extremely volatile over the weekend because of major news announcements, economic and political developments; therefore the market may open with a gap in the new trading session. This can severely affect clients' equity, P/L and margin requirements.",
+        p: "Transactions entered into with us are off-exchange (over-the-counter / OTC) derivative transactions rather than contracts traded on a regulated public exchange.",
       },
       {
-        p: "Trading hours for various products/financial instruments differ. Clients placing GTC (Good Till Cancellation) orders during non-trading hours may be unable to cancel orders pending execution. FastOne Global Financial Markets Ltd cautions clients holding positions over the weekend — prices could be significantly different when the market opens after the close. The open or close times may also be altered as FastOne Global Financial Markets Ltd relies on prices being offered by third party sources.",
-      },
-      { h2: "Margin requirement and liquidation" },
-      {
-        p: "A margin is cash/collateral that the buyer/seller of a financial instrument has to deposit to cover some or all of the credit risk of their counterparty. Margin acts as a good faith deposit to secure a client's financial obligations and the notional value of their position.",
+        p: "Transactions in off-exchange or 'non-transferable' derivatives involve specific risks because there is no central exchange market on which to close out an open position. Your positions are executed directly with us (or through our liquidity providers) and can only be closed with us during our quoted trading hours. Under abnormal market conditions, it may be difficult or impossible to liquidate an existing position, assess its fair value, or measure your exposure to risk.",
       },
       {
-        p: "There are two types of margin: Initial Margin and Maintenance Margin. FastOne Global Financial Markets Ltd defines the margin amounts for both, and they are subject to change depending on various factors, predominantly volatility in the market. A client needs to deposit initial margin (or have credit balance of equivalent amount) before initiating a position. Maintenance margin (generally less than the initial margin) is the minimum amount required to maintain the open position.",
+        p: "Bid prices and offer prices are quoted by us based on pricing feeds from our dealers or liquidity providers, and accordingly, pricing, spreads, and execution terms may differ from those available elsewhere.",
+      },
+      { h2: "4. Foreign and International Markets" },
+      {
+        p: "Foreign and international markets may involve different risks from those in your home jurisdiction or Saint Lucia. In some cases, the risks will be greater. On request, we will provide an explanation of the relevant risks and protections (if any) which operate in any applicable markets, including the extent to which we will accept liability for any default of a third-party liquidity provider, executing broker, or foreign firm through whom we deal.",
       },
       {
-        p: "Margin trading allows clients to hold a position much larger than the actual account value because of leverage. Margin calls are triggered when a client's usable margin reaches zero — when floating losses reduce account equity to a level that is less than or equal to the maintenance margin requirement. The result of any margin call is subsequent liquidation unless otherwise specified. FastOne Global Financial Markets Ltd is not obligated to provide a margin call warning to clients prior to liquidating open positions.",
+        p: "The potential for profit or loss from transactions linked to foreign markets or denominated in foreign currencies will also be affected by fluctuations in foreign exchange rates.",
+      },
+      { h2: "5. Contingent Liability Investment Transactions" },
+      {
+        p: "Contingent liability investment transactions, which are margined, require you to deposit margin to open and maintain a position rather than paying the full notional contract value immediately.",
       },
       {
-        p: "At times during forced liquidation there may not be enough liquidity, and it is possible that client equity becomes negative because of extreme volatility and gaps. Clients would be responsible to make good such negative balances. FastOne Global Financial Markets Ltd recommends that clients use Stop orders to limit downside risk, keep their accounts adequately funded and maintain additional margin at all times.",
-      },
-      { h2: "Product specific margin requirements" },
-      {
-        p: "Margins are indicative and may vary without prior intimation; they may vary in live market scenarios as well.",
-      },
-      { h2: "Difference between chart prices and workstation prices" },
-      {
-        p: "There is a possibility of a difference between the price that appears on the FastOne Global Financial Markets Ltd trading platform and on charts. Chart prices are indicative prices, usually very close to the executable prices, but chart and executable prices may come from different sources and therefore may not be exactly the same. FastOne Global Financial Markets Ltd recommends clients establish the distinction between chart prices and executable prices and be aware of the consequences.",
-      },
-      { h2: "Portable device trading platform (mobile/tablet)" },
-      {
-        p: "There are various risks associated with portable device trading platforms (mobile/tablet), similar to internet trading technology as explained above — for example duplication of order instructions, feed (rate/price) latency and other issues that result from portable device connectivity. Prices displayed on the mobile platform are solely an indication of the executable rates and may not reflect the actual executable price on the platforms.",
+        p: "If you trade in CFDs or leveraged spot contracts, you may sustain a total loss of the margin you deposit with us to establish or maintain a position. If the market moves against you, you may be called upon to deposit substantial additional margin at short notice to maintain your open positions. If you fail to maintain the required margin level within the time required, your positions may be automatically liquidated at a loss, and you will be responsible for any resulting deficit (subject to any applicable negative balance protection terms set out in the Client Agreement).",
       },
       {
-        p: "FastOne Global Financial Markets Ltd shall not be liable under any circumstances where clients experience a delay in price quotation or an inability to trade caused by slow internet connectivity or any other transmission, technology or hardware problems outside the direct control of FastOne Global Financial Markets Ltd. FastOne Global Financial Markets Ltd recommends that clients familiarise themselves with the functionality of the portable device trading platform prior to managing a live account via a portable device.",
+        p: "Even if a transaction is not margined, it may still carry an obligation to make further payments in certain circumstances over and above any amount paid when you entered the contract.",
       },
-      { h2: "FastOne Global Financial Markets Ltd dealing desk" },
+      { h2: "6. Limited Liability Transactions" },
       {
-        p: "Being customer-centric, FastOne Global Financial Markets Ltd provides its clients added means to place trading orders over the phone and through an online secured login chat service. A customer understands that the FastOne Global Financial Markets Ltd dealing desk in its sole discretion may record telephone calls and produce the same as evidence in case of legal dispute. Clients acknowledge and agree to accept the recording as evidence.",
+        p: "Before entering into any limited liability or guaranteed-risk transaction (where offered), you should obtain from us a formal written confirmation stating that the extent of your loss liability on each transaction will be limited to an amount agreed before you enter the transaction.",
       },
       {
-        p: "Clients are requested to place execution requests/orders through the chat service in rare circumstances, only when unable to trade through the FastOne Global Financial Markets Ltd trading platform or in case of system failure, slowdown in internet connectivity or failure of telephone lines. FastOne Global Financial Markets Ltd reserves the right to accept or refuse execution of trades on phone/chat; you choose to execute orders through phone or online chat at your own risk. These services are added means — clients are usually expected to trade through the FastOne Global Financial Markets Ltd trading platforms. Excessive use may attract a fee, which will be notified separately.",
+        p: "While the amount you can lose in a limited liability transaction is capped compared to standard margined transactions, you may still sustain that entire loss in a relatively short period of time, and the risk of losing up to the agreed limit remains substantial.",
+      },
+      { h2: "7. Collateral" },
+      {
+        p: "If you deposit funds or collateral as security with us, the way in which they will be treated will vary according to the terms of the Client Agreement, your client categorization, and applicable law. Because your transactions are conducted off-exchange, your collateral is not held under the rules of a public investment exchange or central clearing house (please refer to the Client Agreement for further details on client money and collateral handling). Deposited collateral may lose its identity as your separate property once dealings are undertaken.",
+      },
+      {
+        p: "Even if your dealings ultimately prove profitable, you may not get back the exact assets which you deposited and may receive payment in cash. You should ascertain how your collateral will be dealt with before depositing funds with us.",
+      },
+      { h2: "8. Commissions, Spreads, and Charges" },
+      {
+        p: "Before you begin to trade, you should obtain details of all commissions, spreads, overnight financing (swap) fees, and other charges for which you will be liable. If any charges are not expressed in monetary terms (for example, as a percentage of contract value or in pips/points), you should obtain a clear written explanation, including appropriate examples, to establish what such charges mean in specific monetary terms. When commission is charged as a percentage, it is normally calculated as a percentage of the total notional contract value, and not simply as a percentage of your initial margin deposit.",
+      },
+      { h2: "9. Suspensions of Trading and Order Execution" },
+      {
+        p: "Under certain trading conditions, it may be difficult or impossible to liquidate a position. This may occur, for example, during periods of rapid price movement, illiquidity, market gaps, or if trading in the underlying asset is suspended or restricted on its reference market. Placing a stop-loss order will not necessarily limit your losses to the intended amounts, because market conditions or price gapping may make it impossible to execute such an order at the stipulated price.",
+      },
+      { h2: "10. Absence of Clearing House Protections" },
+      {
+        p: "Because CFDs and rolling spot contracts are over-the-counter instruments not traded under the rules of a recognized investment exchange, there is no central exchange or clearing house guaranteeing the performance of your transactions. Accordingly, your trades do not benefit from exchange clearing house protections, and performance depends on the financial standing and contractual obligations of the Company and its liquidity counterparties.",
+      },
+      { h2: "11. Insolvency" },
+      {
+        p: "Our insolvency or default, or that of any liquidity providers, executing brokers, or custodians involved with your transactions, may lead to positions being liquidated or closed out without your consent. In certain circumstances, you may not recover the full funds or assets lodged as collateral and may have to accept available pro-rata payments in cash. On request, we will provide you with an explanation of the extent to which we accept liability for any insolvency of, or default by, third-party firms involved with your transactions.",
+      },
+      { h2: "12. Governing Law and Client Acknowledgment" },
+      {
+        p: "This Risk Disclosure Notice is governed by and construed in accordance with the laws of Saint Lucia, without prejudice to any mandatory provisions applicable under the Client Agreement.",
       },
     ],
   },
-
-  "additional-risk-disclosure": {
-    entity: "mauritius",
-    name: "Additional Risk Disclosure",
-    summary:
-      "A supplement to all other risk disclosure documents provided to you by FastOne Global Financial Markets Ltd.",
-    body: [
-      {
-        ol: [
-          "You acknowledge that trading in financial and commodity instruments and products such as Currency (FX), CFDs, OTC Spot and Forward Contracts, Futures and Options Contracts and other derivative instruments is speculative and involves a high degree of risk, and that no promises or representations regarding profits or limitation of losses have been made by FastOne Global Financial Markets Ltd or its employees, agents, associates, introducing brokers, white label partners, associated companies and group companies. Because of the complexity, only genuine risk capital should be used for trading.",
-          "No representation is made that taking education in financial and commodity instruments, paper trading or online simulated trading will increase your chances of success in trading. The high degree of risk involved in trading Forex, CFD and other derivative instruments is not lessened by having subscribed to educational materials, and no guarantee is made that the customer will make a profit or limit losses.",
-          "You acknowledge that you may receive trading recommendations from FastOne Global Financial Markets Ltd or its employees, agents, associates, introducing brokers, white label partners, associated companies and group companies, and that any trading recommendations received shall not be relied upon by you for accuracy. You must make your own independent determination as to the advisability of a particular trade or rely on the independent advice of experts not affiliated with FastOne Global Financial Markets Ltd Hypothetical or simulated performance results have certain inherent limitations — simulated results do not represent actual trading and no representation is being made that any account will or is likely to achieve profits or losses.",
-          "It has been widely reported that most leveraged product traders lose money. FastOne Global Financial Markets Ltd has no reason to believe that individuals who subscribe to educational materials, attend courses, seminars and/or workshops perform any better than other traders.",
-          "You acknowledge that you have exercised independent judgment in selecting a brokerage firm, and that opening an account with FastOne Global Financial Markets Ltd is purely your own judgment; it is optional and voluntary.",
-          "This additional risk disclosure document is a supplement to all other risk disclosure documents provided to you by FastOne Global Financial Markets Ltd but does not replace any other risk disclosure given to you when opening your account.",
-          "FastOne Global Financial Markets Ltd encourages you to check your equity runs (account position) daily to determine their accuracy and to report any errors. You are limited to 24 hours in which you can report errors contained in the equity run. If your account is traded by someone other than yourself, it is imperative that you check your equity runs as soon as possible to correct any errors.",
-          "Most open outcry and electronic trading facilities are supported by computer-based systems for order-routing, execution, matching, response times, security, registration and clearing of trades. As with all facilities and systems, they are vulnerable to temporary disruption or failure. Your ability to recover certain losses as a result of such failures is limited by the system providers, the exchanges, the clearing firms and FastOne Global Financial Markets Ltd",
-          "Accounts in which you have assigned someone else limited power of attorney to trade your account (LPOA) must only be traded by the POA and not by both you and your LPOA at the same time. FastOne Global Financial Markets Ltd is not responsible for trading errors or entries as a result of both parties trading the same account. LPOAs must be revoked by the account owner(s) in writing in order to be effective.",
-          "When you place an order through the trading/dealing desk of FastOne Global Financial Markets Ltd, the order may NOT be entered into your online order execution platform. It is your responsibility to keep track of all orders, including all trades executed with the trade desk, and to know your position at all times. If you would like your trades placed with the trade desk to be shown on your online order execution platform, it is your responsibility to contact FastOne Global Financial Markets Ltd and request an external fill.",
-          "FastOne Global Financial Markets Ltd is authorized by you to accept orders/instructions over phone or through any other means (e.g. mobile SMS, online chat, online messenger, email, fax) to trade, to withdraw funds and issue any other orders/instructions in relation to your trading account. FastOne Global Financial Markets Ltd is further authorized to record any and all telephonic or other oral communications, with or without notice.",
-          "If any action brought by you against FastOne Global Financial Markets Ltd, its employees, agents, associates, introducing brokers, white label partners, associated companies and group companies or its clearing firm(s) results in FastOne Global Financial Markets Ltd or its clearing firm prevailing, you agree to reimburse FastOne Global Financial Markets Ltd for all legal fees and costs, including attorney's fees, expended in conjunction with such matter.",
-          "This brief statement does not disclose all the risks associated with trading in financial and commodity instruments. Customers should undertake trading in these instruments only if they fully understand the nature of the contract and contractual relationship into which they are entering, and the extent of their capital exposure risk. Trading in these instruments is not suitable for everyone.",
-          "You understand that FastOne Global Financial Markets Ltd has the sole and absolute discretion and right to limit positions in your account(s), to decline to accept any order, and to have your account(s) transferred to another firm. If you do not promptly transfer your positions upon FastOne Global Financial Markets Ltd's demand, FastOne Global Financial Markets Ltd reserves the right to liquidate positions in your account(s) at its sole and absolute discretion.",
-          "You agree to maintain such margin with FastOne Global Financial Markets Ltd as it may require in its sole and absolute discretion with respect to your account(s) and trades. Any accounts that fall into margin call must be funded. In the event you fail to deposit sufficient funds or fail to reduce any trading position, your account will be stopped out. FastOne Global Financial Markets Ltd will not be responsible in this case.",
-          "You acknowledge that you shall be liable for all losses in your account(s), whether or not your account(s) is liquidated, and for any debts and deficiencies, including but not limited to interest, penalties, costs, expenses, maintenance fees, exchange rates, margin call fees, liquidation fees and attorney's fees.",
-        ],
-      },
-      { h2: "Customer acknowledgement" },
-      {
-        p: "Customer(s) acknowledge(s) and confirm(s) that he (they) has (have) filled up an online account on this website. By checking the box in the upload documents section of the online account opening, the customer is digitally signing the additional risk disclosure. By digitally signing, customer(s) hereby acknowledge(s) having received, read and understood the additional risk disclosure statements and fully agree(s) with them.",
-      },
-    ],
-  },
-
-  "terms-and-conditions": {
-    entity: "mauritius",
-    name: "Terms & Conditions",
-    summary:
-      "The terms governing access to and use of FastOne Global Financial Markets Ltd's online and electronic trading services.",
-    body: [
-      {
-        p: 'Any person or organization accessing or attempting to access the online or electronic trading services of FastOne Global Financial Markets Ltd must first agree to the terms of this agreement. Such services include all statement reviews, new account origination, internet trading, electronic order entry and reports, market, trading and general information (including quotes, charts, news and system information), all clearing and back office functions and services, all software provided by FastOne Global Financial Markets Ltd to the user, the FastOne Global Financial Markets Ltd website, as well as any other services that may be added from time to time (collectively "the system").',
-      },
-      {
-        p: 'This agreement applies to any person or organization that accesses or attempts to access the system, as well as any person or organization that benefits from such use ("user"). Use of the system, or the user\'s signed acknowledgement, indicates the user\'s unqualified acceptance of all of the terms of this agreement. If the user finds this agreement unacceptable, it shall not use the system.',
-      },
-      { h2: "1. System" },
-      {
-        p: "User agrees that its use of the system is at user's own risk. User shall be responsible for providing and maintaining the means by which it accesses the system (personal computer, modem, telephone, internet connection or other access line) and for all access and service fees necessary to connect to the system. User assumes all risks associated with the use and storage of information on user's personal computer and the risks of executing transactions electronically. The agreement and transactions will be executed using electronic records and electronic signatures.",
-      },
-      { h2: "2. Account opening" },
-      {
-        p: "FastOne Global Financial Markets Ltd facilitates the account opening process through its website. FastOne Global Financial Markets Ltd may allow a prospect to furnish information online and upload the prescribed documents to complete the account opening process. Filling up the Know Your Client (account opening) form or completion of the account opening process does not guarantee approval of the trading account by FastOne Global Financial Markets Ltd.",
-      },
-      { h2: "3. Withdrawal of consent" },
-      {
-        p: "You have the right to withdraw your consent to doing business electronically at any time. However, if you withdraw such consent, any communications or transactions between us during the period after your consent and before your withdrawal will be valid and binding on all parties.",
-      },
-      { h2: "4. Updating your account details" },
-      {
-        p: "You should keep us informed of any changes in your account details, such as expiry of passport/identity card, change in email or correspondence/permanent address, change in contact information, or change in bank account details, with valid supporting documents. FastOne Global Financial Markets Ltd may provide you the option to update such changes through email and the website.",
-      },
-      { h2: "5. Governmental and other related rules" },
-      {
-        p: "All transactions shall be subject to this agreement, the Financial Services Commission (FSC) Mauritius, and the laws, rules and regulations of government, regulatory and statutory authorities of the Republic of Mauritius; and, if applicable, any exchange, board of trade, contract market or other markets (and its clearing house, if any) — but not the laws, rules and regulations of the customer's home country or country of residence.",
-      },
-      { h2: "6. Margins" },
-      {
-        p: "Customer shall provide to and maintain with FastOne Global Financial Markets Ltd margin in such amounts and in such form as FastOne Global Financial Markets Ltd, in its sole discretion, from time to time may determine. Such margin requirements may exceed the margin requirements of an exchange (if applicable).",
-      },
-      { h2: "7. Security agreement and transfer authorization" },
-      {
-        p: "All funds, securities, commodities, open Forex, CFD and other derivative instrument contracts, and other property of the customer which FastOne Global Financial Markets Ltd at any time may be carrying for the customer, or which at any time may be in FastOne Global Financial Markets Ltd's possession or control, are held by FastOne Global Financial Markets Ltd as security and subject to a general lien and right of set-off for all liabilities of the customer to FastOne Global Financial Markets Ltd or any affiliate. From time to time, FastOne Global Financial Markets Ltd may, without prior notice, apply or transfer any funds or other property interchangeably between any of the customer's accounts as may be necessary for margin or to satisfy or reduce any deficit or debit balance.",
-      },
-      { h2: "8. Liquidation of accounts" },
-      {
-        p: "In the event of: (a) the death or judicial declaration of incompetency of the customer; (b) the filing of a petition in bankruptcy or for the appointment of a receiver; (c) the filing of an attachment against any of the customer's accounts; (d) insufficient margin as determined by FastOne Global Financial Markets Ltd in its sole discretion; or (e) any other circumstances that FastOne Global Financial Markets Ltd deems to require action for its protection — FastOne Global Financial Markets Ltd is authorized, in its sole discretion, to satisfy any obligation the customer may have, square off (buy or sell) any or all open positions, sell any properties and collaterals held, and cancel any or all outstanding orders, contracts or commitments made on behalf of the customer, without demand for margin, prior notice or advertisement.",
-      },
-      {
-        p: "The customer at all times shall be liable for the payment of any debit balance upon demand and for any deficiency remaining in the customer's account(s) in the event of liquidation in whole or in part. If the proceeds realized are insufficient for the payment of all liabilities of the customer, the customer promptly shall pay, upon demand, the deficit and all unpaid liabilities, together with interest thereon and all costs of collection, including reasonable attorneys' fees.",
-      },
-      { h2: "9. Rollover instructions" },
-      {
-        p: "If applicable, liquidating instructions on open positions maturing in a current expiry must be given to FastOne Global Financial Markets Ltd at least five (5) business days prior to the first notice day in the case of long positions and, in the case of short positions, at least five (5) business days prior to the last trading day. Alternatively, sufficient funds to take delivery or the necessary delivery documents must be delivered within the same periods. If neither instructions, funds nor documents are received, FastOne Global Financial Markets Ltd may without notice either liquidate the customer's position or roll it over on the customer's behalf.",
-      },
-      { h2: "10. Charges" },
-      {
-        p: "Customer agrees to pay such commission as FastOne Global Financial Markets Ltd may establish and change from time to time, and interest on amounts due at the rates customarily charged. If stated in the agreement, in the event a customer's account has no transactions for a whole month, the customer agrees to pay a monthly account fee of 25 USD (or 25 EUR / 25 GBP depending on the account base currency).",
-      },
-      { h2: "11. Statements and confirmations" },
-      {
-        p: "Customer acknowledges being bound to the actual executions of transactions and understands that all reports of execution, price quotations and other market information are subject to change, errors and delays in reporting. Confirmations of trades and similar notices shall be conclusive and binding unless the customer notifies FastOne Global Financial Markets Ltd to the contrary immediately on delivery. Any objection to a trade confirmation or monthly statement must be made in writing and directed to the FastOne Global Financial Markets Ltd Compliance Department (support@f1globex.com) within the time period set forth above.",
-      },
-      { h2: "12. Bank account" },
-      {
-        p: "FastOne Global Financial Markets Ltd does not accept funds from third-party bank accounts or from bank accounts that are not registered with us. No credit will be posted to your trading account when funds are remitted from third-party bank accounts, bank accounts not in our record, or not in the same name/style/signature. Clients should register new bank account(s) before remitting funds from such accounts; no third-party bank account will be accepted for registration. The verification of bank details takes at least 2 (two) working days.",
-      },
-      {
-        p: "No withdrawal request will be accepted if the bank account details do not match the registered bank account(s) in our record. If the client wants funds to be remitted to any other account, the new bank details must be registered before sending the withdrawal request.",
-      },
-      { h2: "13. Communications" },
-      {
-        p: "Reports, statements, notices and any other communications may be transmitted to the customer at the email addresses given in the account application, or to such other address as the customer may from time to time designate. All communications so sent shall be deemed transmitted when communicated by FastOne Global Financial Markets Ltd and deemed delivered to the customer once received by a transmitting agent, whether actually received by the customer or not. FastOne Global Financial Markets Ltd shall not be held responsible for delays in the transmission or execution of orders due to a breakdown or failure of transmission or communication facilities, or for any other cause beyond its control.",
-      },
-      { h2: "14. Currency fluctuation risk" },
-      {
-        p: "If the customer directs FastOne Global Financial Markets Ltd to enter into any transaction to be effected in a foreign currency: (a) any profit or loss arising as a result of a fluctuation in the exchange rate affecting such currency will be entirely for the customer's account and risk; (b) all initial and subsequent deposits for margin purposes shall be made in U.S. dollars or in such currency acceptable to FastOne Global Financial Markets Ltd; and (c) FastOne Global Financial Markets Ltd is authorized to convert funds in the customer's account into and from such foreign currency at an exchange rate determined in its sole discretion on the basis of then prevailing exchange rates.",
-      },
-      { h2: "15. Trading recommendations" },
-      {
-        p: "Any market recommendations and information communicated to the customer do not constitute an offer to sell or the solicitation of an offer to buy. Such recommendations and information, although based upon information obtained from sources believed to be reliable, may be incomplete and unverified. FastOne Global Financial Markets Ltd makes no representation, warranty or guarantee as to, and shall not be responsible for, the accuracy or completeness of any information or trading recommendation furnished to the customer, nor with respect to tax consequences of the customer's transactions.",
-      },
-      { h2: "16. Customer representations" },
-      {
-        p: "The customer represents that the information contained in the account application is true, correct and not misleading, and agrees to promptly notify FastOne Global Financial Markets Ltd in writing of any material changes. The customer further represents being of legal age and sound mind, having full power and authority to enter into this agreement, and that no one except the customer has an interest in the account(s) unless disclosed in writing.",
-      },
-      { h2: "17. Trading limitations" },
-      {
-        p: "FastOne Global Financial Markets Ltd at any time in its sole discretion may limit the number of positions which the customer may maintain or acquire. The customer agrees not to exceed the position limits established, whether acting alone or with others. The online trading platform has built-in capability to automatically liquidate extra open positions in case of severe market moves against the client's open positions.",
-      },
-      { h2: "18. No waiver or amendment" },
-      {
-        p: "No provision of this agreement may be waived or amended unless the waiver or amendment is in writing and signed by an authorized officer of FastOne Global Financial Markets Ltd. No waiver or amendment shall be implied from any course of dealing between the parties.",
-      },
-      { h2: "19. Governing law" },
-      {
-        p: "This agreement and its enforcement shall be governed by the internal laws of the Republic of Mauritius and the Financial Services Commission (FSC), Mauritius, without reference to conflict-of-laws principles. If any provision of this agreement is prohibited by or invalid under applicable law, such provision shall be ineffective only to the extent of such prohibition or invalidity, without invalidating the remainder of the agreement.",
-      },
-      { h2: "20. Binding effect and termination" },
-      {
-        p: "This agreement shall be continuous and shall cover, individually and collectively, all accounts of the customer at any time opened or reopened with FastOne Global Financial Markets Ltd, and shall inure to the benefit of FastOne Global Financial Markets Ltd and its successors and assigns. It may be terminated by the customer at any time when the customer has no positions and no liabilities held by or owed to FastOne Global Financial Markets Ltd, or at any time by FastOne Global Financial Markets Ltd; provided that any such termination shall not affect any transactions previously entered into and shall not relieve either party of any obligations incurred prior to such termination.",
-      },
-      { h2: "21. Indemnification" },
-      {
-        p: "The customer agrees to indemnify FastOne Global Financial Markets Ltd and hold it harmless from and against any and all liabilities, losses, damages, costs and expenses, including attorneys' fees, incurred because any of the customer's representations and warranties are not true and correct or the agreements made herein are not fully and timely performed.",
-      },
-      { h2: "22. Recording" },
-      {
-        p: "The customer understands that FastOne Global Financial Markets Ltd in its sole discretion may record any telephone conversation between FastOne Global Financial Markets Ltd and the customer. The customer hereby agrees and consents to such recording and waives any right to object to the admissibility of such recording into evidence in any legal proceeding.",
-      },
-      { h2: "23. Joint accounts and partnerships" },
-      {
-        p: "If an account is held by more than one person, all joint holders are jointly and severally liable for any and all obligations arising out of transactions in the account. FastOne Global Financial Markets Ltd is authorized to accept instructions and send confirmations to any one of the joint owners. In the event of the death of any of the customers, the survivor(s) shall immediately give FastOne Global Financial Markets Ltd written notice, and FastOne Global Financial Markets Ltd may take such action as it deems advisable to protect itself. Equivalent provisions apply where the customer is a partnership firm on the dissolution, termination or withdrawal of a general partner.",
-      },
-      { h2: "24. Jurisdiction, venue and limitation period" },
-      {
-        p: "The customer agrees that any civil action, arbitration or other legal proceeding arising out of or relating to this agreement or the customer's account shall be brought, heard and resolved only by the Courts of the Republic of Mauritius, and hereby waives the right to have such proceeding transferred to any other location and waives trial by jury. No action, regardless of form, arising out of or relating to this agreement may be brought by the customer more than two months after the cause of action arose.",
-      },
-      { h2: "25. Risk acknowledgement" },
-      {
-        p: "The customer acknowledges that investment/trading in financial and commodity instruments and products such as Forex, CFDs, Indices, OTC Spot and Forward Contracts, Futures and Options Contracts and other derivative instruments is speculative, involves a high degree of risk due to leverage and volatility, and is suitable only for persons who can assume risk of loss in excess of their margin deposits. The customer represents being willing and able, financially and otherwise, to assume these risks, and agrees not to hold FastOne Global Financial Markets Ltd responsible for losses incurred through following its trading recommendations or those of its employees, agents or partners. Guarantees of profit or freedom from loss are impossible; the customer acknowledges having received no such guarantees.",
-      },
-      { h2: "26. Anti-money laundering" },
-      {
-        p: "To help the government fight the funding of terrorism and money laundering activities, law requires all financial institutions to obtain, verify and record information that identifies each person who opens an account. When you open an account, we ask for your name, address, date of birth and other personal, professional and financial information that allows us to identify you. We may also ask to see, verify and keep for our records your identification, address and financial documents, such as passport, driving license, proof of address (utility bill), bank account statement and other documents stipulated from time to time by regulators, exchanges and law enforcement authorities.",
-      },
-      { h2: "27. Acceptance" },
-      {
-        p: "This agreement shall not be deemed to be accepted by FastOne Global Financial Markets Ltd or become a binding contract until approved by FastOne Global Financial Markets Ltd. By checking the box in the upload documents section of the online account opening, the customer is digitally signing these terms and conditions, representing and warranting that all information supplied is true and accurate, and agreeing to inform FastOne Global Financial Markets Ltd in writing of any changes to such information.",
-      },
-    ],
-  },
-
-  "security-statement-and-privacy-policy": {
-    entity: "mauritius",
-    name: "Security Statement & Privacy Policy",
-    summary:
-      "How FastOne Global Financial Markets Ltd collects, uses, shares and protects your information.",
-    body: [
-      {
-        p: "FastOne Global Financial Markets Ltd, a leading financial intermediary providing trading solutions, is an FSC (Financial Services Commission, Mauritius) regulated company holding a Category 1 Global Business License.",
-      },
-      {
-        p: "FastOne Global Financial Markets Ltd collects information of individuals (natural persons) and legal entities (enterprises, corporates, partnership firms, limited partnership firms, trusts) both directly and indirectly as explained below.",
-      },
-      { h2: "Collection of information" },
-      {
-        p: "FastOne Global Financial Markets Ltd requires its customers to divulge and share certain personal identification data, contact details, financial information and personal demographic information for setting up their respective trading accounts — for example: name, permanent and correspondence address, telephone number, email, passport number or other identification number acceptable to the regulator, date of birth, investment and trading experience, income, net worth, legal and financial status, and banking details. FastOne Global Financial Markets Ltd and its representatives, including employees, never ask you to divulge your internet trading, banking access or transaction passwords, or any other login passwords. You are advised not to share your login details with anyone.",
-      },
-      {
-        p: "FastOne Global Financial Markets Ltd collects limited information from prospective customers who request a demo account or other services on a trial basis. However, one can visit the FastOne Global Financial Markets Ltd website without identifying themselves or providing any personal or financial information.",
-      },
-      {
-        p: 'FastOne Global Financial Markets Ltd collects certain information indirectly from prospective customers and visitors of our website, including internet protocol ("IP") address, browser type, operating system, internet service provider (ISP), time stamps and transaction history. This is statistical data about our users\' browsing actions and patterns, and does not identify any individual. We may obtain information about general internet usage by using cookies and web beacons. Cookies help us improve our website and deliver better, more personalised services.',
-      },
-      {
-        p: "We may share information about our prospects and web audience with advertising companies for the purpose of targeting them with our internet banners, advertisements and promotions. This information is not personally identifiable. You may block or refuse to accept cookies by activating the setting on your browser; however, in such scenarios you may be unable to access certain parts and functions of our website.",
-      },
-      { h2: "Sharing of information" },
-      {
-        p: "FastOne Global Financial Markets Ltd does not and will not sell, rent, lease or license any personal information of our customers, website visitors or prospects. However, such information may be used by, shared with, transferred to, or access given to:",
-      },
-      {
-        ul: [
-          "Employees, group companies, affiliates, introducing brokers, white label partners, strategic partners and third parties (consultants, service providers) for data consolidation, customer data management, centralized customer services, marketing, sales, promotions, market research, accounting, risk management, audit, and day-to-day operations and client servicing; attorneys, auditors and accountants.",
-          "Regulators, governing bodies, enforcement agencies and legal authorities as required to comply with civil, criminal or regulatory investigations, judicial process, summons or warrants.",
-          "Legal heirs, beneficial owners, nominees and such people who have a legal interest in the customer account.",
-          "Third parties providing services that enable FastOne Global Financial Markets Ltd to protect against actual or potential fraud, unauthorized transactions, claims or other liability.",
-          "Credit reporting or collection agencies, or when necessary to protect our rights or property.",
-          "New entities post-merger, takeover, acquisition, or change of management and management control.",
-        ],
-      },
-      { h2: "Third party links, promotions and advertisements" },
-      {
-        p: "The FastOne Global Financial Markets Ltd website may provide links to third-party websites for customer convenience and information. FastOne Global Financial Markets Ltd does not recommend, endorse or make any representation about third-party products, services or websites, and accepts no responsibility or liability for them. This privacy policy no longer applies where a customer or visitor purchases or subscribes to a product or service offered by a third party through advertisements, promotions, banners or links provided on our website. Customers or visitors do so completely at their own risk.",
-      },
-      { h2: "Protection of information" },
-      {
-        p: "FastOne Global Financial Markets Ltd has taken reasonable precautions to protect personal, trading and account information from theft, misuse and unauthorized access or disclosure. We have security measures, systems and procedures to safeguard personal and trading data. Online trading is through secured login and a unique client code. FastOne Global Financial Markets Ltd strongly recommends that customers and visitors never share their login details of any kind with anyone.",
-      },
-      {
-        p: "However, FastOne Global Financial Markets Ltd would not be responsible for protecting such personal and trading data in extraordinary situations or circumstances beyond its reasonable control, including but not limited to cybercrime, piracy, internet/system hacking, viruses, fire, earthquake and natural disaster.",
-      },
-      { h2: "Changes to this privacy policy" },
-      {
-        p: "FastOne Global Financial Markets Ltd may change its privacy policy from time to time in its sole discretion without prior notice, and a revised privacy policy will be posted on this website. Customers and visitors consent to future changes and agree to accept the revised privacy policy. A revised privacy policy will have no impact on the Know Your Client (account opening) form, KYC notes, rate schedule, terms and conditions of business, risk disclosure, additional risk disclosure, discretionary agreement and regulatory disclaimer (collectively, the Agreement) of FastOne Global Financial Markets Ltd.",
-      },
-      {
-        p: "For any queries and concerns regarding this privacy policy please contact support@f1globex.com.",
-      },
-    ],
-  },
-
-  "regulatory-disclaimers": {
-    entity: "mauritius",
-    name: "Regulatory Disclaimers",
-    summary:
-      "Disclaimers relating to the Investment Dealer License issued by the Financial Services Commission (FSC), Mauritius.",
-    body: [
-      { h2: "Financial Services Commission (FSC) — Mauritius — disclaimers" },
-      {
-        p: "In issuing an Investment Dealer License to the company, the Mauritius Financial Services Commission does not vouch:",
-      },
-      {
-        ul: [
-          "for the reliability and financial soundness of the products offered or products on which the company provides its service; and",
-          "for the correctness of any statements or opinions expressed by the company.",
-        ],
-      },
-      {
-        p: 'The license issued by the FSC to FastOne Global Financial Markets Ltd relates to services on "securities" as defined under the Securities Act 2005, and it does not authorize the company to provide similar services on other financial products.',
-      },
-      {
-        p: "As per the Securities Act 2005, securities include options, futures, forwards and other derivatives, whether on securities or commodities. Currency (FX) is a financial derivative and therefore falls under the definition of securities.",
-      },
-      {
-        p: "Every person/entity should deal with the company at their own risk and shall not be protected by any statutory compensation arrangements in Mauritius in any events whatsoever.",
-      },
-      {
-        p: "Every person/entity proposing to trade on such products or with the company is recommended to seek independent advice on the investment viability and risk associated with such products and services proposed by the company.",
-      },
-      { h2: "Customer acknowledgement" },
-      {
-        p: "Customer(s) acknowledge(s) and confirm(s) that he (they) has (have) filled up an online account on this website. By checking the box in the upload documents section of the online account opening, the customer is digitally signing the regulatory disclaimers, and hereby acknowledges having received, read and understood them and fully agreeing with them.",
-      },
-    ],
-  },
-
   "data-protection": {
-    entity: "mauritius",
     name: "Data Protection Policy",
     summary:
-      "The basis on which any personal data we collect from you, or that you provide to us, will be processed and stored.",
+      "How we collect, use, share, store and protect your personal data — and your rights over it.",
     body: [
+      { h2: "Our commitment" },
       {
-        p: "The Firm is committed to protecting and respecting your privacy. This policy sets out the basis on which any personal data we collect from you, or that you provide to us, will be processed and stored by the Firm. Please read the following carefully to understand our views and practices regarding your personal data and how the company will treat it. By using our website, you are agreeing to be bound by this policy; however, you are free to withdraw your consent at any time by notifying us.",
+        p: "The Firm is committed to protecting and respecting your privacy. This policy sets out the basis on which any personal data we collect from you, or that you provide to us, will be processed, and stored by the Firm. Please read the following carefully to understand our views and practices regarding your personal data and how the Company will treat it. By using our website, you are agreeing to be bound by this Policy, however, you are free to withdraw your consent anytime by notifying us.",
       },
-      { h2: "Purpose of data processing" },
+      { h2: "Privacy" },
       {
-        p: "We are required to maintain certain personal data about individuals for the purposes of satisfying our operational and legal obligations (to open an account, customer due diligence, money laundering prevention, transacting business effectively and safeguarding your assets and your privacy). We only use personal information as legally appropriate to provide you with a high quality of service and security — to verify your identity and contact information, establish and set up your trading account, issue an account number and secure password, maintain your account activity, and contact you with account information.",
+        p: "We know that you are concerned with how we deal with your personal information. This privacy statement sets out our current policies and demonstrates our commitment to your privacy. Our privacy policy may change at any time in the future for compliance purposes. You agree to revisit this page regularly and your continued access to or use of the Website will represent your consent to these changes.",
+      },
+      { h2: "Purpose of the Data processing" },
+      {
+        p: "We are required to maintain certain personal data about individuals for the purposes of satisfying our operational and legal obligations (to open an account, customer due diligence, money laundering prevention, transact business effectively and to safeguard your assets and your privacy). We recognise the importance of correct and lawful treatment of personal data as it helps to maintain confidence in our organisation and to ensure efficient and successful outcomes when using this data.",
       },
       {
-        p: "Personal data may consist of data kept on paper, computer or other electronic media, all of which is protected under the Mauritius Data Protection Act 2017.",
+        p: "We only use personal information as legally appropriate to provide you with a high quality of service and security. We may use the personal data collected from you to verify your identity and contact information. We may also use this information to establish and set up your trading account, issue an account number and a secure password, maintain your account activity, and contact you with account information. This information helps us improve our services, satisfy financial regulation, and inform you about new products, services or promotions that may be of interest to you.",
       },
-      { h2: "Principles of data processing" },
+      { h2: "Principles of the Data processing" },
       { p: "All data is:" },
       {
         ul: [
           "Fairly and lawfully processed",
-          "Processed with a specified legal basis",
+          "Processed with specified legal basis",
           "Adequate, relevant, and not excessive",
           "Not kept for longer than necessary",
           "Accurate",
@@ -572,39 +129,78 @@ export const LEGAL_DOCS = {
           "Not transferred to other countries without adequate protection",
         ],
       },
-      { h2: "Personal data we collect" },
+      { h2: "Personal Data We Collect" },
+      { p: "We may collect and process the following data about you:" },
       {
         ul: [
-          "Information that you provide by filling in forms on our website",
+          "Information that you provide by filling in forms on our Website",
           "Up-to-date data about yourself and your identity if you register your personal details for our services",
-          "Details of your visits to our website (including traffic data, location data, weblogs and other communication data, and the resources that you access)",
+          "Details of your visits to our Website (including, but not limited to, traffic data, location data, weblogs and other communication data, and the resources that you access).",
         ],
       },
       {
-        p: "This information includes details required to communicate with you, including your name, mailing address, telephone number, email address, date of birth, ID and location information. You have choices about the data we collect: when asked to provide personal data, you may decline. You are also entitled to have the Firm erase your personal data, cease further dissemination of the data, and potentially have third parties halt processing of the data. However, if you choose not to provide data that is necessary to provide a service or feature, you may not be able to use that service or feature.",
+        p: "The types of personal data that we may process, for instance, include information about current, past, and prospective clients and customers, website visitors, etc. with whom we have dealings. This information includes details required to communicate with you, including your name, mailing address, telephone number, email address, date of birth, ID, and your location information.",
       },
-      { h2: "Use of cookies" },
       {
-        p: "Cookies are small text files sent from the web server to your computer. We use cookies to assist us in securing your trading activities and to enhance the performance of our website. Cookies used by us do not contain any personal information, nor do they contain account or password information; they merely allow the site to recognize that a page request comes from someone who has already logged on. To administer and improve our website, we may use a third party to track and analyze usage and statistical volume information. These cookies do not contain any personally identifiable information.",
+        p: "We may also ask you for information when you report a problem with the Site. If you contact us, we may keep a record of that correspondence. We may also ask you to complete surveys that we use for research purposes, although you do not have to respond to them.",
       },
-      { h2: "Reasons we share personal data" },
       {
-        p: "We share your personal data with your consent or as necessary to complete any transaction or provide any service you have requested or authorized. We also share data with:",
+        p: "You have choices about the data we collect. When you are asked to provide personal data, you may decline. You are also entitled to have the Firm erase your personal data, cease further dissemination of the data, and potentially have third parties halt processing of the data. The withdrawal of consent does not affect the lawfulness of processing based on consent before its withdrawal however, if you choose not to provide data that is necessary to provide a service or feature or to withdraw the data that is still relevant to original purposes of processing, you may not be able to use that service or feature.",
+      },
+      {
+        p: "The data we collect depends on the context of your interactions with the Company, the choices you make, including your privacy settings, and the service and features you use.",
+      },
+      { h2: "Use of Cookies", id: "cookies" },
+      {
+        p: "Cookies are small text files sent from the Web server to your computer. We use cookies to assist us in securing your trading activities and to enhance the performance of our Website. Cookies used by us do not contain any personal information, nor do they contain account or password information. They merely allow the site to recognise that a page request comes from someone who has already logged on.",
+      },
+      {
+        p: "We may share Website usage information about visitors to the Website with reputable advertising companies for targeting our Internet banner advertisements on this site and other sites. For this purpose, pixel tags (also called clear GIFs or web beacons), may be used to note the pages you have visited. The information collected by the advertising company using these pixel tags is not personally identifiable.",
+      },
+      {
+        p: "To administer and improve our Website, we may use a third party to track and analyse usage and statistical volume information including page requests, form requests, and click paths. The third party may use cookies to track behavior and may set cookies on behalf of us. These cookies do not contain any personally identifiable information.",
+      },
+      { h2: "Reasons We share Personal Data" },
+      {
+        p: "We share your personal data with your consent or as necessary to complete any transaction or provide any service you have requested or authorised. We also share data with:",
       },
       {
         ul: [
-          "The company's affiliates and subsidiaries",
-          "Vendors working for us and/or on our behalf",
-          "When required by law or to respond to legal processes",
+          "The Company's affiliates and subsidiaries",
+          "With vendors working for us and / or on our behalf",
+          "When required by law or to respond to legal process",
           "To protect our clients",
-          "To maintain the security of our services, and to protect the Firm's rights or property",
+          "To maintain the security of our services; and to protect the Firm's rights or property",
         ],
       },
-      { h2: "Non-affiliated third parties" },
+      { h3: "Our affiliates and partners" },
       {
-        p: "We do not sell, license, lease or otherwise disclose your personal information to any third party for any reason, except as described in this policy. We reserve the right to disclose your personal information to third parties when required to do so by law, to regulatory, law enforcement or other government authorities. Use of shared information is strictly limited to the performance of the task we request and for no other purpose. All third parties with which we share personal information are required to protect it in a manner similar to the way we protect it.",
+        p: "We may share information with affiliates if the information is required to provide the product or service you have requested, or to provide you with the opportunity to participate in the products or services our affiliates offer. We may also forge partnerships and alliances, which may include joint marketing agreements, with other companies who offer high-quality products and services that might be of value to our Customers.",
       },
-      { h2: "Access to personal data" },
+      {
+        p: "To ensure that these products and services meet your needs and are delivered in a manner that is useful and relevant, we may share some information with partners, affiliates, and alliances. This allows them to better understand the offers that are most relevant and useful to yourself. The use of your personal information is limited to the purposes identified in our relationship with the partner or affiliate.",
+      },
+      { h3: "Non-affiliated third parties" },
+      {
+        p: "We do not sell, license, lease or otherwise disclose your personal information to any third party for any reason, except as described below.",
+      },
+      {
+        p: "We reserve the right to disclose your personal information to third parties when required to do so by law to regulatory, law enforcement or other government authorities. We may also disclose your information as necessary to credit reporting or collection agencies. We may also disclose your information to non-affiliated third parties if it is necessary to protect the Company's rights or property.",
+      },
+      {
+        p: "To help us improve our services to you, we may engage another business to help us to carry out certain internal functions such as account processing, fulfillment, client service, client satisfaction surveys or other data collection activities relevant to our business. We may also provide a party with Customer information from our database to help us to analyse and identify Customer needs and notify Customers of product and service offerings.",
+      },
+      {
+        p: "Use of the shared information is strictly limited to the performance of the task we request and for no other purpose. All third parties with which we share personal information are required to protect personal information in a manner similar to the way we protect personal information. We use a variety of legal mechanisms, including contracts, to help insure your rights and protections.",
+      },
+      { h2: "Restriction of responsibility" },
+      {
+        p: "If at any time you choose to purchase a product or service offered by another company, any personal information you share with that company will no longer be controlled under our Privacy Policy. We are not responsible for the privacy policies or the content of sites we link to and have no control of the use or protection of information provided by you or collected by those sites.",
+      },
+      {
+        p: "Whenever you elect to link to a co-branded Web site or to a linked Web site, you may be asked to provide registration or other information. Please note that the information you are providing is going to a third party, and you should familiarise yourself with the privacy policy provided by that third party.",
+      },
+      { h2: "Access to Personal Data" },
       { p: "All individuals who are the subject of personal data held by us are entitled to:" },
       {
         ul: [
@@ -612,117 +208,52 @@ export const LEGAL_DOCS = {
           "Ask how to gain access to it",
           "Be informed how to keep it up to date",
           "Have inaccurate personal data corrected or removed",
-          "Receive the personal data concerning them which they have previously provided",
-          "Prevent us from processing information, or request that it is stopped, if such processing is likely to cause substantial, unwarranted damage or distress",
-          "Require that no decision which significantly affects them is solely based on an automated process",
-          "Be informed that we are complying with the Mauritius Data Protection Act 2017",
+          "To receive the personal data concerning them, which they have previously provided",
+          "Prevent us from processing information or request that it is stopped if the processing of such data is likely to cause substantial, unwarranted damage or distress to the individual or others",
+          "Require us to ensure that no decision which significantly affects an individual is solely based on an automated process for the purposes of evaluating matters relating to them, such as conduct or performance",
         ],
       },
       {
-        p: "If you cannot access certain information and personal data collected by the Firm, you can always contact us at support@f1globex.com. We will respond to requests to access or delete your personal data within 30 days.",
+        p: "If you cannot access certain information and personal data collected by the Firm, you can always contact the Company at admin@fastonemarkets.com. We will respond to requests to access or delete your personal data within 30 days.",
       },
-      { h2: "Security of personal data" },
+      { h2: "Security of Personal Data" },
       {
-        p: "We maintain strict security standards and procedures with a view to preventing unauthorised access to your data by anyone, including our staff. We use leading technologies such as (but not limited to) data encryption, firewalls and server authentication to protect the security of your data. The Firm's staff and third parties contracted to provide support services are required to observe our privacy standards and to allow us to audit them for compliance.",
+        p: "We maintain strict security standards and procedures with a view to preventing unauthorised access to your data by anyone, including our staff. We use leading technologies such as (but not limited to) data encryption, firewalls and server authentication to protect the security of your data. The hardware protection includes Cisco security products. The software protection tools include strict control mechanisms as follows: SSL 3, TLS 1.2 with keys equal or larger than 2048-bit. The Firm's staff and other third parties, whenever contracted to provide support services, are required to observe our privacy standards and to allow us to audit them for compliance.",
       },
-      { h2: "Breach of personal data" },
+      { h2: "Where Personal Data is stored and processed" },
       {
-        p: "In the case of a personal data breach, the company shall, without undue delay and where feasible not later than 72 hours after having become aware of it, notify the personal data breach to the FSC (Financial Services Commission) in Mauritius, unless the personal data breach is unlikely to result in a risk to the rights and freedoms of natural persons.",
+        p: "Personal data collected by the Company may be stored and processed in your region or in any other country where the Company or its affiliates, subsidiaries or service providers maintain facilities.",
       },
-      { h2: "Where personal data is stored and processed" },
       {
-        p: "Personal data collected by the company may be stored and processed in your region or in any other country where the company or its affiliates, subsidiaries or service providers maintain facilities. Storage locations are chosen to operate efficiently, improve performance and create redundancies to protect the data. We take steps to ensure that the data we collect is processed according to the provisions of this policy and the requirements of applicable law wherever the data is located.",
+        p: "The storage location(s) are chosen to operate efficiently, to improve performance, and to create redundancies to protect the data in the event of an outage or other problem. We take steps to ensure that the data we collect under this privacy statement is processed according to the provisions of this statement and the requirements of applicable law wherever the data is located.",
       },
-      { h2: "Retention of personal data" },
+      { h2: "Retention of Personal Data" },
       {
-        p: "The company retains personal data for as long as necessary to provide the services, or for other essential purposes such as complying with our legal obligations, resolving disputes and enforcing our agreements. Criteria used to determine retention periods include: the period of data processing needed to provide the services; the data subject's consent to a longer retention period; and legal, contractual or similar obligations to retain the data.",
+        p: "The Company retains personal data for as long as necessary to provide the services, or for other essential purposes such as complying with our legal obligations, including as an authorised financial services provider, resolving disputes, and enforcing our agreements. Because these needs can vary for different data types in the context of various products, actual retention periods may vary significantly. The criteria used to determine the retention periods include, for example:",
       },
-      { h2: "Changes to this policy" },
+      { h3: "The period of data processing needed to provide the services" },
       {
-        p: "From time to time, we may update this policy. In the event we materially change it, the revised policy will promptly be posted to the websites and we will post a notice informing you of such changes. You agree to accept posting of a revised policy electronically on the website as actual notice to you.",
+        p: "This includes such things as maintaining and improving the performance of those services, keeping our systems secure, and maintaining appropriate business and financial records. This is the general rule that establishes the baseline for most data retention periods.",
+      },
+      { h3: "The data subject's consent for a longer retention period" },
+      { p: "If so, we will retain data in accordance with the consent." },
+      { h3: "The Firm is subject to a legal, contractual, or similar obligation to retain the data" },
+      {
+        p: "Mandatory data retention laws can be applied in the applicable jurisdiction, government orders to preserve data relevant to an investigation, or data that must be retained for the purposes of litigation.",
+      },
+      { h2: "Changes to this Privacy Policy" },
+      {
+        p: "From time to time, we may update this Privacy Policy. In the event we materially change this Privacy Policy, the revised Privacy Policy will promptly be posted to the websites and we will post a notice on our websites informing you of such changes.",
+      },
+      {
+        p: "You agree to accept posting of a revised Privacy Policy electronically on the Website as actual notice to you. Any dispute over our Privacy Policy is subject to this notice and our Customer Agreement.",
+      },
+      {
+        p: "We encourage you to periodically check and review this policy so that you will always know what information we collect, how we use it, and to whom we disclose it. If you have any questions that this statement does not address, please contact us via admin@fastonemarkets.com.",
       },
       { h2: "Contact" },
       {
-        p: "If you have a privacy concern, complaint or a question for the Data Protection Officer, please contact us via support@f1globex.com. We will respond to questions or concerns within 30 days.",
-      },
-    ],
-  },
-
-  "kyc-aml": {
-    entity: "mauritius",
-    name: "KYC / AML Policies",
-    summary:
-      "FastOne Global Financial Markets Ltd's policies against money laundering (AML) and anti-terrorist financing (CTF).",
-    body: [
-      {
-        p: "FastOne Global Financial Markets Ltd is committed to the highest standards of compliance against money laundering (AML) and anti-terrorist financing (CTF). The objective of the company's policy against money laundering and terrorism financing is to actively prevent the risks of these matters. To help the government combat the financing of terrorism and money laundering activities, the law requires all financial institutions to obtain, verify, and record information that identifies each person who opens an account. We have an obligation to report suspicious client activity relevant to money laundering.",
-      },
-      {
-        p: "Money laundering: the process of converting funds received from illegal activities (such as fraud, corruption, terrorism, etc.) into other funds or investments that appear legitimate to hide or distort the actual source of funds.",
-      },
-      { h2: "The three stages of money laundering" },
-      {
-        ul: [
-          "Placement — funds are turned into financial instruments, such as checks, bank accounts and money transfers, or used to buy high-value goods that can be resold. They can also be physically deposited in banks and non-bank institutions. To avoid suspicion, multiple smaller deposits may be made instead of depositing the entire sum at once — this form of placement is called smurfing.",
-          "Layering — funds are transferred or moved to other accounts and other financial instruments to disguise the origin of the funds and interrupt traceability. Moving funds and changing their form makes it difficult to track laundered money.",
-          "Integration — funds are re-circulated as legitimate to purchase goods and services.",
-        ],
-      },
-      {
-        p: "FastOne Global Financial Markets Ltd adheres to the principles of anti-money laundering and actively prevents any action that facilitates the legalization of illegally obtained funds. To prevent money laundering, FastOne Global Financial Markets Ltd does not accept or pay cash under any circumstances. The company reserves the right to suspend the operations of any client that may be considered illegal or related to money laundering.",
-      },
-      { h2: "Company procedures" },
-      {
-        p: "FastOne Global Financial Markets Ltd will ensure that it is dealing with a real person or legal entity, and performs all necessary measures in accordance with applicable laws and regulations issued by monetary authorities. The AML policy is fulfilled by the following means:",
-      },
-      {
-        ul: [
-          "Know your client policy and due diligence",
-          "Monitoring of customer activity",
-          "Record keeping",
-        ],
-      },
-      {
-        p: "Know Your Customer — each company customer must complete a verification procedure. Before FastOne Global Financial Markets Ltd initiates any cooperation with a client, the company ensures that satisfactory evidence is presented, or other measures are taken, to produce satisfactory proof of the identity of any client or counterparty. The company also applies increased scrutiny to clients who are residents of countries identified by credible sources as having inadequate AML standards or presenting a high risk of crime and corruption, and to beneficial owners whose funds are sourced from such countries.",
-      },
-      { h2: "Individual clients" },
-      {
-        p: "During the registration process, each client provides personal information: full name, birth date, country of origin, and full residential address. The following documents are required to verify personal information (for documents written in non-Latin characters, a notarized English translation is required to avoid delays):",
-      },
-      {
-        ul: [
-          "Valid passport (showing the first page where the photo and signature are clearly visible);",
-          "Driving license with photograph;",
-          "National identity card (showing the front and back);",
-          "Documents proving current permanent address (such as utility bills or bank statements) containing the customer's full name and place of residence, not older than 3 months from the filing date.",
-        ],
-      },
-      { h2: "Corporate clients" },
-      {
-        p: "Where the applicant company is listed on a recognized or approved stock exchange, or where there is independent evidence that the applicant is a wholly owned subsidiary or a subsidiary under the control of such a company, no further steps to verify identity will normally be taken. Where the company is unlisted and none of the principal directors or shareholders already have an account with FastOne Global Financial Markets Ltd, the following documentation must be provided:",
-      },
-      {
-        ul: [
-          "Certificate of incorporation or national equivalent;",
-          "Memorandum and Articles of Association and statutory declaration or national equivalent;",
-          "Certificate of good standing or other proof of the company's registered address;",
-          "Resolution of the board of directors to open an account and grant authority to those who will operate it;",
-          "Copies of powers of attorney or other authorities granted by the directors in relation to the company;",
-          "Proof of identity of directors where they will deal with FastOne Global Financial Markets Ltd on behalf of the client;",
-          "Proof of identity of the beneficial owner(s) and/or persons under whose instructions the account signatories are empowered to act.",
-        ],
-      },
-      { h2: "Tracking customer activity" },
-      {
-        p: "In addition to collecting customer information, FastOne Global Financial Markets Ltd continues to monitor the activity of each customer to identify and prevent suspicious transactions — transactions inconsistent with the customer's legitimate business or known transaction history. FastOne Global Financial Markets Ltd has implemented a transaction monitoring system (both automatic and, where necessary, manual) to prevent criminals from using the company's services.",
-      },
-      { h2: "Record keeping" },
-      {
-        p: "Records must be kept of all transaction data and data obtained for identification purposes, as well as all documents related to money laundering matters (e.g. suspicious activity reports, AML account monitoring documentation). Those records are kept for a minimum of 7 years after the account is closed.",
-      },
-      { h2: "Measures taken" },
-      {
-        p: "In cases of an attempt to execute transactions that FastOne Global Financial Markets Ltd suspects are related to money laundering or other criminal activity, it will proceed in accordance with applicable law and report the suspicious activity to the regulatory authority. FastOne Global Financial Markets Ltd reserves the right to suspend the operation of any client which may be considered illegal or related to money laundering, and has full discretion to temporarily block a suspicious customer's account or terminate an existing customer relationship. For more information, contact us at support@f1globex.com.",
+        p: "If you have a privacy concern, complaint or a question for the Data Protection Officer, please contact us via admin@fastonemarkets.com. We will respond to questions or concerns within 30 days.",
       },
     ],
   },

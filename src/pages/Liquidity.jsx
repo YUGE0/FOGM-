@@ -3,113 +3,72 @@ import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
 
 const pillars = [
-  {
-    title: "Aggregated Liquidity",
-    text: "Our partner brokers pool liquidity from top tier-1 banks and institutional venues into a single deep order book.",
-  },
-  {
-    title: "Transparent Pass-Through",
-    text: "Raw, competitive pricing is passed directly through to client trading platforms without intervention.",
-  },
-  {
-    title: "Institutional Market Depth",
-    text: "Experience high fill rates, tight spreads, and low-latency order routing across all major asset classes.",
-  },
-  {
-    title: "Low-latency infrastructure",
-    text: "Co-located matching and direct connectivity keep round-trip execution under 0.1 seconds, measured on our own order flow.",
-  },
-  {
-    title: "Segregated client funds",
-    text: "Client money is held in segregated accounts with reputable banking partners, separate from the firm's own capital at all times.",
-  },
-  {
-    title: "24/5 liquidity coverage",
-    text: "Pricing runs continuously from the Sydney open to the New York close, with dealing support on hand through every session.",
-  },
+  { title: "Aggregated liquidity", text: "Tier-1 banks and institutional venues, pooled into one deep order book." },
+  { title: "Transparent pass-through", text: "Raw pricing passed straight to your platform, without intervention." },
+  { title: "Institutional market depth", text: "High fill rates, tight spreads and low-latency routing across all major asset classes." },
+  { title: "Low-latency infrastructure", text: "Co-located matching keeps round-trip execution under 0.1 seconds, measured on our own order flow." },
+  { title: "Segregated client funds", text: "Client money is held in segregated accounts with reputable banking partners, separate from the firm's own capital at all times." },
+  { title: "24/5 liquidity coverage", text: "Continuous pricing from the Sydney open to the New York close, with dealing support in every session." },
 ];
 
 const services = [
-  {
-    title: "Brokers & white labels",
-    text: "Full-stack liquidity and bridge connectivity for brokers who want institutional pricing without building the plumbing themselves.",
-  },
-  {
-    title: "Prop firms & funds",
-    text: "Multi-asset execution with the depth and reporting that funded-trader programmes and systematic strategies depend on.",
-  },
-  {
-    title: "Professional traders",
-    text: "Raw spreads, transparent commissions and API access for high-frequency and algorithmic order flow.",
-  },
+  { title: "Brokers & white labels", text: "Liquidity and bridge connectivity for brokers who want institutional pricing without building it themselves." },
+  { title: "Prop firms & funds", text: "Multi-asset execution with the depth and reporting that funded-trader programmes and systematic strategies need." },
+  { title: "Professional traders", text: "Raw spreads, transparent commissions and API access for high-frequency and algorithmic order flow.", navy: true },
 ];
 
 const coverage = [
-  ["Currencies", "Majors, minors and crosses"],
-  ["Metals", "Gold, silver and industrial metals"],
-  ["Energy", "Crude, Brent and natural gas"],
-  ["Indices", "Global cash and futures indices"],
-  ["Futures", "Exchange-listed contracts across asset groups"],
+  ["01", "Currencies", "Majors, minors and crosses"],
+  ["02", "Metals", "Gold, silver and industrial metals"],
+  ["03", "Energy", "Crude, Brent and natural gas"],
+  ["04", "Indices", "Global cash and futures indices"],
+  ["05", "Futures", "Exchange-listed contracts across asset groups"],
+  ["06", "Crypto", "Bitcoin, Ethereum and other major coins"],
 ];
 
 const connectivity = [
-  "FIX 4.4 API for direct order routing and market data",
-  "MT4 and MT5 bridge connectivity with configurable mark-up",
-  "Aggregated depth of market with full order-book visibility",
-  "Real-time position, exposure and settlement reporting",
+  ["FIX 4.4 API", "Direct order routing and market data."],
+  ["MT4 and MT5 bridge", "Connectivity with configurable mark-up."],
+  ["Aggregated depth of market", "Full order-book visibility."],
+  ["Real-time reporting", "Position, exposure and settlement reporting."],
 ];
 
 export default function Liquidity() {
   return (
     <>
       <PageHero
-        crumbs={[{ name: "Liquidity" }]}
-        title="Institutional Liquidity & Direct Pricing"
-        description="Through our network of regulated partner broker, clients gain direct access to bank-grade execution."
-        watermark="Liquidity"
+        crumbs={[{ name: "Company", href: "/company/about" }, { name: "Liquidity" }]}
+        title="Institutional liquidity & direct pricing."
+        description="Direct access to bank-grade execution through our liquidity partners."
       >
-        <Link to="/contact" className="btn btn--primary">
-          Interested in learning more?
+        <Link to="/contact" className="btn btn--primary btn-lg" data-fx>
+          Contact the desk
+        </Link>
+        <Link to="/trading/pricing" className="btn btn--ghost btn-lg" data-fx>
+          Pricing &amp; Execution
         </Link>
       </PageHero>
 
-      <section className="section">
-        <div className="container">
-          <div className="stats">
-            <div className="stat">
-              <h3>0.0<span className="unit"> pips</span></h3>
-              <p>Raw spreads from</p>
-            </div>
-            <div className="stat">
-              <h3>&lt;0.1<span className="unit">s</span></h3>
-              <p>Average execution speed</p>
-            </div>
-            <div className="stat">
-              <h3>75<span className="unit">+</span></h3>
-              <p>Instruments across 5 asset classes</p>
-            </div>
-            <div className="stat">
-              <h3>24/5</h3>
-              <p>Continuous pricing</p>
-            </div>
+      <section className="sec bg-b" style={{ paddingTop: 64, paddingBottom: 64 }}>
+        <div className="wrap">
+          <div className="grid g4 mt40">
+            <div className="vcard stat"><div className="v">0.0 pips</div><div className="k">Raw spreads from</div></div>
+            <div className="vcard stat"><div className="v">&lt;0.1s</div><div className="k">Average execution speed</div></div>
+            <div className="vcard stat"><div className="v">75+</div><div className="k">Instruments across 5 asset classes</div></div>
+            <div className="vcard stat"><div className="v">24/5</div><div className="k">Continuous pricing</div></div>
           </div>
         </div>
       </section>
 
-      <section className="section section--soft">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">What bank-grade means</span>
-            <h2>The standards institutions expect</h2>
-            <p>
-              Liquidity is only as good as the infrastructure carrying it. Ours is built to the
-              standard our institutional counterparties work to every day.
-            </p>
-          </div>
-          <div className="feature-grid">
+      <section className="sec bg-a">
+        <div className="wrap">
+          <div className="eyebrow">What bank-grade means</div>
+          <h2 className="h2">The standards institutions expect.</h2>
+          <p className="lead">Liquidity is only as good as the infrastructure behind it. Ours is built to institutional standards.</p>
+          <div className="grid g3 mt40">
             {pillars.map((p) => (
-              <div className="feature-card" key={p.title}>
-                <h3>{p.title}</h3>
+              <div className="vcard" key={p.title}>
+                <div className="h3">{p.title}</div>
                 <p>{p.text}</p>
               </div>
             ))}
@@ -117,59 +76,48 @@ export default function Liquidity() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Connectivity</span>
-            <h2>Plug in the way that suits you</h2>
-            <p>
-              Whether you route through a bridge, a FIX session or MetaTrader, the same book sits
-              behind it — with the reporting you need to prove it.
-            </p>
+      <section className="sec bg-b">
+        <div className="wrap grid g2" style={{ alignItems: "start" }}>
+          <div>
+            <div className="eyebrow">Connectivity</div>
+            <h2 className="h2">Plug in the way that suits you.</h2>
+            <p className="lead">Bridge, FIX or MetaTrader: the same book sits behind each, with the reporting to prove it.</p>
           </div>
-          <div className="feature-grid">
-            {connectivity.map((c) => (
-              <div className="feature-card" key={c}>
-                <p>{c}</p>
-              </div>
-            ))}
-          </div>
-          <Link to="/trading/pricing" className="btn btn--ghost">
-            See pricing &amp; execution
-          </Link>
-        </div>
-      </section>
-
-      <section className="section section--soft">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Coverage</span>
-            <h2>One book, five asset classes</h2>
-          </div>
-          <div className="article-rows">
-            {coverage.map(([name, detail], i) => (
-              <div className="article-row" key={name}>
-                <span className="article-row__idx">{String(i + 1).padStart(2, "0")}</span>
-                <span className="article-row__body">
-                  <h3>{name}</h3>
-                  <p>{detail}</p>
-                </span>
+          <div className="vcard" style={{ padding: "12px 32px", borderRadius: 32 }}>
+            {connectivity.map(([title, text]) => (
+              <div className="tick" key={title}>
+                <span className="ic">✓</span>
+                <div><b>{title}</b><span>{text}</span></div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Who we serve</span>
-            <h2>Built for flow that cannot wait</h2>
+      <section className="sec bg-a">
+        <div className="wrap">
+          <div className="eyebrow">Coverage</div>
+          <h2 className="h2">One book, multiple asset classes.</h2>
+          <div className="grid g4 mt40">
+            {coverage.map(([num, name, detail]) => (
+              <div className="vcard" key={name}>
+                <div className="mono muted" style={{ fontSize: 13, marginBottom: 14 }}>{num}</div>
+                <div className="h3">{name}</div>
+                <p>{detail}</p>
+              </div>
+            ))}
           </div>
-          <div className="feature-grid">
+        </div>
+      </section>
+
+      <section className="sec bg-b">
+        <div className="wrap">
+          <div className="eyebrow">Who we serve</div>
+          <h2 className="h2">Built for flow that cannot wait.</h2>
+          <div className="grid g3 mt40">
             {services.map((s) => (
-              <div className="feature-card" key={s.title}>
-                <h3>{s.title}</h3>
+              <div className={`vcard${s.navy ? " navy" : ""}`} key={s.title}>
+                <div className="h3">{s.title}</div>
                 <p>{s.text}</p>
               </div>
             ))}
@@ -178,11 +126,12 @@ export default function Liquidity() {
       </section>
 
       <CtaBand
-        kicker="Liquidity desk"
         title="Let's talk about your flow."
-        text="Tell us what you trade and how you route it, and we will map the right liquidity setup around it."
+        text="Tell us what you trade and how you route it. We’ll build the setup around it."
         buttonText="Contact the desk"
         buttonHref="/contact"
+        secondaryText="Pricing & Execution"
+        secondaryHref="/trading/pricing"
       />
     </>
   );

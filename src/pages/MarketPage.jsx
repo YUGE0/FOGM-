@@ -11,66 +11,81 @@ export default function MarketPage() {
 
   return (
     <>
-      <PageHero crumbs={[{ name: "Markets" }, { name: data.name }]} title={data.title} description={data.intro}>
-        <a href={REGISTER_URL} className="btn btn--primary">
+      <PageHero
+        crumbs={[{ name: "Markets", href: "/#markets" }, { name: data.name }]}
+        title={data.title}
+        description={data.intro}
+        image={data.image}
+        imageFilter={data.imageFilter}
+      >
+        <a href={REGISTER_URL} className="btn btn--primary btn-lg" target="_blank" rel="noopener noreferrer" data-fx>
           Start Trading {data.name}
         </a>
+        <Link to="/trading/accounts" className="btn btn--ghost btn-lg" data-fx>
+          Compare accounts
+        </Link>
       </PageHero>
 
-      <section className="section">
-        <div className="container split">
+      <section className="sec bg-b">
+        <div className="wrap grid g2" style={{ alignItems: "start" }}>
           <div>
-            <h2>{data.whyTitle}</h2>
-            <ul className="checklist">
-              {data.benefits.map((b, i) => (
-                <li key={i}>
-                  <span>
-                    <strong>{b.strong}</strong> {b.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <div className="inst-grid">
+            <div className="eyebrow">Why Fastone</div>
+            <h2 className="h2">{data.whyTitle}</h2>
+            <div className="chips mt24">
               {data.instruments.map((inst) => (
-                <div className="inst-chip" key={inst}>
-                  {inst}
-                </div>
+                <span className="chip" key={inst}>{inst}</span>
               ))}
             </div>
+          </div>
+          <div className="vcard" style={{ padding: "12px 32px", borderRadius: 32 }}>
+            {data.benefits.map((b) => (
+              <div className="tick" key={b.strong}>
+                <span className="ic">✓</span>
+                <div>
+                  <b>{b.strong}</b>
+                  <span>{b.text}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section section--dark">
-        <div className="container">
-          <div className="section-head">
-            <div className="eyebrow">Platforms</div>
-            <h2>Trade {data.name} on MT4 and MT5</h2>
-            <p>Available on desktop, web and mobile — wherever your trading takes you.</p>
-          </div>
-          <div className="platform-grid">
-            <Link to="/platforms/metatrader-4" className="platform-card">
-              <img src="/images/mt4.svg" alt="" />
-              <h3>MetaTrader 4</h3>
-              <p>The world's most popular trading platform.</p>
-              <span className="link">Explore MT4 →</span>
+      <section className="sec bg-a">
+        <div className="wrap">
+          <div className="eyebrow">Platforms</div>
+          <h2 className="h2">Trade {data.name.toLowerCase()} on MT4 and MT5.</h2>
+          <p className="lead">On desktop, web and mobile.</p>
+          <div className="grid g2 mt40" style={{ gap: 16 }}>
+            <Link to="/platforms/metatrader-4" className="vcard">
+              <div>
+                <div className="h3">MetaTrader 4</div>
+                <p>The world's most popular trading platform.</p>
+              </div>
+              <span className="go">Explore MT4 →</span>
             </Link>
-            <Link to="/platforms/metatrader-5" className="platform-card">
-              <img src="/images/mt5.svg" alt="" />
-              <h3>MetaTrader 5</h3>
-              <p>A step up in trading function.</p>
-              <span className="link">Explore MT5 →</span>
+            <Link to="/platforms/metatrader-5" className="vcard">
+              <div>
+                <div className="h3">MetaTrader 5</div>
+                <p>More timeframes and more order types.</p>
+              </div>
+              <span className="go">Explore MT5 →</span>
             </Link>
           </div>
+          {data.noteHref && (
+            <p style={{ marginTop: 24, color: "#A3B3D1" }}>
+              New to crypto? Read the <Link to={data.noteHref}>cryptocurrency guide in Trading 101</Link>.
+            </p>
+          )}
         </div>
       </section>
 
       <CtaBand
-        kicker={data.name}
         title={`Ready to trade ${data.name.toLowerCase()}?`}
-        text="Open an account in minutes and access global markets with FOGM."
+        text="Open an account in minutes."
+        buttonText="Open Account"
+        secondaryText="Contact Us"
+        secondaryHref="/contact"
       />
     </>
   );

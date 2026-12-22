@@ -1,19 +1,21 @@
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
+import { REGISTER_URL } from "../data/site";
 
 const pillars = [
   {
-    title: "Our Strategy",
-    text: "FastOne Global Markets LLC drives sustainable growth by delivering high-touch client support, compliant introducing workflows, and tailored commercial solutions for regional and international partners. We focus our resources on customer satisfaction, operational excellence, and long-term collaboration across our global network.",
+    title: "Our strategy",
+    text: "We grow through hands-on client support, compliant workflows and commercial terms tailored to each partner.",
   },
   {
-    title: "Our Vision",
-    text: "To be the financial services provider and introducing desk of choice: a recognized market leader celebrated for a customer-centric ideology, seamless platform access, regulatory compliance, and continuous operational innovation.",
+    title: "Our vision",
+    text: "To be the provider of choice, known for putting clients first, easy platform access, compliance and steady innovation.",
   },
   {
-    title: "Our Values",
-    text: "We are committed to providing a transparent, authentic, and reliable trading ecosystem. Our core values center on integrity, operational innovation, teamwork, and total transparency across our client and partner relationships.",
+    title: "Our values",
+    text: "Integrity, innovation, teamwork and full transparency with every client and partner.",
+    navy: true,
   },
 ];
 
@@ -21,59 +23,71 @@ export default function About() {
   return (
     <>
       <PageHero
-        crumbs={[{ name: "Company" }, { name: "About FOGM" }]}
-        title="About FastOne Global Markets LLC"
-        description="FastOne Global Markets LLC is a recently established financial intermediary regulated by the Capital Market Authority (CMA) as an introducing entity. While our UAE entity represents the newest milestone in our expansion, we operate as part of an established global financial group whose journey began in 2013."
-      />
+        crumbs={[{ name: "Company", href: "/company/about" }, { name: "About Fastone" }]}
+        title="About Fastone Markets."
+        description="An International Business Company, part of a global financial group."
+      >
+        <a href={REGISTER_URL} className="btn btn--primary btn-lg" target="_blank" rel="noopener noreferrer" data-fx>
+          Open an Account
+        </a>
+        <Link to="/partners" className="btn btn--ghost btn-lg" data-fx>
+          Become a Partner
+        </Link>
+      </PageHero>
 
-      <section className="section">
-        <div className="container split">
-          <div className="split__img">
-            <img src="/images/regulations.jpg" alt="FOGM offices" />
-          </div>
+      <section className="sec bg-b">
+        <div className="wrap grid g2" style={{ alignItems: "start" }}>
           <div>
-            <h2>Our Group Heritage & Legacy</h2>
+            <div className="eyebrow">Our heritage</div>
+            <h2 className="h2">International experience across three regions.</h2>
+          </div>
+          <div className="prose">
+            <p>Active across Europe, MENA and Southeast Asia. We offer transparent, low-latency trading and introducing broker solutions.</p>
             <p>
-              Building on over a decade of international experience, our group has maintained a
-              continuous global presence since 2013 across key financial hubs in Europe, the MENA
-              region, and Southeast Asia. We deliver transparent, low-latency online trading and
-              introducing broker solutions built on long-term relationships, regulatory integrity,
-              and institutional execution.
+              Today the group covers global multi-asset markets from a single account: currencies,
+              precious metals, energy, indices, futures and crypto, all on MetaTrader 4 and MetaTrader 5.
             </p>
             <p>
-              Our group’s roots run deep in regional derivatives markets, originating in the Dubai
-              Gold & Commodities Exchange environment over two decades ago. In 2013, the group
-              expanded into global multi-asset derivative markets, establishing international
-              regulated operations to provide retail and institutional clients with flexible access
-              to currencies, precious metals, energy, global indices, and futures.
-            </p>
-            <p>
-              Our senior executive team brings over 25 years of combined industry expertise across
-              front-to-back brokerage operations, risk management, and regulatory compliance. We
-              leverage this deep experience to foster strong, transparent relationships with
-              Introducing Brokers (IBs), Master IBs, and institutional referral partners worldwide.
+              Our senior team brings over 25 years of combined experience in brokerage operations, risk
+              and compliance, and works closely with Introducing Brokers and institutional partners
+              worldwide.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="section section--soft">
-        <div className="container">
-          <div className="feature-grid">
+      <section className="sec bg-a">
+        <div className="wrap">
+          <div className="eyebrow">What drives us</div>
+          <h2 className="h2">Strategy, vision and values.</h2>
+          <div className="grid g3 mt40">
             {pillars.map((p) => (
-              <div className="feature-card" key={p.title}>
-                <h3>{p.title}</h3>
+              <div className={`vcard${p.navy ? " navy" : ""}`} key={p.title}>
+                <div className="h3">{p.title}</div>
                 <p>{p.text}</p>
               </div>
             ))}
+          </div>
+          <div className="vcard glass mt40" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+            <div>
+              <div className="eyebrow" style={{ fontSize: 12 }}>Legal &amp; corporate information</div>
+              <p style={{ marginTop: 8, maxWidth: 720 }}>
+                This website is owned and operated by Fastone Markets Limited, an International Business
+                Company. Its registration number and registered office are shown in the footer of every page.
+              </p>
+            </div>
+            <Link to="/legal" className="btn btn--ghost btn-sm" data-fx>
+              Legal &amp; Documents
+            </Link>
           </div>
         </div>
       </section>
 
       <CtaBand
-        title="Get started with FOGM"
+        title="Get started with Fastone"
         text="Open an account or become a partner today."
-        buttonText="Open an Account"
+        secondaryText="Become a Partner"
+        secondaryHref="/partners"
       />
     </>
   );

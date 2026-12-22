@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import AccountCards from "../components/AccountCards";
+import CandleField from "../components/CandleField";
 import CtaBand from "../components/CtaBand";
-import DotField from "../components/DotField";
 import Roll from "../components/Roll";
+import Seg from "../components/Seg";
 import TickerTape from "../components/TickerTape";
 import { REGISTER_URL } from "../data/site";
 
@@ -25,9 +26,10 @@ const SLIDES = [
   {
     k: "03 — ENERGY",
     title: "Crude oil and natural gas in one account.",
-    text: "Brent, WTI and natural gas — markets moved by supply, geopolitics and the pace of the global economy.",
+    text: "Brent, WTI and natural gas. Markets moved by supply and geopolitics.",
     img: "/images/hero-3.jpg",
-    alt: "Rows of stacked oil barrels on a harbour pier at dusk",
+    alt: "Rows of stacked oil barrels on a harbour pier at dusk, with an offshore rig in the distance",
+    filter: "saturate(.75) contrast(1.06) brightness(1.02)",
   },
   {
     k: "04 — INDICES & FUTURES",
@@ -56,12 +58,20 @@ const SYM = {
   DX: { n: "US Dollar Index", desc: "Dollar vs a basket of 6", p: 99.12, d: 3, spr: 0.02, cs: 1000, mu: 0.01, ml: "$0.01 move" },
 };
 
+const XSYM = {
+  BTCUSD: { n: "BTC/USD", desc: "Bitcoin vs US Dollar" },
+  ETHUSD: { n: "ETH/USD", desc: "Ethereum vs US Dollar" },
+  LTCUSD: { n: "LTC/USD", desc: "Litecoin vs US Dollar" },
+};
+const symOf = (k) => SYM[k] || XSYM[k];
+
 const CLASSES = [
-  { label: "Currencies", hours: "24/5", syms: ["EURUSD", "GBPUSD", "USDJPY"], href: "/markets/currencies", blurb: "The world’s most liquid market. Trade major and cross currency pairs around the clock, five days a week." },
-  { label: "Metals", hours: "Near 24/5", syms: ["XAUUSD", "XAGUSD"], href: "/markets/metals", blurb: "Gold and silver priced against the US dollar, a traditional hedge in uncertain markets. Gold spreads from 30 cents on Standard." },
-  { label: "Energy", hours: "Near 24/5", syms: ["USOIL", "UKOIL", "NATGAS"], href: "/markets/energy", blurb: "Crude oil and natural gas — markets driven by supply, geopolitics and the pace of the global economy." },
-  { label: "Indices", hours: "Exchange-linked", syms: ["US500", "NAS100", "US30", "GER40"], href: "/markets/indices", blurb: "Take a view on a whole stock market in one position, from the US benchmarks to Germany’s DAX." },
-  { label: "Futures", hours: "Exchange-linked", syms: ["GC", "CL", "DX"], href: "/markets/futures", blurb: "Contracts that track exchange-traded futures on gold, crude oil and the US dollar." },
+  { label: "Currencies", hours: "24/5", syms: ["EURUSD", "GBPUSD", "USDJPY"], href: "/markets/currencies", blurb: "The world’s most liquid market, open 24 hours a day, five days a week." },
+  { label: "Metals", hours: "Near 24/5", syms: ["XAUUSD", "XAGUSD"], href: "/markets/metals", blurb: "Gold and silver against the US dollar. Gold spreads from 30 cents on Standard." },
+  { label: "Energy", hours: "Near 24/5", syms: ["USOIL", "UKOIL", "NATGAS"], href: "/markets/energy", blurb: "Crude oil and natural gas, moved by supply and geopolitics." },
+  { label: "Indices", hours: "Exchange-linked", syms: ["US500", "NAS100", "US30", "GER40"], href: "/markets/indices", blurb: "A whole stock market in one position, from the US benchmarks to Germany’s DAX." },
+  { label: "Futures", hours: "Exchange-linked", syms: ["GC", "CL", "DX"], href: "/markets/futures", blurb: "Futures on gold, crude oil and the US dollar." },
+  { label: "Crypto", hours: "24/7", syms: ["BTCUSD", "ETHUSD", "LTCUSD"], href: "/markets/crypto", blurb: "Bitcoin, Ethereum and other major coins as CFDs, so you can trade the price without holding a wallet." },
 ];
 
 const LEV = { std: [50, 100, 200, 500], raw: [50, 100, 200], zero: [50, 100, 200] };
@@ -71,7 +81,7 @@ const PLATFORMS = {
   mt4: {
     name: "MetaTrader 4",
     href: "/platforms/metatrader-4",
-    text: "The most widely used retail trading platform. Fast, lightweight and built for automated trading with Expert Advisors.",
+    text: "Fast, lightweight and built for automated trading.",
     stats: [["9", "Timeframes"], ["30", "Built-in indicators"], ["23", "Analytical objects"]],
     ticks: [
       ["Expert Advisors", "Automate strategies written in MQL4, or use thousands from the community."],
@@ -83,7 +93,7 @@ const PLATFORMS = {
   mt5: {
     name: "MetaTrader 5",
     href: "/platforms/metatrader-5",
-    text: "The next generation of MetaTrader, with more timeframes, more analysis tools and a built-in economic calendar.",
+    text: "More timeframes, more tools and a built-in economic calendar.",
     stats: [["21", "Timeframes"], ["38", "Built-in indicators"], ["44", "Analytical objects"]],
     ticks: [
       ["Depth of market", "See the liquidity available at each price level."],
@@ -95,11 +105,11 @@ const PLATFORMS = {
 };
 
 const HOME_FAQ = [
-  ["Who operates this website?", "This website is owned and operated by Fastone Markets Limited, an International Business Company incorporated in Saint Lucia under Registration Number 2024-00240, with its registered office at Ground Floor, Rodney Court Building, Rodney Bay, Gros Islet, Saint Lucia."],
+  ["Who operates this website?", "This website is owned and operated by Fastone Markets Limited, an International Business Company. Its registration number and registered office are shown in the footer of every page."],
   ["What is the minimum deposit?", "The Standard Account starts from a $10 minimum deposit and the Raw Spread Account from $100. The Zero Spread Account has a $1,000 maximum deposit."],
   ["What is the difference between the three accounts?", "Standard has all-inclusive spreads from 1.2, no commission and leverage up to 1:500. Raw Spread has spreads from 0.0 with a $3.5 per side commission and leverage up to 1:200. Zero Spread offers true 0.0 spreads, zero commission and leverage up to 1:200, with negative balance protection."],
   ["Which platforms can I use?", "All accounts are available on MetaTrader 4 and MetaTrader 5, on desktop, web and mobile."],
-  ["Do you accept clients from every country?", "No. Fastone Markets Limited does not accept clients from the United Arab Emirates and a number of other jurisdictions. See the full list of restricted countries on our Legal & Documents page."],
+  ["Do you accept clients from every country?", "We welcome clients from most parts of the world. A small number of jurisdictions are not served because of local rules or international sanctions. Your eligibility is confirmed when you register, and our team is happy to check for you before you apply."],
   ["Can I lose money?", "Yes. Leveraged trading carries a high level of risk and you may lose all of your invested capital. Use the calculator to understand your margin and exposure before you place a trade, and read the Risk Disclosure Notice."],
 ];
 
@@ -111,10 +121,10 @@ const GUIDES = [
 ];
 
 const STEPS = [
-  ["01", "Open account", "Register using your full name, email and password."],
-  ["02", "Verify your identity", "Upload your proof of identity and address so we can verify you."],
+  ["01", "Open account", "Sign up with your name, email and password."],
+  ["02", "Verify your identity", "Upload proof of identity and address."],
   ["03", "Fund your account", "Deposit from $10. See Deposits & Withdrawals for methods."],
-  ["04", "Trade on MT4 or MT5", "Log in with your account details on desktop, web or mobile."],
+  ["04", "Trade on MT4 or MT5", "Log in on desktop, web or mobile."],
 ];
 
 function usd(x) {
@@ -283,7 +293,7 @@ function Hero() {
       <div className="story-in">
         {SLIDES.map((s, n) => (
           <div className={`story-slide ${n === 0 ? "is-on" : ""}`} data-story-slide key={s.img}>
-            <img src={s.img} alt={s.alt} />
+            <img src={s.img} alt={s.alt} style={s.filter ? { filter: s.filter } : undefined} />
             <div className="tint" />
             <div className="vig" />
           </div>
@@ -314,7 +324,7 @@ function Hero() {
               <span className="story-count" ref={countRef}>01 / 04</span>
               <div className="story-actions">
                 <a className="btn btn--primary btn-lg" href={REGISTER_URL} data-fx target="_blank" rel="noopener noreferrer">
-                  <Roll>Create Account →</Roll>
+                  <Roll>Open an Account →</Roll>
                 </a>
                 <a className="btn btn--ghost btn-lg" href="#calculator" data-fx>
                   <Roll>Try the margin calculator</Roll>
@@ -372,7 +382,7 @@ function MarketDrum() {
         setFront(f);
         const name = nameRef.current;
         if (name && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          name.textContent = CLASSES[f].label.toUpperCase();
+          name.textContent = CLASSES[f].label;
           name.getAnimations?.().forEach((a) => a.cancel());
           name.animate(
             [
@@ -440,6 +450,7 @@ function MarketDrum() {
   return (
     <div className="grid g2 mt40" style={{ gap: 20, alignItems: "stretch" }}>
       <div className="drum" ref={rootRef} tabIndex={0} role="group" aria-label="Markets. Use the arrow buttons or arrow keys to rotate.">
+        <div className="drum-pos" ref={posRef} aria-live="polite">01 / 06 · Currencies</div>
         <div className="drum-name" ref={nameRef} aria-hidden="true" />
         <div className="drum-stage" ref={stageRef}>
           {CLASSES.map((c) => (
@@ -448,7 +459,7 @@ function MarketDrum() {
                 <div className="dc-l">{c.label}</div>
                 <div className="dc-c">{c.syms.length} instruments</div>
               </div>
-              <div className="dc-list">{c.syms.map((k) => SYM[k].n).join(" · ")}</div>
+              <div className="dc-list">{c.syms.map((k) => symOf(k).n).join(" · ")}</div>
               <div className="dc-top">
                 <span className="dc-h">Hours: {c.hours}</span>
                 <span className="dc-c">MT4 · MT5</span>
@@ -457,7 +468,7 @@ function MarketDrum() {
           ))}
         </div>
         <div className="drum-foot">
-          <span ref={posRef} style={{ fontSize: 12, color: "#9FB2D6" }}>01 / 05 · Currencies</span>
+          <span style={{ fontSize: 12, color: "#9FB2D6" }}>Use the arrows to browse</span>
           <div style={{ display: "flex", gap: 6 }}>
             <button className="circ" style={{ width: 40, height: 40, fontSize: 16 }} type="button" aria-label="Previous market" onClick={() => api.current(-1)}>↑</button>
             <button className="circ" style={{ width: 40, height: 40, fontSize: 16 }} type="button" aria-label="Next market" onClick={() => api.current(1)}>↓</button>
@@ -475,8 +486,8 @@ function MarketDrum() {
           {market.syms.map((k) => (
             <div className="drow" key={k}>
               <div>
-                <b>{SYM[k].n}</b>
-                <span>{SYM[k].desc}</span>
+                <b>{symOf(k).n}</b>
+                <span>{symOf(k).desc}</span>
               </div>
               <span>MT4 · MT5</span>
             </div>
@@ -519,19 +530,24 @@ function MarginCalc() {
   };
 
   return (
-    <div className="wrap grid g2" style={{ position: "relative", alignItems: "center" }}>
+    <div className="wrap grid g2" style={{ position: "relative", zIndex: 1, alignItems: "center" }}>
       <div>
         <div className="eyebrow">Know before you trade</div>
         <h2 className="h2">See your margin and cost in seconds.</h2>
-        <p className="lead">Choose an account, a market and a trade size. The numbers update as you change the inputs.</p>
+        <p className="lead">Pick an account, a market and a size. The numbers update as you go.</p>
         <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 22 }}>
           <div>
             <div style={{ fontSize: 13, fontWeight: 600, color: "#A3B3D1", marginBottom: 8 }}>Account</div>
-            <div className="seg" role="group" aria-label="Account">
-              {[["std", "Standard"], ["raw", "Raw Spread"], ["zero", "Zero Spread"]].map(([k, label]) => (
-                <button key={k} type="button" className={acc === k ? "on" : ""} onClick={() => setAcc(k)}>{label}</button>
-              ))}
-            </div>
+            <Seg
+              ariaLabel="Account"
+              value={acc}
+              onChange={setAcc}
+              options={[
+                { value: "std", label: "Standard" },
+                { value: "raw", label: "Raw Spread" },
+                { value: "zero", label: "Zero Spread" },
+              ]}
+            />
           </div>
           <div>
             <label htmlFor="c-sym" style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#A3B3D1", marginBottom: 8 }}>Market</label>
@@ -563,7 +579,8 @@ function MarginCalc() {
             >
               <div className="sl-track" />
               <div className="sl-fill" style={{ width: pct }} />
-              <div className="sl-thumb" style={{ left: pct, width: size, height: size, transform: `translate(-50%,-50%) scale(${drag ? 1.06 : 1})` }} />
+              <div className="sl-thumb" style={{ left: pct, width: size, height: size, transform: `translate(-50%,-50%) scale(${drag ? 1.06 : 1})`, boxShadow: `0 4px 14px rgba(23,71,230,.35),0 0 0 ${drag ? 10 : 0}px rgba(23,71,230,.14)` }} />
+              <div className="sl-bub" style={{ left: pct, bottom: 28 + size / 2 + (drag ? 8 : 0), opacity: drag ? 1 : 0, transform: `translateX(-50%) scale(${drag ? 1 : 0.8})` }}>{lotsLabel}</div>
             </div>
             <div style={{ display: "flex", gap: 6, marginTop: 8 }}>
               {LOT_CHIPS.map((n) => (
@@ -575,11 +592,13 @@ function MarginCalc() {
             <div style={{ fontSize: 13, fontWeight: 600, color: "#A3B3D1", marginBottom: 8 }}>
               Leverage <span style={{ fontWeight: 500, color: "#8394B5" }}>· {note}</span>
             </div>
-            <div className="seg mono" role="group" aria-label="Leverage">
-              {levs.map((l) => (
-                <button key={l} type="button" className={leverage === l ? "on" : ""} onClick={() => setLev(l)}>1:{l}</button>
-              ))}
-            </div>
+            <Seg
+              className="mono"
+              ariaLabel="Leverage"
+              value={leverage}
+              onChange={setLev}
+              options={levs.map((l) => ({ value: l, label: `1:${l}` }))}
+            />
           </div>
         </div>
       </div>
@@ -617,13 +636,15 @@ export default function Home() {
       <section className="sec bg-a" id="markets">
         <div className="wrap">
           <div className="eyebrow">What you can trade</div>
-          <h2 className="h2">Five markets. One account.</h2>
-          <p className="lead">Spin the wheel to pick a market and see the instruments it includes. Every instrument is available on MT4 and MT5.</p>
+          <h2 className="h2">Multiple asset classes. One account.</h2>
+          <p className="lead">Spin the wheel to pick an asset class. Every instrument trades on MT4 and MT5.</p>
           <MarketDrum />
         </div>
       </section>
 
       <section className="sec bg-a" id="calculator" style={{ overflow: "hidden" }}>
+        <CandleField bg="#060D1C" />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg,rgba(12,24,48,.92) 0%,rgba(12,24,48,.6) 45%,rgba(12,24,48,.35) 100%)", pointerEvents: "none" }} />
         <MarginCalc />
       </section>
 
@@ -632,7 +653,7 @@ export default function Home() {
           <div className="center">
             <div className="eyebrow">Make your move</div>
             <h2 className="h2">Explore our account types</h2>
-            <p className="lead">Three accounts, all on MT4 and MT5. Choose all-inclusive spreads from $10, raw spreads with a low commission from $100, or true zero spreads with zero commission.</p>
+            <p className="lead">Three accounts on MT4 and MT5. All-inclusive from $10, raw spreads from $100, or zero spreads with zero commission.</p>
           </div>
           <div className="mt40">
             <AccountCards />
@@ -644,12 +665,20 @@ export default function Home() {
         <div className="wrap">
           <div className="eyebrow">Platforms</div>
           <h2 className="h2">Trade on MetaTrader 4 and 5.</h2>
-          <p className="lead">All accounts work on both platforms, across desktop, web and mobile. Not sure which to pick? Compare them here.</p>
-          <div className="seg" role="tablist" style={{ marginTop: 32 }}>
-            <button type="button" className={plat === "mt4" ? "on" : ""} role="tab" aria-selected={plat === "mt4"} onClick={() => setPlat("mt4")}>MetaTrader 4</button>
-            <button type="button" className={plat === "mt5" ? "on" : ""} role="tab" aria-selected={plat === "mt5"} onClick={() => setPlat("mt5")}>MetaTrader 5</button>
+          <p className="lead">Every account works on both, on desktop, web and mobile. Not sure which to pick? Compare them here.</p>
+          <div style={{ marginTop: 32 }}>
+            <Seg
+              role="tablist"
+              ariaLabel="Platform"
+              value={plat}
+              onChange={setPlat}
+              options={[
+                { value: "mt4", label: "MetaTrader 4" },
+                { value: "mt5", label: "MetaTrader 5" },
+              ]}
+            />
           </div>
-          <div className="grid g2" style={{ gap: 20, marginTop: 20 }}>
+          <div className="grid g2 plat-swap" key={plat} style={{ gap: 20, marginTop: 20 }}>
             <div className="vcard" style={{ borderRadius: 32, padding: 32 }}>
               <div style={{ fontSize: 28, fontWeight: 600, letterSpacing: "-0.03em", color: "#fff" }}>{p.name}</div>
               <p style={{ fontSize: 16 }}>{p.text}</p>
@@ -694,35 +723,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec bg-c fx-host" id="about">
-        <div className="fx-glow" aria-hidden="true" />
-        <DotField gap={24} a0={0.22} dot="#7EA0FF" hi="#C9D6FF" />
-        <div className="wrap grid g2" style={{ alignItems: "start" }}>
-          <div>
-            <div className="eyebrow">Who you trade with</div>
-            <h2 className="h2">Clear about who we are.</h2>
-            <p className="lead">This website is owned and operated by Fastone Markets Limited. Your trades are off-exchange (OTC) contracts executed with us, so please read the Risk Disclosure Notice before you trade.</p>
-            <div className="chips" style={{ marginTop: 28 }}>
-              <Link className="btn btn--ghost" to="/legal" style={{ padding: "11px 18px", fontSize: 14 }}>Legal &amp; Documents</Link>
-              <Link className="btn btn--ghost" to="/legal/risk-warning" style={{ padding: "11px 18px", fontSize: 14 }}>Risk Disclosure Notice</Link>
-            </div>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <div className="vcard glass">
-              <div className="eyebrow" style={{ fontSize: 12 }}>International Business Company · Saint Lucia</div>
-              <div style={{ fontSize: 20, fontWeight: 600, marginTop: 10, color: "#fff" }}>Fastone Markets Limited</div>
-              <p style={{ color: "#B7C4DE" }}>Incorporated in Saint Lucia</p>
-              <div style={{ fontFamily: "Geist Mono, monospace", fontSize: 15, marginTop: 14 }}>Registration No. 2024-00240</div>
-            </div>
-            <div className="vcard glass">
-              <div className="eyebrow" style={{ fontSize: 12 }}>Registered office</div>
-              <div style={{ fontSize: 20, fontWeight: 600, marginTop: 10, color: "#fff" }}>Rodney Court Building</div>
-              <p style={{ color: "#B7C4DE" }}>Ground Floor, Rodney Bay, Gros Islet, Saint Lucia</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="sec bg-b" id="education">
         <div className="wrap">
           <div className="eyebrow">Education Hub</div>
@@ -742,7 +742,6 @@ export default function Home() {
       </section>
 
       <section className="sec bg-a fx-host" id="faq">
-        {/* <DotField gap={26} a0={0.22} dot="#7EA0FF" hi="#C9D6FF" /> */}
         <div className="wrap-s">
           <h2 className="h2 center" style={{ margin: 0 }}>Frequently asked questions</h2>
           <div className="faq mt40">
@@ -752,7 +751,7 @@ export default function Home() {
                   <span>{q}</span>
                   <span className="pm" aria-hidden="true">+</span>
                 </button>
-                <div className="faq-a"><div><div className="in">{a}</div></div></div>
+                <div className="faq-a"><div><div className="in"><p>{a}</p></div></div></div>
               </div>
             ))}
           </div>

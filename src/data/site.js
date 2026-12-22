@@ -19,6 +19,7 @@ export const NAV = [
       { title: "Energy", href: "/markets/energy", desc: "Brent, WTI and natural gas." },
       { title: "Indices", href: "/markets/indices", desc: "US, European and Asian benchmarks." },
       { title: "Futures", href: "/markets/futures", desc: "Metals, currencies, indices and energies." },
+      { title: "Crypto", href: "/markets/crypto", desc: "Bitcoin, Ethereum and other major coins." },
     ],
   },
   {
@@ -57,7 +58,7 @@ export const ACCOUNTS = [
   {
     id: "standard",
     name: "Standard",
-    tagline: "An excellent option for all types of traders, featuring tight all-inclusive spreads.",
+    tagline: "Tight all-inclusive spreads and no commission.",
     deposit: "$10",
     depositLabel: "minimum deposit",
     leverage: "Up to 1:500",
@@ -68,22 +69,12 @@ export const ACCOUNTS = [
     marginCall: "100%",
     stopout: "30%",
     platform: "MT4 / MT5",
-    features: [
-      "Leverage up to 1:500",
-      "No commission",
-      "Spreads from 1.2",
-      "Gold spread from 30 cents",
-      "Minimum trade size 0.01 lot",
-      "Margin call 100% / stop-out 30%",
-      "Platform: MT4 / MT5",
-    ],
     featured: false,
   },
   {
     id: "raw-spread",
     name: "Raw Spread",
-    tagline:
-      "Institutional raw pricing from 0.0, with a flat, capped commission and no hidden mark-up.",
+    tagline: "Raw pricing from 0.0 with a flat, capped commission.",
     deposit: "$100",
     depositLabel: "minimum deposit",
     leverage: "Up to 1:200",
@@ -94,21 +85,12 @@ export const ACCOUNTS = [
     marginCall: "100%",
     stopout: "30%",
     platform: "MT4 / MT5",
-    features: [
-      "Leverage up to 1:200",
-      "Commission $3.5 per side",
-      "Spreads from 0",
-      "Gold spread from 5 cents",
-      "Minimum trade size 0.01 lot",
-      "Margin call 100% / stop-out 30%",
-      "Platform: MT4 / MT5",
-    ],
     featured: true,
   },
   {
     id: "zero",
     name: "Zero Spread",
-    tagline: "True 0.0 spreads with zero commission, no hidden fees and negative balance protection.",
+    tagline: "True 0.0 spreads, zero commission and negative balance protection.",
     deposit: "$1,000",
     depositLabel: "maximum deposit",
     leverage: "Up to 1:200",
@@ -119,116 +101,94 @@ export const ACCOUNTS = [
     marginCall: "100%",
     stopout: "30%",
     platform: "MT4 / MT5",
-    features: [
-      "Leverage up to 1:200",
-      "Commission 0",
-      "Spreads 0",
-      "Gold spread 0",
-      "Minimum trade size 0.01 lot",
-      "Margin call 100% / stop-out 30%",
-      "Platform: MT4 / MT5",
-    ],
     featured: false,
   },
 ];
 
 const SHARED_BENEFITS = [
-  {
-    strong: "Raw spreads from 0.0 pips",
-    text: "with minimal commissions and no hidden charges.",
-  },
-  { strong: "Leverage up to 1:500", text: "for enhanced trading potential." },
-  {
-    strong: "Fast execution and deep liquidity",
-    text: "for optimal trading conditions.",
-  },
-  { strong: "24/7 customer support", text: "for your convenience." },
-  {
-    strong: "Internationally recognised and regulated broker",
-    text: "ensuring security and reliability.",
-  },
+  { strong: "Raw spreads from 0.0 pips", text: "Low commissions and no hidden charges." },
+  { strong: "Leverage up to 1:500", text: "On the Standard account." },
+  { strong: "Fast execution, deep liquidity", text: "Orders routed straight to the market." },
+  { strong: "24/7 customer support", text: "Reach us by email or the contact form." },
 ];
 
 export const MARKETS = {
   currencies: {
     name: "Currencies",
-    title: "Trade CFDs on the world's largest financial market",
-    intro:
-      "The currency market is the world's largest, most liquid financial market. Trade major, minor and exotic forex pairs with raw spreads and fast execution.",
-    whyTitle: "Why trade Currencies with FOGM?",
+    title: "Trade CFDs on the world's largest financial market.",
+    intro: "Major, minor and exotic pairs with raw spreads and fast execution.",
+    image: "/images/market-currencies.jpg",
+    whyTitle: "Why trade currencies with us?",
     benefits: [
-      {
-        strong: "100+ currency pairs",
-        text: "including majors like EURUSD, GBPUSD and USDJPY, plus minors and exotics.",
-      },
+      { strong: "100+ currency pairs", text: "Majors like EURUSD, GBPUSD and USDJPY, plus minors and exotics." },
       ...SHARED_BENEFITS,
     ],
-    stats: [["Pairs", "100+"], ["Spreads from", "0.0 pips"], ["Hours", "24/5"]],
     instruments: ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD", "EURGBP"],
   },
   metals: {
     name: "Metals",
-    title: "Take advantage of volatility in gold, silver, platinum and palladium",
-    intro:
-      "Trade CFDs on spot precious metals in currency-pair form — gold (XAUUSD, XAUEUR, XAUGBP), silver (XAGUSD and more), platinum and palladium.",
-    whyTitle: "Why trade Precious Metals with FOGM?",
+    title: "Take advantage of volatility in gold, silver, platinum and palladium.",
+    intro: "Spot gold (XAUUSD, XAUEUR, XAUGBP), silver (XAGUSD and more), platinum and palladium as CFDs.",
+    image: "/images/market-metals.jpg",
+    whyTitle: "Why trade precious metals with us?",
     benefits: [
-      {
-        strong: "Gold spreads from 5 cents",
-        text: "on our Raw Spread account, among the tightest in the industry.",
-      },
+      { strong: "Gold spreads from 5 cents", text: "On our Raw Spread account, among the tightest in the industry." },
       ...SHARED_BENEFITS,
     ],
-    stats: [["Instruments", "8"], ["Gold spread from", "5 cents"], ["Hours", "24/5"]],
     instruments: ["XAUUSD", "XAGUSD", "XAUEUR", "XAUGBP", "XPTUSD", "XPDUSD", "XCUUSD", "XALUSD"],
   },
   energy: {
     name: "Energy",
-    title: "Trade CFDs on Brent, WTI and Natural Gas",
-    intro:
-      "Diversify your portfolio with CFDs on spot energy products such as Brent crude oil, WTI crude oil and natural gas with better-than-market conditions.",
-    whyTitle: "Why trade Energy with FOGM?",
+    title: "Trade CFDs on Brent, WTI and natural gas.",
+    intro: "CFDs on Brent crude, WTI crude and natural gas.",
+    image: "/images/market-energy.jpg",
+    imageFilter: "saturate(.7) contrast(1.08) brightness(1.08)",
+    whyTitle: "Why trade energy with us?",
     benefits: [
-      {
-        strong: "Popular energy products",
-        text: "including Brent (UKOIL), WTI (USOIL) and natural gas (XNGUSD).",
-      },
+      { strong: "Popular energy products", text: "Brent (UKOIL), WTI (USOIL) and natural gas (XNGUSD)." },
       ...SHARED_BENEFITS,
     ],
-    stats: [["Instruments", "3"], ["Products", "Brent · WTI · Gas"], ["Hours", "24/5"]],
     instruments: ["UKOIL", "USOIL", "XNGUSD"],
   },
   indices: {
     name: "Indices",
-    title: "Trade indices covering the US, Eurozone and emerging markets",
-    intro:
-      "Gain exposure to entire stock markets in a single trade. Trade CFDs on major global indices including the Dow Jones, NASDAQ, FTSE 100 and NIKKEI 225.",
-    whyTitle: "Why trade Indices with FOGM?",
+    title: "Trade indices covering the US, Eurozone and emerging markets.",
+    intro: "Whole stock markets in a single trade: the Dow Jones, NASDAQ, FTSE 100, NIKKEI 225 and more.",
+    image: "/images/market-indices.jpg",
+    whyTitle: "Why trade indices with us?",
     benefits: [
-      {
-        strong: "Major global indices",
-        text: "from the US, UK, Germany, Japan and China.",
-      },
+      { strong: "Major global indices", text: "From the US, UK, Germany, Japan and China." },
       ...SHARED_BENEFITS,
     ],
-    stats: [["Indices", "6"], ["Regions", "US · UK · DE · JP"], ["Hours", "24/5"]],
     instruments: ["US30", "NAS100", "SPX500", "FTSE100", "GER40", "JPN225"],
   },
   futures: {
     name: "Futures",
-    title: "Trade futures across metals, currencies, indices and energies",
-    intro:
-      "Take a view on where a market is heading with futures across four asset groups — metals, currencies, indices and energies — from a single account.",
-    whyTitle: "Why trade Futures with FOGM?",
+    title: "Trade futures across metals, currencies, indices and energies.",
+    intro: "Futures across metals, currencies, indices and energies, from a single account.",
+    image: "/images/market-futures.jpg",
+    whyTitle: "Why trade futures with us?",
     benefits: [
-      {
-        strong: "Four asset groups in one account",
-        text: "metals, currencies, indices and energies, all on the same platform.",
-      },
+      { strong: "Four asset groups in one account", text: "Metals, currencies, indices and energies, all on the same platform." },
       ...SHARED_BENEFITS,
     ],
-    stats: [["Asset groups", "4"], ["Products", "Metals · FX · Indices · Energies"], ["Hours", "24/5"]],
     instruments: ["Gold", "Silver", "Crude", "Copper", "Nasdaq", "S&P", "Dow Jones", "Currencies"],
+  },
+  crypto: {
+    name: "Crypto",
+    title: "Trade crypto CFDs on Bitcoin, Ethereum and more.",
+    intro: "Take a view on the price of major coins without a wallet or an exchange account.",
+    whyTitle: "Why trade crypto with us?",
+    benefits: [
+      { strong: "No wallet needed", text: "You trade the price as a CFD, so there are no keys or exchange accounts to manage." },
+      { strong: "Trade both directions", text: "Go long if you expect a coin to rise, or short if you expect it to fall." },
+      { strong: "One account for every market", text: "Crypto sits alongside currencies, metals, energy, indices and futures." },
+      { strong: "MT4 and MT5", text: "The same platforms and tools you use for every other market." },
+      { strong: "Know the risk", text: "Crypto prices can move sharply, and leverage magnifies both gains and losses." },
+    ],
+    instruments: ["Bitcoin", "Ethereum", "Litecoin"],
+    note: "New to crypto? Read the cryptocurrency guide in Trading 101.",
+    noteHref: "/education/trading-101#crypto",
   },
 };
 
@@ -239,29 +199,23 @@ export const PLATFORMS = {
     image: "/images/mt4-image1.png",
     icon: "/images/mt4.svg",
     intro:
-      "A well-known trading platform among traders of all levels, MetaTrader 4 is integral to brokers and traders alike. Free to download, it lets you trade currency pairs and other instruments through CFDs.",
+      "Free to download and used by traders at every level. Trade currency pairs and other instruments through CFDs.",
     downloadUrl:
       "https://download.mql5.com/cdn/web/fastone.global.financial/mt4/fastoneglobal4setup.exe",
+    stats: [
+      ["9", "Timeframes"],
+      ["30", "Built-in indicators"],
+      ["23", "Analytical objects"],
+      ["6", "Pending order types"],
+    ],
     features: [
-      {
-        title: "Trading flexibility",
-        text: "Trade CFDs with 6 types of pending orders and 2 execution types — Instant Execution and Market Execution. Build and implement trading strategies of any complexity.",
-      },
-      {
-        title: "Analytical tools",
-        text: "30 built-in technical indicators and 23 analytical objects help you respond to market movements, identify entry and exit points, and manage trades with trailing stops and signals.",
-      },
-      {
-        title: "Automated trading",
-        text: "Fully automate trading with Expert Advisors (EAs). Create your own EAs and scripts using MQL4, or import an existing Expert Advisor with ease.",
-      },
-      {
-        title: "Security",
-        text: "All communication between the server and the MT4 platform is encrypted using 128-bit keys, keeping your data and funds protected.",
-      },
+      { title: "Trading flexibility", text: "6 pending order types and 2 execution types: Instant and Market. Build strategies of any complexity." },
+      { title: "Analytical tools", text: "30 built-in indicators and 23 analytical objects, with trailing stops and signals." },
+      { title: "Automated trading", text: "Automate with Expert Advisors. Write your own in MQL4 or import an existing one." },
+      { title: "Security", text: "All traffic between server and platform is encrypted with 128-bit keys." },
     ],
     markets: [
-      { name: "Forex", text: "More than 100 currency pairs — majors, minors and exotics." },
+      { name: "Forex", text: "More than 100 currency pairs: majors, minors and exotics." },
       { name: "Metals", text: "Gold, silver, platinum and palladium in currency-pair form." },
       { name: "Energies", text: "Brent (UKOIL), WTI (USOIL) and natural gas (XNGUSD)." },
       { name: "Indices", text: "Dow Jones, NASDAQ, FTSE 100, NIKKEI 225 and more." },
@@ -275,52 +229,46 @@ export const PLATFORMS = {
     image: "/images/mt5-image1.png",
     icon: "/images/mt5.svg",
     intro:
-      "MetaTrader 5 is a step up in trading function — a multi-asset platform with more timeframes, more order types, an economic calendar and faster processing, available on desktop, web and mobile.",
+      "A multi-asset platform with more timeframes, more order types, an economic calendar and faster processing.",
     downloadUrl: "https://www.metatrader5.com/en/download",
+    stats: [
+      ["21", "Timeframes"],
+      ["38", "Built-in indicators"],
+      ["44", "Analytical objects"],
+      ["200+", "Instruments"],
+    ],
     features: [
-      {
-        title: "Multi-asset platform",
-        text: "Trade forex, metals, energies, indices and more from a single account with market depth and a built-in economic calendar.",
-      },
-      {
-        title: "Advanced charting",
-        text: "21 timeframes, 38 technical indicators and 44 analytical objects give you a deeper view of the markets.",
-      },
-      {
-        title: "Algorithmic trading",
-        text: "MQL5 brings faster back-testing, a multi-currency strategy tester and a large marketplace of Expert Advisors.",
-      },
-      {
-        title: "Anywhere access",
-        text: "Native desktop, web terminal and mobile apps keep your trading in sync on every device.",
-      },
+      { title: "Multi-asset platform", text: "Forex, metals, energies and indices from one account, with market depth and an economic calendar." },
+      { title: "Advanced charting", text: "21 timeframes, 38 indicators and 44 analytical objects." },
+      { title: "Algorithmic trading", text: "Faster back-testing, a multi-currency strategy tester and a large Expert Advisor marketplace." },
+      { title: "Anywhere access", text: "Desktop, web and mobile, always in sync." },
     ],
     markets: [
-      { name: "Forex", text: "Majors, minors and exotic currency pairs with raw spreads." },
-      { name: "Metals", text: "Spot gold and silver, plus platinum and palladium CFDs." },
-      { name: "Energies", text: "Brent, WTI and natural gas with deep liquidity." },
-      { name: "Indices", text: "Major global indices across the US, Europe and Asia." },
-      { name: "Stocks", text: "A broad selection of global stock CFDs." },
-      { name: "Crypto", text: "CFDs on the most popular cryptocurrency pairs." },
+      { name: "Forex", text: "More than 100 currency pairs: majors, minors and exotics." },
+      { name: "Metals", text: "Gold, silver, platinum and palladium in currency-pair form." },
+      { name: "Energies", text: "Brent (UKOIL), WTI (USOIL) and natural gas (XNGUSD)." },
+      { name: "Indices", text: "Dow Jones, NASDAQ, FTSE 100, NIKKEI 225 and more." },
+      { name: "Stocks", text: "Stock CFDs across technology, consumer and other industries." },
+      { name: "Crypto", text: "CFDs on Bitcoin, Ethereum, Litecoin and other popular pairs." },
     ],
   },
 };
 
 export const FAQ_GROUPS = [
   {
-    title: "General & regulatory disclosures",
+    title: "General",
     items: [
       {
-        q: "What is FastOne Global Markets LLC and what services do you provide?",
-        a: "FastOne Global Markets LLC is a licensed Category 5 Financial Promotion and Introducing Broker regulated by the Capital Market Authority (CMA). We connect clients with top-tier, internationally regulated execution brokers and financial institutions. Our services include financial promotion, client introduction, platform walkthroughs, and arranging client onboarding with our partner executing brokers.",
+        q: "Who is Fastone Markets?",
+        a: "This website is owned and operated by Fastone Markets Limited, an International Business Company. Its registration number and registered office are shown in the footer of every page.",
       },
       {
-        q: "Is FastOne Global Markets LLC a trading broker? Do you execute my trades?",
-        a: "No. As a CMA Category 5 licensee, FastOne Global Markets LLC does not execute trades, manage investment portfolios, or hold client funds. All trading orders are executed directly by third-party regulated executing brokers with whom your trading account is established.",
+        q: "What can I trade?",
+        a: "CFDs on currencies, metals, energy, indices, futures and crypto, on MetaTrader 4 and MetaTrader 5. See the Markets section for the instruments in each.",
       },
       {
-        q: "How is FastOne Global Markets LLC regulated?",
-        a: "FastOne Global Markets LLC is licensed and regulated by the UAE Capital Market Authority (CMA) under Category 5 (Promotion and Introducing). This license permits us to market financial products, introduce clients, and conduct promotional activities within approved regulatory guidelines.",
+        q: "Which countries do you not accept clients from?",
+        a: "Fastone Markets Limited does not provide services to FATF blacklist countries, jurisdictions where it is restricted or prohibited from providing its services, or jurisdictions subject to comprehensive international sanctions. Eligibility is confirmed when you register. See Service availability on the Legal & Documents page.",
       },
     ],
   },
@@ -328,20 +276,16 @@ export const FAQ_GROUPS = [
     title: "Account opening & onboarding",
     items: [
       {
-        q: "Who am I opening my trading account with?",
-        a: "While you are introduced through FastOne Global Markets LLC, your legal account relationship, client agreement, and trading account are maintained directly with our Partner Executing Brokers. During the onboarding process, you will review and sign customer agreements directly with the executing broker.",
+        q: "How do I open an account?",
+        a: "Register with your full name, email and password, choose a Standard, Raw Spread or Zero Spread account, complete identity verification and fund your account. You can then log in to MT4 or MT5.",
       },
       {
-        q: "How do I complete identity verification and KYC?",
-        a: "Onboarding follows a straightforward two-step process:",
-        list: [
-          "Register via FastOne Global Markets LLC’s referral link or portal.",
-          "Submit your identification (Passport / Emirates ID) and proof of address directly to the partner executing broker's secure portal to satisfy their regulatory compliance checks.",
-        ],
+        q: "How do I complete identity verification (KYC)?",
+        a: "Upload a valid proof of identity (such as a passport or national ID) and a recent proof of address through the secure client portal. Your account is activated for trading once these are verified.",
       },
       {
-        q: "Can I trade directly on FastOne Global Markets LLC’s website or platform?",
-        a: "No. All order placements and trading operations occur on secure trading platforms (such as MetaTrader 4/5) provided directly by the partner executing broker. FastOne Global Markets LLC provides support and guidance, but does not operate a trading platform.",
+        q: "Where do I place my trades?",
+        a: "All trading takes place on MetaTrader 4 or MetaTrader 5, on desktop, web or mobile, using the login details issued for your trading account.",
       },
     ],
   },
@@ -349,16 +293,16 @@ export const FAQ_GROUPS = [
     title: "Deposits, withdrawals & client funds",
     items: [
       {
-        q: "Where do I deposit my trading funds?",
-        a: "All client deposits must be made directly to the designated bank accounts or secure payment portals of the partner executing broker. FastOne Global Markets LLC will never request, receive, or accept client funds or cash on behalf of any executing broker.",
-      },
-      {
-        q: "How are my funds safeguarded?",
-        a: "Your funds are held directly by the partner executing broker in segregated client bank accounts with accredited banking institutions in accordance with their regulatory client money protection rules.",
+        q: "How do I deposit?",
+        a: "Log in to the client portal and choose bank transfer (GBP, USD, EUR, MUR), Visa or Mastercard, Skrill or USDT. Deposits are credited instantly. See Deposits & Withdrawals.",
       },
       {
         q: "How do I request a withdrawal?",
-        a: "Withdrawals are submitted directly through your personal client portal with the executing broker. The executing broker processes the request and remits the funds to your registered bank account or original payment method. FastOne Global Markets LLC does not handle or process client funds or withdrawals.",
+        a: "Submit a withdrawal request through your client portal. Valid requests are typically processed within 10 minutes and paid to your registered bank account or original payment method. Funds are only paid to accounts held in your own name.",
+      },
+      {
+        q: "How are my funds held?",
+        a: "Customer funds are segregated from the company's own funds and maintained in a segregated client account. Because your transactions are off-exchange, please read section 7 (Collateral) of the Risk Disclosure Notice to understand how deposited funds are treated.",
       },
     ],
   },
@@ -366,48 +310,30 @@ export const FAQ_GROUPS = [
     title: "Fees, pricing & support",
     items: [
       {
-        q: "Are there additional charges for opening an account through FastOne Global Markets LLC?",
-        a: "No. You receive the exact same pricing, spreads, and execution terms offered directly by the executing broker. Clients introduced by FastOne Global Markets LLC may also gain access to dedicated local support and educational resources at no additional cost.",
+        q: "What does it cost to trade?",
+        a: "Standard: no commission, spreads from 1.2. Raw Spread: spreads from 0.0 with a $3.5 per side commission. Zero Spread: 0.0 spreads and zero commission. Overnight financing (swap) may apply to positions held overnight.",
       },
       {
-        q: "How is FastOne Global Markets LLC compensated?",
-        a: "FastOne Global Markets LLC receives an introduction/referral fee or commission directly from the partner executing broker for facilitating client introductions. This fee is paid directly by the broker and does not alter your standard trading costs or spreads.",
+        q: "What is the minimum deposit?",
+        a: "Standard from $10 and Raw Spread from $100. The Zero Spread account has a $1,000 maximum deposit.",
       },
       {
-        q: "What ongoing support will FastOne Global Markets LLC provide?",
-        a: "FastOne Global Markets LLC serves as your primary point of contact for:",
-        listType: "ul",
-        list: [
-          "Administrative onboarding and account setup guidance.",
-          "Platform orientation and walkthroughs.",
-          "Educational materials, webinars, and market insight resources.",
-          "Coordinating queries with the executing broker’s customer support team.",
-        ],
+        q: "How do I contact support?",
+        a: "Email support@fogm.com or use the form on the Contact Us page. Support is available 24 hours a day, Monday to Friday.",
       },
     ],
   },
   {
-    title: "Dispute resolution & customer support",
+    title: "Complaints & risk",
     items: [
       {
-        q: "Who should I contact regarding order execution or trading queries?",
-        a: "Because execution occurs on the partner broker’s infrastructure, order execution inquiries or trade discrepancies must be directed to the executing broker's support team. FastOne Global Markets LLC can assist you in contacting their support channels or logging a support ticket.",
+        q: "How do I make a complaint?",
+        a: "Use the form on our Complaints page. We will respond to your complaint within 1 day.",
       },
       {
-        q: "How do I update my personal account information?",
-        a: "Personal details (such as address, phone number, or banking details) must be updated directly within your executing broker’s client portal to satisfy strict Anti-Money Laundering (AML) and verification standards.",
+        q: "Financial risk warning",
+        a: "Trading leveraged over-the-counter (OTC) products, including Contracts for Differences (CFDs) and rolling spot foreign exchange contracts, carries a high level of risk to your capital and may not be suitable for all investors. Leverage can work both to your advantage and disadvantage, and you may lose all of your invested capital. Before deciding to trade, you should carefully consider your investment objectives, level of experience, and risk appetite, and read our full Risk Disclosure Notice and Client Agreement. Do not invest money you cannot afford to lose.",
       },
     ],
-  },
-];
-
-export const FAQ_DISCLOSURES = [
-  {
-    title: "Licensing disclosure",
-    text: "FastOne Global Markets LLC is licensed and regulated by the Capital Market Authority (CMA) under Category 5 for Financial Promotion and Introducing activities. FastOne Global Markets LLC operates strictly as an introducing firm and does not execute financial transactions, manage client portfolios, or hold client money or assets.",
-  },
-  {
-    title: "Financial risk warning",
-    text: "Leveraged trading in financial instruments carries a high level of risk and may not be suitable for all investors. You should ensure you fully understand the risks involved and seek independent financial advice if necessary prior to entering into any agreement with an executing broker.",
   },
 ];

@@ -3,12 +3,12 @@ import { EDUCATION_ARTICLES } from "../data/education";
 import { LEGAL_DOCS } from "../data/legal";
 
 const STATIC = {
-  "/": "Home",
-  "/trading/accounts": "Accounts",
+  "/": "Fastone Markets | Forex & CFD Trading on MT4 and MT5",
+  "/trading/accounts": "Trading Accounts",
   "/trading/pricing": "Pricing & Execution",
   "/trading/deposits-withdrawals": "Deposits & Withdrawals",
-  "/company/about": "About FOGM",
-  "/company/why-fastone": "Why Choose Us",
+  "/company/about": "About Fastone Markets",
+  "/company/why-fastone": "Why Choose Fastone Markets",
   "/company/regulation": "Regulation",
   "/company/journey": "Our Journey",
   "/education": "Education Hub",
@@ -16,8 +16,26 @@ const STATIC = {
   "/complaints": "Complaints",
   "/contact": "Contact Us",
   "/liquidity": "Liquidity",
-  "/partners": "Partners",
+  "/partners": "Introducing Broker Programme",
   "/faqs": "FAQs",
+};
+
+// Document titles copied from the HTML reference. About and Why Fastone omit
+// the brand suffix there, so those two stay unsuffixed here as well.
+const DOCUMENT_TITLES = {
+  "/": STATIC["/"],
+  "/trading/accounts": "Trading Accounts | Fastone Markets",
+  "/trading/pricing": "Pricing & Execution | Fastone Markets",
+  "/trading/deposits-withdrawals": "Deposits & Withdrawals | Fastone Markets",
+  "/company/about": "About Fastone Markets",
+  "/company/why-fastone": "Why Choose Fastone Markets",
+  "/education": "Education Hub | Fastone Markets",
+  "/legal": "Legal & Documents | Fastone Markets",
+  "/complaints": "Complaints | Fastone Markets",
+  "/contact": "Contact Us | Fastone Markets",
+  "/liquidity": "Liquidity | Fastone Markets",
+  "/partners": "Introducing Broker Programme | Fastone Markets",
+  "/faqs": "FAQs | Fastone Markets",
 };
 
 const SECTION = {
@@ -46,6 +64,14 @@ export function getPageTitle(pathname) {
   if (lookup && second && lookup[second]) return lookup[second].name;
 
   return "Page";
+}
+
+export function getDocumentTitle(pathname) {
+  const clean = pathname.replace(/\/+$/, "") || "/";
+  if (DOCUMENT_TITLES[clean]) return DOCUMENT_TITLES[clean];
+  const title = getPageTitle(pathname);
+  if (clean === "/") return title;
+  return `${title} | Fastone Markets`;
 }
 
 export function getPageSection(pathname) {

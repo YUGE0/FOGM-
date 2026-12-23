@@ -56,18 +56,12 @@ export default function Contact() {
           <MailForm
             id="contact-form"
             title="Send us a message"
-            intro={
-              <>
-                Fill in the form and press send. Your email app opens with the message addressed to{" "}
-                <a href="mailto:support@fogm.com">support@fogm.com</a>.
-              </>
-            }
-            mailto="support@fogm.com"
-            subject="Website enquiry"
+            intro="Fill in the form and press send. Your message goes to our support team."
+            endpoint="/api/fogm-com/contact"
             submitLabel="Send message →"
             success={
               <>
-                Your email app should now be open with your message. If nothing happened, email us directly at{" "}
+                Thank you. Your message has been sent. If you need to follow up, email us at{" "}
                 <a href="mailto:support@fogm.com">support@fogm.com</a>.
               </>
             }
@@ -124,18 +118,12 @@ export default function Contact() {
           <MailForm
             id="callback-form"
             title="Request a call back"
-            intro={
-              <>
-                Fill in the three fields and press the button. Your email app opens with the request addressed to{" "}
-                <a href="mailto:support@fogm.com">support@fogm.com</a>.
-              </>
-            }
-            mailto="support@fogm.com"
-            subject="Call back request"
+            intro="Fill in the three fields and press the button. A member of our team will phone you back."
+            endpoint="/api/fogm-com/callback"
             submitLabel="Request call back →"
             success={
               <>
-                Your email app should now be open with your request. If nothing happened, email us directly at{" "}
+                Thank you. Your call back request has been sent. If you need to follow up, email us at{" "}
                 <a href="mailto:support@fogm.com">support@fogm.com</a>.
               </>
             }

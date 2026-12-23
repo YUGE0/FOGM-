@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
 import MailForm from "../components/MailForm";
+import Btn from "../components/Btn";
+import { card, cardGlass, cardNavy, cardP, cx, eyebrow, grid2, h2, h3, lead, wrap } from "../ui";
 
 export default function Contact() {
   return (
@@ -11,53 +13,43 @@ export default function Contact() {
         title="Contact us."
         description="Support is open 24 hours a day, Monday to Friday. Email us, send a message or ask us to call you back."
         contactCard={
-          <div className="vcard glass ct-cb">
-            <div className="eyebrow">Call back?</div>
-            <h2>Want a call back?</h2>
-            <p>Leave your number and your question, and a member of our team will ring you to talk it through.</p>
-            <div className="acts" style={{ marginTop: 22 }}>
-              <a href="#callback" className="btn btn--light btn-lg" data-fx>
-                Request a call back →
-              </a>
+          <div className={cx(cardGlass, "order-1 rounded-[32px] p-8 max-[899px]:order-2")}>
+            <div className={eyebrow}>Call back?</div>
+            <h2 className="mt-3 text-[clamp(28px,3vw,40px)] font-semibold leading-[1.1] tracking-[-0.03em] text-white">Want a call back?</h2>
+            <p className="mt-3.5 text-[17px] leading-[1.6] text-[#c3cfe6]">Leave your number and your question, and a member of our team will ring you to talk it through.</p>
+            <div className="mt-[22px] flex flex-wrap gap-3">
+              <Btn href="#callback" variant="light" size="lg">Request a call back →</Btn>
             </div>
           </div>
         }
       >
-        <a href="mailto:support@fogm.com" className="btn btn--primary btn-lg" data-fx>
-          Email support@fogm.com
-        </a>
-        <a href="#message" className="btn btn--ghost btn-lg" data-fx>
-          Send a message
-        </a>
+        <Btn href="mailto:support@fogm.com" size="lg">Email support@fogm.com</Btn>
+        <Btn href="#message" variant="ghost" size="lg">Send a message</Btn>
       </PageHero>
 
-      <section className="sec bg-b" id="message" style={{ paddingTop: 64 }}>
-        <div className="wrap grid g2" style={{ alignItems: "start" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <div className="vcard">
-              <div className="eyebrow" style={{ fontSize: 12 }}>Email</div>
-              <a href="mailto:support@fogm.com" style={{ display: "block", fontSize: 24, fontWeight: 600, letterSpacing: "-0.02em", marginTop: 10, color: "#fff" }}>
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 pt-16 pb-24" data-tone="b" id="message">
+        <div className={cx(wrap, grid2, "items-start")}>
+          <div className="flex flex-col gap-3">
+            <div className={card}>
+              <div className={cx(eyebrow, "mb-0 text-[12px]")}>Email</div>
+              <a href="mailto:support@fogm.com" className="mt-2.5 block text-[24px] font-semibold tracking-[-0.02em] text-white">
                 support@fogm.com
               </a>
-              <p>Account, funding, platform and partnership questions. 24 hours, Monday to Friday.</p>
+              <p className={cardP}>Account, funding, platform and partnership questions. 24 hours, Monday to Friday.</p>
             </div>
-            <div className="vcard">
-              <div className="eyebrow" style={{ fontSize: 12 }}>Call back</div>
-              <div style={{ fontSize: 18, fontWeight: 600, marginTop: 10, color: "#fff" }}>Prefer to talk it through?</div>
-              <p>Leave your number and question and a member of our team will call you.</p>
-              <div className="mt16">
-                <a href="#callback" className="btn btn--ghost btn-sm" data-fx>
-                  Request a call back
-                </a>
+            <div className={card}>
+              <div className={cx(eyebrow, "mb-0 text-[12px]")}>Call back</div>
+              <div className="mt-2.5 text-[18px] font-semibold text-white">Prefer to talk it through?</div>
+              <p className={cardP}>Leave your number and question and a member of our team will call you.</p>
+              <div className="mt-4">
+                <Btn href="#callback" variant="ghost" size="sm">Request a call back</Btn>
               </div>
             </div>
-            <div className="vcard navy">
-              <div className="h3">Have a complaint?</div>
-              <p>Use our complaints form and we will respond within 10-15 minutes.</p>
-              <div className="mt16">
-                <Link to="/complaints" className="btn btn--light btn-sm" data-fx>
-                  Complaints
-                </Link>
+            <div className={cardNavy}>
+              <div className={h3}>Have a complaint?</div>
+              <p className={cx(cardP, "text-[#c3cfe6]")}>Use our complaints form and we will respond within 10-15 minutes.</p>
+              <div className="mt-4">
+                <Btn to="/complaints" variant="light" size="sm">Complaints</Btn>
               </div>
             </div>
           </div>
@@ -104,19 +96,29 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="sec bg-a" id="callback">
-        <div className="wrap grid g2" style={{ alignItems: "start" }}>
+      <section className="relative scroll-mt-[90px] bg-[#0c1830] px-6 py-24" data-tone="a" id="callback">
+        <div className={cx(wrap, grid2, "items-start")}>
           <div>
-            <div className="eyebrow">Request a call back</div>
-            <h2 className="h2">Have a question? We will call you.</h2>
-            <p className="lead">
+            <div className={eyebrow} data-reveal>Request a call back</div>
+            <h2 className={h2} data-reveal>Have a question? We will call you.</h2>
+            <p className={lead} data-reveal>
               Not sure about an account, a deposit or the platform? Tell us your name, your number and
               what you would like to know, and a member of our team will phone you back.
             </p>
-            <div style={{ marginTop: 24 }}>
-              <div className="tick"><span className="ic">✓</span><div><b>Three fields</b><span>Your name, your phone number and your question.</span></div></div>
-              <div className="tick"><span className="ic">✓</span><div><b>Include your country code</b><span>For example +44 or +65, so we can reach you.</span></div></div>
-              <div className="tick"><span className="ic">✓</span><div><b>Support hours</b><span>24 hours a day, Monday to Friday.</span></div></div>
+            <div className="mt-6">
+              {[
+                ["Three fields", "Your name, your phone number and your question."],
+                ["Include your country code", "For example +44 or +65, so we can reach you."],
+                ["Support hours", "24 hours a day, Monday to Friday."],
+              ].map(([title, text]) => (
+                <div className="flex gap-4 border-b border-white/[0.07] py-[18px] last:border-b-0" key={title}>
+                  <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[10px] bg-[rgba(23,71,230,0.16)] text-[14px] font-bold text-[#7ea0ff]">✓</span>
+                  <div>
+                    <b className="block text-[16px] text-white">{title}</b>
+                    <span className="mt-1 block text-[14px] leading-[1.55] text-[#a3b3d1]">{text}</span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
           <MailForm

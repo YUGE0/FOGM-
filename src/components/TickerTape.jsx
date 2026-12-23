@@ -18,11 +18,6 @@ const SYMBOLS = [
   "FOREXCOM:NATURALGAS",
 ].join(",");
 
-/**
- * TradingView ticker tape. <tv-ticker-tape> is a custom element defined by a
- * module script, so the script is loaded once into <head> and the element is
- * created imperatively rather than rendered by React.
- */
 export default function TickerTape() {
   const host = useRef(null);
 
@@ -53,5 +48,5 @@ export default function TickerTape() {
     };
   }, []);
 
-  return <div className="ticker-tape" ref={host} aria-hidden="true" />;
+  return <div className="ticker-tape m-0 flex h-full min-h-0 w-full items-center p-0" ref={host} aria-hidden="true" />;
 }

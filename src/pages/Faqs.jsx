@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import FaqList from "../components/FaqList";
 import CtaBand from "../components/CtaBand";
+import Btn from "../components/Btn";
+import { wrapS } from "../ui";
 
 const FAQ_GROUPS = [
   {
@@ -128,16 +130,12 @@ export default function Faqs() {
         title="Frequently asked questions."
         description="Answers about onboarding, client funds, fees and support, plus complaints and risk disclosures."
       >
-        <Link to="/contact" className="btn btn--primary btn-lg" data-fx>
-          Contact Us
-        </Link>
-        <Link to="/legal" className="btn btn--ghost btn-lg" data-fx>
-          Legal &amp; Documents
-        </Link>
+        <Btn to="/contact" size="lg">Contact Us</Btn>
+        <Btn to="/legal" variant="ghost" size="lg">Legal &amp; Documents</Btn>
       </PageHero>
 
-      <section className="sec bg-b faq-sec">
-        <div className="wrap-s">
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 pt-[104px] pb-24" data-tone="b">
+        <div className={wrapS}>
           {FAQ_GROUPS.map((g, i) => (
             <FaqList key={g.title} title={g.title} items={g.items} openFirst={i === 0} />
           ))}

@@ -123,7 +123,7 @@ h1, h2, h3, h4, h5 { font-weight: 600; letter-spacing: -0.035em; }
   border: 0;
   background: transparent;
   color: #eaf0ff;
-  font: 500 14px/1.2 "Geist", system-ui, sans-serif;
+  font: 700 14px/1.2 "Geist", system-ui, sans-serif;
   padding: 9px 12px;
   border-radius: 999px;
   cursor: pointer;
@@ -141,10 +141,32 @@ h1, h2, h3, h4, h5 { font-weight: 600; letter-spacing: -0.035em; }
 .hdr-link.on { background: rgba(23, 71, 230, 0.25); }
 .hdr-caret { font-size: 10px; opacity: 0.5; }
 .hdr-cta { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
-.hdr-login { color: #eaf0ff; font: 500 14px/1.2 "Geist", sans-serif; padding: 10px 12px; white-space: nowrap; flex: none; }
+.hdr-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #eaf0ff;
+  font: 600 15px/1.2 "Geist", sans-serif;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-decoration: none;
+  white-space: nowrap;
+  flex: none;
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+.hdr-login:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
 .hdr-cta .btn { flex: none; }
 @media (max-width: 1180px) {
-  .hdr-btn, .hdr-link, .hdr-login { font-size: 13px; padding: 8px 8px; }
+  .hdr-btn, .hdr-link { font-size: 13px; padding: 8px 8px; }
+  .hdr-login { font-size: 14px; padding: 10px 14px; }
   .logo-lockup { height: 24px; }
 }
 .hdr-burger {
@@ -226,10 +248,13 @@ h1, h2, h3, h4, h5 { font-weight: 600; letter-spacing: -0.035em; }
   background: rgba(255, 255, 255, 0.06);
   color: #eaf0ff;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
 }
 .mob-cta { display: flex; gap: 8px; padding: 12px; }
 .mob-cta a { flex: 1; }
+@media (min-width: 1000px) {
+  .mob { display: none !important; }
+}
 @media (max-width: 999px) {
   .hdr-nav, .hdr-login { display: none; }
   .hdr-burger { display: grid; place-items: center; }

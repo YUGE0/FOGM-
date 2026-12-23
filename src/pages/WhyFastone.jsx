@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
+import Btn from "../components/Btn";
 import { REGISTER_URL } from "../data/site";
+import { card, cardP, cx, eyebrow, grid3, h2, h3, wrap } from "../ui";
 
 const advantages = [
   { title: "75+ instruments", text: "Currencies, bullion, indices and more CFDs." },
@@ -23,23 +24,19 @@ export default function WhyFastone() {
         title="The advantages of trading with Fastone."
         description="The main reasons clients choose us."
       >
-        <a href={REGISTER_URL} className="btn btn--primary btn-lg" target="_blank" rel="noopener noreferrer" data-fx>
-          Open Account
-        </a>
-        <Link to="/contact" className="btn btn--ghost btn-lg" data-fx>
-          Contact Us
-        </Link>
+        <Btn href={REGISTER_URL} size="lg">Open Account</Btn>
+        <Btn to="/contact" variant="ghost" size="lg">Contact Us</Btn>
       </PageHero>
 
-      <section className="sec bg-b">
-        <div className="wrap">
-          <div className="eyebrow">Six reasons</div>
-          <h2 className="h2">Why traders choose us.</h2>
-          <div className="grid g3 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>Six reasons</div>
+          <h2 className={h2} data-reveal>Why traders choose us.</h2>
+          <div className={cx(grid3, "mt-10")}>
             {advantages.map((a) => (
-              <div className="vcard" key={a.title}>
-                <div className="h3">{a.title}</div>
-                <p>{a.text}</p>
+              <div className={card} key={a.title} data-reveal>
+                <div className={h3}>{a.title}</div>
+                <p className={cardP}>{a.text}</p>
               </div>
             ))}
           </div>

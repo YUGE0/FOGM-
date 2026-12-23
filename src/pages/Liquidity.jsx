@@ -1,6 +1,7 @@
-import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
+import Btn from "../components/Btn";
+import { card, cardA, cardNavy, cardP, cx, eyebrow, grid2, grid3, grid4, h2, h3, lead, wrap } from "../ui";
 
 const pillars = [
   { title: "Aggregated liquidity", text: "Tier-1 banks and institutional venues, pooled into one deep order book." },
@@ -41,84 +42,90 @@ export default function Liquidity() {
         title="Institutional liquidity & direct pricing."
         description="Direct access to bank-grade execution through our liquidity partners."
       >
-        <Link to="/contact" className="btn btn--primary btn-lg" data-fx>
-          Contact the desk
-        </Link>
-        <Link to="/trading/pricing" className="btn btn--ghost btn-lg" data-fx>
-          Pricing &amp; Execution
-        </Link>
+        <Btn to="/contact" size="lg">Contact the desk</Btn>
+        <Btn to="/trading/pricing" variant="ghost" size="lg">Pricing &amp; Execution</Btn>
       </PageHero>
 
-      <section className="sec bg-b" style={{ paddingTop: 64, paddingBottom: 64 }}>
-        <div className="wrap">
-          <div className="grid g4 mt40">
-            <div className="vcard stat"><div className="v">0.0 pips</div><div className="k">Raw spreads from</div></div>
-            <div className="vcard stat"><div className="v">&lt;0.1s</div><div className="k">Average execution speed</div></div>
-            <div className="vcard stat"><div className="v">75+</div><div className="k">Instruments across 5 asset classes</div></div>
-            <div className="vcard stat"><div className="v">24/5</div><div className="k">Continuous pricing</div></div>
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-16" data-tone="b">
+        <div className={wrap}>
+          <div className={cx(grid4, "mt-10")}>
+            {[
+              ["0.0 pips", "Raw spreads from"],
+              ["<0.1s", "Average execution speed"],
+              ["75+", "Instruments across 5 asset classes"],
+              ["24/5", "Continuous pricing"],
+            ].map(([value, label]) => (
+              <div className={card} key={label} data-reveal>
+                <div className="font-mono text-[clamp(32px,4vw,44px)] font-semibold tracking-[-0.04em] text-white">{value}</div>
+                <div className="mt-1.5 text-[14px] leading-[1.45] text-[#a3b3d1]">{label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="sec bg-a">
-        <div className="wrap">
-          <div className="eyebrow">What bank-grade means</div>
-          <h2 className="h2">The standards institutions expect.</h2>
-          <p className="lead">Liquidity is only as good as the infrastructure behind it. Ours is built to institutional standards.</p>
-          <div className="grid g3 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#0c1830] px-6 py-24" data-tone="a">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>What bank-grade means</div>
+          <h2 className={h2} data-reveal>The standards institutions expect.</h2>
+          <p className={lead} data-reveal>Liquidity is only as good as the infrastructure behind it. Ours is built to institutional standards.</p>
+          <div className={cx(grid3, "mt-10")}>
             {pillars.map((p) => (
-              <div className="vcard" key={p.title}>
-                <div className="h3">{p.title}</div>
-                <p>{p.text}</p>
+              <div className={cardA} key={p.title} data-reveal>
+                <div className={h3}>{p.title}</div>
+                <p className={cardP}>{p.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sec bg-b">
-        <div className="wrap grid g2" style={{ alignItems: "start" }}>
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b">
+        <div className={cx(wrap, grid2, "items-start")}>
           <div>
-            <div className="eyebrow">Connectivity</div>
-            <h2 className="h2">Plug in the way that suits you.</h2>
-            <p className="lead">Bridge, FIX or MetaTrader: the same book sits behind each, with the reporting to prove it.</p>
+            <div className={eyebrow} data-reveal>Connectivity</div>
+            <h2 className={h2} data-reveal>Plug in the way that suits you.</h2>
+            <p className={lead} data-reveal>Bridge, FIX or MetaTrader: the same book sits behind each, with the reporting to prove it.</p>
           </div>
-          <div className="vcard" style={{ padding: "12px 32px", borderRadius: 32 }}>
+          <div className={cx(card, "rounded-[32px] px-8 py-3")} data-reveal>
             {connectivity.map(([title, text]) => (
-              <div className="tick" key={title}>
-                <span className="ic">✓</span>
-                <div><b>{title}</b><span>{text}</span></div>
+              <div className="flex gap-4 border-b border-white/[0.07] py-[18px] last:border-b-0" key={title}>
+                <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[10px] bg-[rgba(23,71,230,0.16)] text-[14px] font-bold text-[#7ea0ff]">✓</span>
+                <div>
+                  <b className="block text-[16px] text-white">{title}</b>
+                  <span className="mt-1 block text-[14px] leading-[1.55] text-[#a3b3d1]">{text}</span>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sec bg-a">
-        <div className="wrap">
-          <div className="eyebrow">Coverage</div>
-          <h2 className="h2">One book, multiple asset classes.</h2>
-          <div className="grid g4 mt40">
-            {coverage.map(([num, name, detail]) => (
-              <div className="vcard" key={name}>
-                <div className="mono muted" style={{ fontSize: 13, marginBottom: 14 }}>{num}</div>
-                <div className="h3">{name}</div>
-                <p>{detail}</p>
+      <section className="relative scroll-mt-[90px] bg-[#0c1830] px-6 py-24" data-tone="a">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>Coverage</div>
+          <h2 className={h2} data-reveal>One book, multiple asset classes.</h2>
+          <div className={cx(grid4, "mt-10")}>
+            {coverage.map(([n, name, detail]) => (
+              <div className={cardA} key={name} data-reveal>
+                <div className="mb-3.5 font-mono text-[13px] text-[#a3b3d1]">{n}</div>
+                <div className={h3}>{name}</div>
+                <p className={cardP}>{detail}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sec bg-b">
-        <div className="wrap">
-          <div className="eyebrow">Who we serve</div>
-          <h2 className="h2">Built for flow that cannot wait.</h2>
-          <div className="grid g3 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>Who we serve</div>
+          <h2 className={h2} data-reveal>Built for flow that cannot wait.</h2>
+          <div className={cx(grid3, "mt-10")}>
             {services.map((s) => (
-              <div className={`vcard${s.navy ? " navy" : ""}`} key={s.title}>
-                <div className="h3">{s.title}</div>
-                <p>{s.text}</p>
+              <div className={s.navy ? cardNavy : card} key={s.title} data-reveal>
+                <div className={h3}>{s.title}</div>
+                <p className={cx(cardP, s.navy && "text-[#c3cfe6]")}>{s.text}</p>
               </div>
             ))}
           </div>

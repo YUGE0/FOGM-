@@ -5,24 +5,28 @@ export default function FaqList({ title, items, openFirst = false }) {
 
   return (
     <div>
-      {title && <div className="faq-h">{title}</div>}
-      <div className="faq">
+      {title && (
+        <div className="mt-10 mb-3 text-[13px] font-semibold uppercase tracking-[0.1em] text-[#7ea0ff] first:mt-0">
+          {title}
+        </div>
+      )}
+      <div className="flex flex-col gap-2.5">
         {items.map((item, i) => (
-          <div className={`faq-i ${open === i ? "open" : ""}`} key={item.q}>
+          <div className={`faq-i overflow-hidden rounded-[22px] bg-[#0c1830] ${open === i ? "open" : ""}`} data-reveal key={item.q}>
             <button
-              className="faq-q"
+              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-[17px] font-semibold text-[#eaf0ff]"
               type="button"
               aria-expanded={open === i}
               onClick={() => setOpen(open === i ? -1 : i)}
             >
               <span>{item.q}</span>
-              <span className="pm" aria-hidden="true">
+              <span className="pm grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-white/[0.06] text-[18px] transition-transform duration-300" aria-hidden="true">
                 +
               </span>
             </button>
             <div className="faq-a">
               <div>
-                <div className="in">
+                <div className="px-6 pb-[22px] text-[15px] leading-[1.65] text-[#a3b3d1]">
                   {typeof item.a === "string" ? <p>{item.a}</p> : item.a}
                 </div>
               </div>

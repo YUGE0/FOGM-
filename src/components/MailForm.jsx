@@ -1,9 +1,13 @@
 import { useState } from "react";
-import Roll from "./Roll";
+import Btn from "./Btn";
+import { cx, h3 } from "../ui";
 
 function isEmail(v) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 }
+
+const field =
+  "min-h-[52px] w-full rounded-2xl border border-white/[0.14] bg-[#08132a] px-4 py-3.5 font-sans text-[16px] font-medium text-[#eaf0ff] transition focus:border-[#7ea0ff] focus:shadow-[0_0_0_4px_rgba(23,71,230,0.25)] focus:outline-none";
 
 export default function MailForm({
   id,
@@ -71,21 +75,21 @@ export default function MailForm({
   }
 
   return (
-    <form id={id} className="form vcard" noValidate onSubmit={onSubmit} style={{ borderRadius: 32, padding: 32 }}>
-      {title && <div className="h3">{title}</div>}
-      {intro && <p style={{ marginTop: 0 }}>{intro}</p>}
+    <form id={id} className="grid gap-4 rounded-[32px] border border-white/[0.09] bg-[#0c1830] p-8" noValidate onSubmit={onSubmit}>
+      {title && <div className={h3}>{title}</div>}
+      {intro && <p className="mt-0 text-[15px] leading-[1.6] text-[#a3b3d1]">{intro}</p>}
       {rows.map((pair) => (
-        <div className={pair.length === 2 ? "two" : undefined} key={pair.map((f) => f.name).join("-")}>
+        <div className={pair.length === 2 ? "grid grid-cols-2 gap-4 max-[640px]:grid-cols-1" : undefined} key={pair.map((f) => f.name).join("-")}>
           {pair.map((f) => (
-            <div className={`fld ${bad[f.name] ? "bad" : ""}`} key={f.name}>
-              <label htmlFor={`${id}-${f.name}`}>
+            <div key={f.name}>
+              <label htmlFor={`${id}-${f.name}`} className="mb-2 block text-[13px] font-semibold text-[#a3b3d1]">
                 {f.label}{" "}
                 {f.required ? (
-                  <span aria-hidden="true" style={{ color: "#7EA0FF" }}>
+                  <span aria-hidden="true" className="text-[#7EA0FF]">
                     *
                   </span>
                 ) : f.optional ? (
-                  <span style={{ fontWeight: 500, color: "#8394B5" }}>(optional)</span>
+                  <span className="font-medium text-[#8394B5]">(optional)</span>
                 ) : null}
               </label>
               {f.type === "textarea" ? (
@@ -95,12 +99,13 @@ export default function MailForm({
                   required={f.required}
                   value={values[f.name]}
                   onChange={(e) => set(f.name, e.target.value)}
+                  className={cx(field, "min-h-[150px] resize-y", bad[f.name] && "border-[#ff6b74]")}
                 />
               ) : f.type === "select" ? (
                 <select
                   id={`${id}-${f.name}`}
                   name={f.name}
-                  className="select"
+                  className={cx(field, "select-field", bad[f.name] && "border-[#ff6b74]")}
                   value={values[f.name]}
                   onChange={(e) => set(f.name, e.target.value)}
                 >
@@ -118,19 +123,22 @@ export default function MailForm({
                   inputMode={f.inputMode}
                   value={values[f.name]}
                   onChange={(e) => set(f.name, e.target.value)}
+                  className={cx(field, bad[f.name] && "border-[#ff6b74]")}
                 />
               )}
-              <div className="err">{f.error || "This field is required."}</div>
+              {bad[f.name] && <div className="mt-1.5 text-[13px] text-[#ff8a90]">{f.error || "This field is required."}</div>}
             </div>
           ))}
         </div>
       ))}
-      <button className="btn btn--primary btn-lg" type="submit" data-fx>
-        <Roll>{submitLabel}</Roll>
-      </button>
-      <div className={`ok ${sent ? "show" : ""}`} role="status">
-        {success}
-      </div>
+      <Btn type="submit" size="lg" block roll>
+        {submitLabel}
+      </Btn>
+      {sent && (
+        <div className="rounded-[18px] border border-[rgba(47,211,154,0.35)] bg-[rgba(47,211,154,0.1)] px-[18px] py-4 text-[15px] leading-[1.55] text-[#bff3dd]" role="status">
+          {success}
+        </div>
+      )}
     </form>
   );
 }

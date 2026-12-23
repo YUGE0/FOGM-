@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
+import Btn from "../components/Btn";
 import { REGISTER_URL } from "../data/site";
+import { card, cardA, cardNavy, cardP, cx, eyebrow, grid3, grid4, h2, h3, lead, num, wrap } from "../ui";
 
 const howItWorks = [
   { title: "Refer traders", text: "Introduce traders. When they open an account and trade, you start earning." },
@@ -30,56 +31,52 @@ export default function Partners() {
         title="Earn up to 75% of our revenue."
         description="Our Introducing Broker programme pays you a share of the revenue from the traders you refer. The more they trade, the more you earn."
       >
-        <a href={REGISTER_URL} className="btn btn--primary btn-lg" target="_blank" rel="noopener noreferrer" data-fx>
-          Create Partner Account
-        </a>
-        <Link to="/contact" className="btn btn--ghost btn-lg" data-fx>
-          Talk to us
-        </Link>
+        <Btn href={REGISTER_URL} size="lg">Create Partner Account</Btn>
+        <Btn to="/contact" variant="ghost" size="lg">Talk to us</Btn>
       </PageHero>
 
-      <section className="sec bg-b">
-        <div className="wrap">
-          <div className="eyebrow">How it works</div>
-          <h2 className="h2">Referrals that lead to real rewards.</h2>
-          <div className="grid g3 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>How it works</div>
+          <h2 className={h2} data-reveal>Referrals that lead to real rewards.</h2>
+          <div className={cx(grid3, "mt-10")}>
             {howItWorks.map((h) => (
-              <div className="vcard" key={h.title}>
-                <div className="h3">{h.title}</div>
-                <p>{h.text}</p>
+              <div className={card} key={h.title} data-reveal>
+                <div className={h3}>{h.title}</div>
+                <p className={cardP}>{h.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sec bg-a">
-        <div className="wrap">
-          <div className="eyebrow">Get started</div>
-          <h2 className="h2">Three steps to becoming a partner.</h2>
-          <p className="lead">Join the IB programme and grow with our support and tools.</p>
-          <div className="grid g3 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#0c1830] px-6 py-24" data-tone="a">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>Get started</div>
+          <h2 className={h2} data-reveal>Three steps to becoming a partner.</h2>
+          <p className={lead} data-reveal>Join the IB programme and grow with our support and tools.</p>
+          <div className={cx(grid3, "mt-10")}>
             {steps.map((s, i) => (
-              <div className={`vcard${s.navy ? " navy" : ""}`} key={s.title} style={{ borderRadius: 28 }}>
-                <div className="num">0{i + 1}</div>
-                <div className="h3" style={{ marginTop: 28 }}>{s.title}</div>
-                <p>{s.text}</p>
+              <div className={cx(s.navy ? cardNavy : cardA, "rounded-[28px]")} key={s.title} data-reveal>
+                <div className={num}>0{i + 1}</div>
+                <div className={cx(h3, "mt-7")}>{s.title}</div>
+                <p className={cx(cardP, s.navy && "text-[#c3cfe6]")}>{s.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sec bg-b">
-        <div className="wrap">
-          <div className="eyebrow">Why partner with us</div>
-          <h2 className="h2">A commission structure that pays.</h2>
-          <p className="lead">A commission structure built for consistent revenue.</p>
-          <div className="grid g4 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>Why partner with us</div>
+          <h2 className={h2} data-reveal>A commission structure that pays.</h2>
+          <p className={lead} data-reveal>A commission structure built for consistent revenue.</p>
+          <div className={cx(grid4, "mt-10")}>
             {whyPartner.map((w) => (
-              <div className="vcard" key={w.title}>
-                <div className="h3">{w.title}</div>
-                <p>{w.text}</p>
+              <div className={card} key={w.title} data-reveal>
+                <div className={h3}>{w.title}</div>
+                <p className={cardP}>{w.text}</p>
               </div>
             ))}
           </div>

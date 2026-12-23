@@ -2,9 +2,11 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
 import Blocks from "../components/Blocks";
+import Btn from "../components/Btn";
 import NotFound from "./NotFound";
 import { EDUCATION_ARTICLES } from "../data/education";
 import { REGISTER_URL } from "../data/site";
+import { wrap } from "../ui";
 
 function slugify(text) {
   return String(text)
@@ -31,24 +33,20 @@ export default function EducationArticle() {
         title={article.title}
         description={article.summary}
       >
-        <Link to="/contact" className="btn btn--primary btn-lg" data-fx>
-          Talk to an Expert
-        </Link>
-        <a href={REGISTER_URL} className="btn btn--ghost btn-lg" target="_blank" rel="noopener noreferrer" data-fx>
-          Open Demo Account
-        </a>
+        <Btn to="/contact" size="lg">Talk to an Expert</Btn>
+        <Btn href={REGISTER_URL} variant="ghost" size="lg">Open Demo Account</Btn>
       </PageHero>
 
-      <section className="sec bg-b">
-        <div className="wrap doc">
-          <nav className="toc" aria-label="On this page">
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b">
+        <div className={`${wrap} grid grid-cols-[240px_minmax(0,1fr)] items-start gap-14 max-[900px]:grid-cols-1`}>
+          <nav className="sticky top-[110px] flex flex-col gap-1 text-[14px] max-[900px]:hidden" aria-label="On this page">
             {toc.map((item) => (
-              <a key={item.id} href={`#${item.id}`}>
+              <a key={item.id} href={`#${item.id}`} className="rounded-xl px-3 py-2 text-[#a3b3d1] hover:bg-white/[0.06] hover:text-white">
                 {item.label}
               </a>
             ))}
           </nav>
-          <article className="prose">
+          <article className="max-w-none text-[17px] leading-[1.75] text-[#c3cfe6]">
             <Blocks
               blocks={blocks.map((b) => {
                 if (b.note === "calculator") {

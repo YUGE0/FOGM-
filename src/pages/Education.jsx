@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
+import Btn from "../components/Btn";
 import { EDUCATION_ARTICLES } from "../data/education";
 import { REGISTER_URL } from "../data/site";
+import { badge, card, cardLink, cardP, cx, eyebrow, go, grid3, h2, h3, lead, num, wrap } from "../ui";
 
 const order = [
   { slug: "trading-101", href: "/education/trading-101" },
@@ -33,33 +35,29 @@ export default function Education() {
         title="Learn the craft. Keep the edge."
         description="Guides for every stage, from first principles to strategy, risk and psychology."
       >
-        <Link to="/education/trading-101" className="btn btn--primary btn-lg" data-fx>
-          Start with Trading 101
-        </Link>
-        <a href={REGISTER_URL} className="btn btn--ghost btn-lg" target="_blank" rel="noopener noreferrer" data-fx>
-          Open Demo Account
-        </a>
+        <Btn to="/education/trading-101" size="lg">Start with Trading 101</Btn>
+        <Btn href={REGISTER_URL} variant="ghost" size="lg">Open Demo Account</Btn>
       </PageHero>
 
-      <section className="sec bg-b">
-        <div className="wrap">
-          <div className="eyebrow">The library</div>
-          <h2 className="h2">Six guides, zero fluff.</h2>
-          <p className="lead">New? Start at the top. Experienced? Jump to strategy and psychology.</p>
-          <div className="grid g3 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>The library</div>
+          <h2 className={h2} data-reveal>Six guides, zero fluff.</h2>
+          <p className={lead} data-reveal>New? Start at the top. Experienced? Jump to strategy and psychology.</p>
+          <div className={cx(grid3, "mt-10")}>
             {order.map((item, i) => {
               const a = EDUCATION_ARTICLES[item.slug] || item;
               return (
-                <Link key={item.slug} to={item.href} className="vcard" style={{ borderRadius: 28 }}>
+                <Link key={item.slug} to={item.href} className={cx(card, cardLink, "rounded-[28px]")} data-reveal>
                   <div>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span className="num">0{i + 1}</span>
-                      <span className="badge">{item.level || a.level}</span>
+                    <div className="flex items-center justify-between">
+                      <span className={num}>0{i + 1}</span>
+                      <span className={badge}>{item.level || a.level}</span>
                     </div>
-                    <div className="h3" style={{ marginTop: 24 }}>{item.name || a.name}</div>
-                    <p>{item.summary || a.summary}</p>
+                    <div className={cx(h3, "mt-6")}>{item.name || a.name}</div>
+                    <p className={cardP}>{item.summary || a.summary}</p>
                   </div>
-                  <span className="go">Read →</span>
+                  <span className={go}>Read →</span>
                 </Link>
               );
             })}

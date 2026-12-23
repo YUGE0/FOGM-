@@ -1,7 +1,9 @@
-import { useParams, Navigate, Link } from "react-router-dom";
+import { useParams, Navigate } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
+import Btn from "../components/Btn";
 import { PLATFORMS, LOGIN_URL, REGISTER_URL } from "../data/site";
+import { card, cardA, cardP, cx, eyebrow, grid2, grid3, grid4, h2, h3, lead, wrap } from "../ui";
 
 export default function PlatformPage() {
   const { platform } = useParams();
@@ -16,48 +18,44 @@ export default function PlatformPage() {
         title={`${data.name} (${data.short})`}
         description={data.intro}
       >
-        <a href={REGISTER_URL} className="btn btn--primary btn-lg" target="_blank" rel="noopener noreferrer" data-fx>
-          Get {data.short}
-        </a>
-        <Link to="/trading/accounts" className="btn btn--ghost btn-lg" data-fx>
-          Compare accounts
-        </Link>
+        <Btn href={REGISTER_URL} size="lg">Get {data.short}</Btn>
+        <Btn to="/trading/accounts" variant="ghost" size="lg">Compare accounts</Btn>
       </PageHero>
 
-      <section className="sec bg-b">
-        <div className="wrap">
-          <div className="eyebrow">At a glance</div>
-          <h2 className="h2">Why traders choose {data.short}.</h2>
-          <p className="lead">Flexible trading systems, algorithmic trading and mobile apps for traders of every level.</p>
-          <div className="grid g4 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>At a glance</div>
+          <h2 className={h2} data-reveal>Why traders choose {data.short}.</h2>
+          <p className={lead} data-reveal>Flexible trading systems, algorithmic trading and mobile apps for traders of every level.</p>
+          <div className={cx(grid4, "mt-10")}>
             {data.stats.map(([value, label]) => (
-              <div className="vcard stat" key={label}>
-                <div className="v">{value}</div>
-                <div className="k">{label}</div>
+              <div className={card} key={label} data-reveal>
+                <div className="font-mono text-[clamp(32px,4vw,44px)] font-semibold tracking-[-0.04em] text-white">{value}</div>
+                <div className="mt-1.5 text-[14px] leading-[1.45] text-[#a3b3d1]">{label}</div>
               </div>
             ))}
           </div>
-          <div className="grid g2 mt40">
+          <div className={cx(grid2, "mt-10")}>
             {data.features.map((f) => (
-              <div className="vcard" key={f.title}>
-                <div className="h3">{f.title}</div>
-                <p>{f.text}</p>
+              <div className={card} key={f.title} data-reveal>
+                <div className={h3}>{f.title}</div>
+                <p className={cardP}>{f.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sec bg-a">
-        <div className="wrap">
-          <div className="eyebrow">Markets</div>
-          <h2 className="h2">What you can trade on {data.short}.</h2>
-          <p className="lead">CFDs on more than 200 instruments: currency pairs, metals, cryptocurrencies, stocks, indices and energies.</p>
-          <div className="grid g3 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#0c1830] px-6 py-24" data-tone="a">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>Markets</div>
+          <h2 className={h2} data-reveal>What you can trade on {data.short}.</h2>
+          <p className={lead} data-reveal>CFDs on more than 200 instruments: currency pairs, metals, cryptocurrencies, stocks, indices and energies.</p>
+          <div className={cx(grid3, "mt-10")}>
             {data.markets.map((m) => (
-              <div className="vcard" key={m.name}>
-                <div className="h3">{m.name}</div>
-                <p>{m.text}</p>
+              <div className={cardA} key={m.name} data-reveal>
+                <div className={h3}>{m.name}</div>
+                <p className={cardP}>{m.text}</p>
               </div>
             ))}
           </div>

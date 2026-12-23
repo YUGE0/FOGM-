@@ -1,12 +1,32 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import AccountCards from "../components/AccountCards";
+import Btn from "../components/Btn";
 import CandleField from "../components/CandleField";
 import CtaBand from "../components/CtaBand";
-import Roll from "../components/Roll";
 import Seg from "../components/Seg";
 import TickerTape from "../components/TickerTape";
 import { REGISTER_URL } from "../data/site";
+import {
+  card,
+  cardA,
+  cardLink,
+  cardNavy,
+  cardP,
+  chip,
+  circ,
+  cx,
+  eyebrow,
+  go,
+  grid2,
+  grid4,
+  h2,
+  lead,
+  num,
+  wrap,
+  wrapM,
+  wrapS,
+} from "../ui";
 
 const SLIDES = [
   {
@@ -316,51 +336,60 @@ function Hero() {
   }, []);
 
   return (
-    <section className="story" ref={rootRef}>
-      <div className="story-in">
+    <section className="relative bg-[#040a17]" ref={rootRef}>
+      <div className="story-in relative h-dvh min-h-dvh overflow-hidden">
         {SLIDES.map((s, n) => (
           <div className={`story-slide ${n === 0 ? "is-on" : ""}`} data-story-slide key={s.img}>
-            <img src={s.img} alt={s.alt} style={s.filter ? { filter: s.filter } : undefined} />
-            <div className="tint" />
-            <div className="vig" />
+            <img
+              className="absolute inset-0 h-full w-full scale-[1.04] object-cover [filter:saturate(0.7)_contrast(1.08)_brightness(0.78)]"
+              src={s.img}
+              alt={s.alt}
+              style={s.filter ? { filter: s.filter } : undefined}
+            />
+            <div className="absolute inset-0 bg-[#1747e6] opacity-[0.28] mix-blend-color" />
+            <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_75%_40%,rgba(4,10,23,0)_30%,rgba(4,10,23,0.65)_100%)]" />
           </div>
         ))}
-        <div className="story-copy">
-          <div className="wrap">
-            <div className="story-stage">
+        <div className="story-copy pointer-events-none absolute inset-x-0 bottom-28 z-[5] px-6 pb-14">
+          <div className={wrap}>
+            <div className="story-stage relative min-h-[360px]">
               {SLIDES.map((s, n) => (
-                <div className="stext" data-story-text key={s.k} style={{ opacity: n === 0 ? 1 : 0 }}>
-                  <div className="k">{s.k}</div>
-                  {n === 0 ? <h1>{s.title}</h1> : <h2>{s.title}</h2>}
-                  <p>{s.text}</p>
+                <div className="stext pointer-events-none absolute inset-x-0 bottom-0" data-story-text key={s.k} style={{ opacity: n === 0 ? 1 : 0 }}>
+                  <div className="font-mono text-[13px] font-semibold tracking-[0.14em] text-[#7ea0ff]">{s.k}</div>
+                  {n === 0 ? (
+                    <h1 className="mt-4 max-w-[820px] text-[clamp(34px,4.8vw,64px)] font-semibold leading-[1.02] tracking-[-0.04em] text-white">{s.title}</h1>
+                  ) : (
+                    <h2 className="mt-4 max-w-[820px] text-[clamp(34px,4.8vw,64px)] font-semibold leading-[1.02] tracking-[-0.04em] text-white">{s.title}</h2>
+                  )}
+                  <p className="mt-[18px] max-w-[560px] text-[18px] leading-[1.6] text-[#c3cfe6]">{s.text}</p>
                 </div>
               ))}
             </div>
-            <div className="story-controls">
-              <div style={{ display: "flex", gap: 8 }}>
-                <button className="circ" type="button" aria-label="Previous slide" data-story-prev>←</button>
-                <button className="circ" type="button" aria-label="Next slide" data-story-next>→</button>
+            <div className="pointer-events-auto mt-9 flex flex-wrap items-center gap-5">
+              <div className="flex gap-2">
+                <button className={circ} type="button" aria-label="Previous slide" data-story-prev>←</button>
+                <button className={circ} type="button" aria-label="Next slide" data-story-next>→</button>
               </div>
-              <div className="bars" aria-hidden="true">
+              <div className="flex max-w-[360px] flex-1 gap-2" aria-hidden="true">
                 {SLIDES.map((_, n) => (
-                  <div className="bar" data-story-bar key={n}>
-                    <div />
+                  <div className="h-[3px] flex-1 overflow-hidden rounded-[3px] bg-[#3a4660]" data-story-bar key={n}>
+                    <div className="h-full w-full origin-left bg-white" style={{ transform: "scaleX(0)" }} />
                   </div>
                 ))}
               </div>
-              <span className="story-count" ref={countRef}>01 / 04</span>
-              <div className="story-actions">
-                <a className="btn btn--primary btn-lg" href={REGISTER_URL} data-fx target="_blank" rel="noopener noreferrer">
-                  <Roll>Open an Account →</Roll>
-                </a>
-                <a className="btn btn--ghost btn-lg" href="#calculator" data-fx>
-                  <Roll>Try the margin calculator</Roll>
-                </a>
+              <span className="font-mono text-[13px] font-semibold text-[#a3b3d1]" ref={countRef}>01 / 04</span>
+              <div className="ml-auto flex flex-wrap gap-3 max-[640px]:ml-0">
+                <Btn href={REGISTER_URL} size="lg" roll>
+                  Open an Account →
+                </Btn>
+                <Btn href="#calculator" variant="ghost" size="lg" roll>
+                  Try the margin calculator
+                </Btn>
               </div>
             </div>
           </div>
         </div>
-        <div className="tape" aria-label="Live market prices from TradingView">
+        <div className="absolute inset-x-0 bottom-0 z-[6] flex h-28 items-center justify-center overflow-hidden border-t border-white/[0.08] bg-[rgba(4,10,23,0.78)] backdrop-blur-[14px]" aria-label="Live market prices from TradingView">
           <TickerTape />
         </div>
       </div>
@@ -475,52 +504,59 @@ function MarketDrum() {
   }, []);
 
   return (
-    <div className="grid g2 mt40" style={{ gap: 20, alignItems: "stretch" }}>
-      <div className="drum" ref={rootRef} tabIndex={0} role="group" aria-label="Markets. Use the arrow buttons or arrow keys to rotate.">
-        <div className="drum-pos" ref={posRef} aria-live="polite">01 / 06 · Currencies</div>
-        <div className="drum-name" ref={nameRef} aria-hidden="true" />
-        <div className="drum-stage" ref={stageRef}>
+    <div className={cx(grid2, "mt-10 items-stretch gap-5")} data-reveal-group>
+      <div
+        className="relative min-h-[480px] overflow-hidden rounded-[32px] bg-[radial-gradient(420px_320px_at_50%_50%,rgba(23,71,230,0.42),transparent_70%),#0a1530] outline-none select-none [perspective:1000px] focus-visible:shadow-[0_0_0_3px_#7ea0ff]"
+        ref={rootRef}
+        tabIndex={0}
+        role="group"
+        aria-label="Markets. Use the arrow buttons or arrow keys to rotate."
+        data-reveal
+      >
+        <div className="absolute top-5 left-5 z-[5] text-[12px] font-semibold uppercase tracking-[0.1em] text-[#7ea0ff]" ref={posRef} aria-live="polite">01 / 06 · Currencies</div>
+        <div className="pointer-events-none absolute inset-x-0 top-[54px] z-[4] text-center text-[13px] font-semibold uppercase tracking-[0.32em] text-[#9fb2d6] opacity-0" ref={nameRef} aria-hidden="true" />
+        <div className="drum-stage absolute inset-0" ref={stageRef}>
           {CLASSES.map((c) => (
-            <div className="drum-card" key={c.label}>
-              <div className="dc-top">
-                <div className="dc-l">{c.label}</div>
-                <div className="dc-c">{c.syms.length} instruments</div>
+            <div className="absolute top-1/2 left-1/2 flex h-[148px] w-[300px] max-w-[80%] flex-col justify-between rounded-3xl border border-white/[0.14] bg-[linear-gradient(160deg,#21407a,#142a52)] px-[22px] py-5 text-white" key={c.label}>
+              <div className="flex items-baseline justify-between gap-2.5">
+                <div className="text-[24px] font-semibold tracking-[-0.03em]">{c.label}</div>
+                <div className="whitespace-nowrap font-mono text-[12px] font-medium text-[#9fb2d6]">{c.syms.length} instruments</div>
               </div>
-              <div className="dc-list">{c.syms.map((k) => symOf(k).n).join(" · ")}</div>
-              <div className="dc-top">
-                <span className="dc-h">Hours: {c.hours}</span>
-                <span className="dc-c">MT4 · MT5</span>
+              <div className="overflow-hidden text-[13px] text-ellipsis whitespace-nowrap text-[#b7c4de]">{c.syms.map((k) => symOf(k).n).join(" · ")}</div>
+              <div className="flex items-baseline justify-between gap-2.5">
+                <span className="text-[13px] font-semibold">Hours: {c.hours}</span>
+                <span className="whitespace-nowrap font-mono text-[12px] font-medium text-[#9fb2d6]">MT4 · MT5</span>
               </div>
             </div>
           ))}
         </div>
-        <div className="drum-foot">
-          <span style={{ fontSize: 12, color: "#9FB2D6" }}>Use the arrows to browse</span>
-          <div style={{ display: "flex", gap: 6 }}>
-            <button className="circ" style={{ width: 40, height: 40, fontSize: 16 }} type="button" aria-label="Previous market" onClick={() => api.current(-1)}>↑</button>
-            <button className="circ" style={{ width: 40, height: 40, fontSize: 16 }} type="button" aria-label="Next market" onClick={() => api.current(1)}>↓</button>
+        <div className="absolute right-5 bottom-[18px] left-5 z-[5] flex items-center justify-between">
+          <span className="text-[12px] text-[#9FB2D6]">Use the arrows to browse</span>
+          <div className="flex gap-1.5">
+            <button className={cx(circ, "h-10 w-10 text-[16px]")} type="button" aria-label="Previous market" onClick={() => api.current(-1)}>↑</button>
+            <button className={cx(circ, "h-10 w-10 text-[16px]")} type="button" aria-label="Next market" onClick={() => api.current(1)}>↓</button>
           </div>
         </div>
       </div>
-      <div className="vcard" style={{ borderRadius: 32, background: "#08132A" }}>
-        <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-0.02em", color: "#fff" }}>{market.label}</div>
-        <p>{market.blurb}</p>
-        <div className="chips mt16">
-          <span className="chip">Hours: {market.hours}</span>
-          <span className="chip">MT4 &amp; MT5</span>
+      <div className={cx(cardA, "rounded-[32px]")} data-reveal>
+        <div className="text-[24px] font-semibold tracking-[-0.02em] text-white">{market.label}</div>
+        <p className={cardP}>{market.blurb}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <span className={chip}>Hours: {market.hours}</span>
+          <span className={chip}>MT4 &amp; MT5</span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 20 }}>
+        <div className="mt-5 flex flex-col gap-1.5">
           {market.syms.map((k) => (
-            <div className="drow" key={k}>
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#0c1830] px-4 py-3.5" key={k}>
               <div>
-                <b>{symOf(k).n}</b>
-                <span>{symOf(k).desc}</span>
+                <b className="block text-[15px] text-white">{symOf(k).n}</b>
+                <span className="block text-[13px] text-[#a3b3d1]">{symOf(k).desc}</span>
               </div>
-              <span>MT4 · MT5</span>
+              <span className="whitespace-nowrap text-[12px] text-[#7ea0ff]">MT4 · MT5</span>
             </div>
           ))}
         </div>
-        <Link to={market.href} style={{ display: "inline-block", marginTop: 20, fontWeight: 600 }}>
+        <Link to={market.href} className="mt-5 inline-block font-semibold">
           Explore {market.label} →
         </Link>
       </div>
@@ -557,14 +593,14 @@ function MarginCalc() {
   };
 
   return (
-    <div className="wrap grid g2" style={{ position: "relative", zIndex: 1, alignItems: "center" }}>
+    <div className={cx(wrap, grid2, "relative z-[1] items-center")}>
       <div>
-        <div className="eyebrow">Know before you trade</div>
-        <h2 className="h2">See your margin and cost in seconds.</h2>
-        <p className="lead">Pick an account, a market and a size. The numbers update as you go.</p>
-        <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 22 }}>
+        <div className={eyebrow} data-reveal>Know before you trade</div>
+        <h2 className={h2} data-reveal>See your margin and cost in seconds.</h2>
+        <p className={lead} data-reveal>Pick an account, a market and a size. The numbers update as you go.</p>
+        <div className="mt-7 flex flex-col gap-[22px]">
           <div>
-            <div style={{ fontSize: 13, fontWeight: 600, color: "#A3B3D1", marginBottom: 8 }}>Account</div>
+            <div className="mb-2 text-[13px] font-semibold text-[#A3B3D1]">Account</div>
             <Seg
               ariaLabel="Account"
               value={acc}
@@ -577,20 +613,20 @@ function MarginCalc() {
             />
           </div>
           <div>
-            <label htmlFor="c-sym" style={{ display: "block", fontSize: 13, fontWeight: 600, color: "#A3B3D1", marginBottom: 8 }}>Market</label>
-            <select id="c-sym" className="calc-select" value={sym} onChange={(e) => setSym(e.target.value)}>
+            <label htmlFor="c-sym" className="mb-2 block text-[13px] font-semibold text-[#A3B3D1]">Market</label>
+            <select id="c-sym" className="min-h-14 w-full max-w-[480px] rounded-2xl border border-white/[0.14] bg-[#0c1830] px-[18px] py-4 text-[16px] font-semibold text-[#eaf0ff]" value={sym} onChange={(e) => setSym(e.target.value)}>
               {Object.entries(SYM).map(([k, v]) => (
                 <option key={k} value={k}>{v.n} — {v.desc}</option>
               ))}
             </select>
           </div>
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", maxWidth: 360, fontSize: 13, fontWeight: 600, color: "#A3B3D1", marginBottom: 8 }}>
+            <div className="mb-2 flex max-w-[360px] justify-between text-[13px] font-semibold text-[#A3B3D1]">
               <span>Trade size</span>
-              <span style={{ fontFamily: "Geist Mono, monospace", color: "#EAF0FF" }}>{lotsLabel}</span>
+              <span className="font-mono text-[#EAF0FF]">{lotsLabel}</span>
             </div>
             <div
-              className="sl"
+              className="relative h-14 max-w-[360px] cursor-grab touch-none"
               ref={sliderRef}
               role="slider"
               tabIndex={0}
@@ -604,20 +640,30 @@ function MarginCalc() {
               onPointerUp={() => { dragging.current = false; setDrag(false); }}
               onPointerCancel={() => { dragging.current = false; setDrag(false); }}
             >
-              <div className="sl-track" />
-              <div className="sl-fill" style={{ width: pct }} />
-              <div className="sl-thumb" style={{ left: pct, width: size, height: size, transform: `translate(-50%,-50%) scale(${drag ? 1.06 : 1})`, boxShadow: `0 4px 14px rgba(23,71,230,.35),0 0 0 ${drag ? 10 : 0}px rgba(23,71,230,.14)` }} />
-              <div className="sl-bub" style={{ left: pct, bottom: 28 + size / 2 + (drag ? 8 : 0), opacity: drag ? 1 : 0, transform: `translateX(-50%) scale(${drag ? 1 : 0.8})` }}>{lotsLabel}</div>
+              <div className="absolute inset-x-0 top-1/2 mt-[-4px] h-2 rounded-full bg-white/[0.09]" />
+              <div className="absolute top-1/2 left-0 mt-[-4px] h-2 rounded-full bg-[linear-gradient(90deg,#7ea0ff,#1747e6)]" style={{ width: pct }} />
+              <div className="pointer-events-none absolute top-1/2 rounded-full border-[3px] border-[#1747e6] bg-[radial-gradient(circle_at_35%_30%,#fff,#e8eeff)] transition-[box-shadow,transform] duration-200" style={{ left: pct, width: size, height: size, transform: `translate(-50%,-50%) scale(${drag ? 1.06 : 1})`, boxShadow: `0 4px 14px rgba(23,71,230,.35),0 0 0 ${drag ? 10 : 0}px rgba(23,71,230,.14)` }} />
+              <div className="pointer-events-none absolute rounded-lg bg-[#132650] px-[9px] py-[5px] font-mono text-[12px] font-semibold whitespace-nowrap text-white transition-[opacity,transform,bottom] duration-200" style={{ left: pct, bottom: 28 + size / 2 + (drag ? 8 : 0), opacity: drag ? 1 : 0, transform: `translateX(-50%) scale(${drag ? 1 : 0.8})` }}>{lotsLabel}</div>
             </div>
-            <div style={{ display: "flex", gap: 6, marginTop: 8 }}>
+            <div className="mt-2 flex gap-1.5">
               {LOT_CHIPS.map((n) => (
-                <button key={n} type="button" className={`chipbtn ${Math.abs(lots - n) < 0.001 ? "on" : ""}`} onClick={() => setLots(n)}>{n}</button>
+                <button
+                  key={n}
+                  type="button"
+                  className={cx(
+                    "cursor-pointer rounded-lg px-[11px] py-1.5 font-mono text-[12px] font-semibold",
+                    Math.abs(lots - n) < 0.001 ? "bg-[#1747e6] text-white" : "bg-white/[0.06] text-[#a3b3d1]"
+                  )}
+                  onClick={() => setLots(n)}
+                >
+                  {n}
+                </button>
               ))}
             </div>
           </div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 600, color: "#A3B3D1", marginBottom: 8 }}>
-              Leverage <span style={{ fontWeight: 500, color: "#8394B5" }}>· {note}</span>
+            <div className="mb-2 text-[13px] font-semibold text-[#A3B3D1]">
+              Leverage <span className="font-medium text-[#8394B5]">· {note}</span>
             </div>
             <Seg
               className="mono"
@@ -629,21 +675,21 @@ function MarginCalc() {
           </div>
         </div>
       </div>
-      <div className="calc-out" aria-live="polite">
-        <div style={{ fontSize: 15, color: "#B7C4DE" }}>
-          {s.n} at a reference price of <span style={{ fontFamily: "Geist Mono, monospace", color: "#fff" }}>{s.p.toLocaleString("en-US", { minimumFractionDigits: s.d, maximumFractionDigits: s.d })}</span>
+      <div className="rounded-[32px] bg-[#132650] p-8 text-white" aria-live="polite">
+        <div className="text-[15px] text-[#B7C4DE]">
+          {s.n} at a reference price of <span className="font-mono text-white">{s.p.toLocaleString("en-US", { minimumFractionDigits: s.d, maximumFractionDigits: s.d })}</span>
         </div>
-        <div style={{ marginTop: 24, fontSize: 13, color: "#B7C4DE" }}>Margin required</div>
-        <div className="calc-margin">{usd(margin)}</div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 10, marginTop: 24 }}>
-          <div className="ostat"><div className="k">Position value</div><div className="v">{usd(notional)}</div></div>
-          <div className="ostat"><div className="k">Value per {s.ml}</div><div className="v">{usd(moveVal)}</div></div>
-          <div className="ostat"><div className="k">{acc === "raw" ? "Commission ($3.50/side)" : acc === "zero" ? "Spread + commission" : "Spread cost"}</div><div className="v">{usd(cost)}</div></div>
+        <div className="mt-6 text-[13px] text-[#B7C4DE]">Margin required</div>
+        <div className="mt-1 font-mono text-[clamp(40px,5vw,56px)] font-medium tracking-[-0.04em]">{usd(margin)}</div>
+        <div className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-2.5">
+          <div className="rounded-[18px] border border-white/10 bg-white/[0.07] p-4"><div className="text-[12px] text-[#b7c4de]">Position value</div><div className="mt-1.5 font-mono text-[19px] font-medium text-white">{usd(notional)}</div></div>
+          <div className="rounded-[18px] border border-white/10 bg-white/[0.07] p-4"><div className="text-[12px] text-[#b7c4de]">Value per {s.ml}</div><div className="mt-1.5 font-mono text-[19px] font-medium text-white">{usd(moveVal)}</div></div>
+          <div className="rounded-[18px] border border-white/10 bg-white/[0.07] p-4"><div className="text-[12px] text-[#b7c4de]">{acc === "raw" ? "Commission ($3.50/side)" : acc === "zero" ? "Spread + commission" : "Spread cost"}</div><div className="mt-1.5 font-mono text-[19px] font-medium text-white">{usd(cost)}</div></div>
         </div>
-        <p style={{ fontSize: 15, lineHeight: 1.6, color: "#DCE4F2", margin: "24px 0 0" }}>
+        <p className="mt-6 text-[15px] leading-[1.6] text-[#DCE4F2]">
           Opening {lotsLabel} of {s.n} controls {usd(notional)}. At 1:{leverage} leverage you set aside {usd(margin)} as margin, and each {s.ml} moves your result by {usd(moveVal)}.
         </p>
-        <p style={{ fontSize: 12, lineHeight: 1.5, color: "#8A9BBE", margin: "14px 0 0" }}>
+        <p className="mt-3.5 text-[12px] leading-[1.5] text-[#8A9BBE]">
           Illustrative contract sizes and spreads. Your platform shows the exact specification for each instrument.
         </p>
       </div>
@@ -660,40 +706,40 @@ export default function Home() {
     <>
       <Hero />
 
-      <section className="sec bg-a" id="markets">
-        <div className="wrap">
-          <div className="eyebrow">What you can trade</div>
-          <h2 className="h2">Multiple asset classes. One account.</h2>
-          <p className="lead">Spin the wheel to pick an asset class. Every instrument trades on MT4 and MT5.</p>
+      <section className="relative scroll-mt-[90px] bg-[#0c1830] px-6 py-24" data-tone="a" id="markets">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>What you can trade</div>
+          <h2 className={h2} data-reveal>Multiple asset classes. One account.</h2>
+          <p className={lead} data-reveal>Spin the wheel to pick an asset class. Every instrument trades on MT4 and MT5.</p>
           <MarketDrum />
         </div>
       </section>
 
-      <section className="sec bg-a" id="calculator" style={{ overflow: "hidden" }}>
+      <section className="relative scroll-mt-[90px] overflow-hidden bg-[#0c1830] px-6 py-24" data-tone="a" id="calculator">
         <CandleField bg="#060D1C" />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg,rgba(12,24,48,.92) 0%,rgba(12,24,48,.6) 45%,rgba(12,24,48,.35) 100%)", pointerEvents: "none" }} />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(12,24,48,.92)_0%,rgba(12,24,48,.6)_45%,rgba(12,24,48,.35)_100%)]" />
         <MarginCalc />
       </section>
 
-      <section className="sec bg-b" id="accounts">
-        <div className="wrap-m">
-          <div className="center">
-            <div className="eyebrow">Make your move</div>
-            <h2 className="h2">Explore our account types</h2>
-            <p className="lead">Three accounts on MT4 and MT5. All-inclusive from $10, raw spreads from $100, or zero spreads with zero commission.</p>
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b" id="accounts">
+        <div className={wrapM}>
+          <div className="flex flex-col items-center text-center">
+            <div className={eyebrow} data-reveal>Make your move</div>
+            <h2 className={h2} data-reveal>Explore our account types</h2>
+            <p className={cx(lead, "mx-auto max-w-[720px]")} data-reveal>Three accounts on MT4 and MT5. All-inclusive from $10, raw spreads from $100, or zero spreads with zero commission.</p>
           </div>
-          <div className="mt40">
+          <div className="mt-10">
             <AccountCards />
           </div>
         </div>
       </section>
 
-      <section className="sec bg-b" id="platforms">
-        <div className="wrap">
-          <div className="eyebrow">Platforms</div>
-          <h2 className="h2">Trade on MetaTrader 4 and 5.</h2>
-          <p className="lead">Every account works on both, on desktop, web and mobile. Not sure which to pick? Compare them here.</p>
-          <div style={{ marginTop: 32 }}>
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b" id="platforms">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>Platforms</div>
+          <h2 className={h2} data-reveal>Trade on MetaTrader 4 and 5.</h2>
+          <p className={lead} data-reveal>Every account works on both, on desktop, web and mobile. Not sure which to pick? Compare them here.</p>
+          <div className="mt-8">
             <Seg
               role="tablist"
               ariaLabel="Platform"
@@ -705,25 +751,31 @@ export default function Home() {
               ]}
             />
           </div>
-          <div className="grid g2 plat-swap" key={plat} style={{ gap: 20, marginTop: 20 }}>
-            <div className="vcard" style={{ borderRadius: 32, padding: 32 }}>
-              <div style={{ fontSize: 28, fontWeight: 600, letterSpacing: "-0.03em", color: "#fff" }}>{p.name}</div>
-              <p style={{ fontSize: 16 }}>{p.text}</p>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 10, marginTop: 24 }}>
+          <div className={cx(grid2, "plat-swap mt-5 gap-5")} key={plat}>
+            <div className={cx(card, "rounded-[32px] p-8")} data-reveal>
+              <div className="text-[28px] font-semibold tracking-[-0.03em] text-white">{p.name}</div>
+              <p className="mt-2 text-[16px] leading-[1.6] text-[#a3b3d1]">{p.text}</p>
+              <div className="mt-6 grid grid-cols-3 gap-2.5">
                 {p.stats.map(([v, k]) => (
-                  <div className="pstat" key={k}><div className="v">{v}</div><div className="k">{k}</div></div>
+                  <div className="rounded-[18px] bg-[#08132a] p-4" key={k}>
+                    <div className="font-mono text-[28px] font-semibold tracking-[-0.03em] text-[#7ea0ff]">{v}</div>
+                    <div className="mt-1 text-[13px] text-[#a3b3d1]">{k}</div>
+                  </div>
                 ))}
               </div>
-              <div className="chips" style={{ marginTop: 24 }}>
-                <Link className="btn btn--navy" to={p.href} style={{ padding: "11px 18px", fontSize: 14 }}>Explore {plat.toUpperCase()}</Link>
-                <a className="btn btn--ghost" href={REGISTER_URL} target="_blank" rel="noopener noreferrer" style={{ padding: "11px 18px", fontSize: 14 }}>Desktop, web &amp; mobile</a>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <Btn to={p.href} variant="navy" size="sm">Explore {plat.toUpperCase()}</Btn>
+                <Btn href={REGISTER_URL} variant="ghost" size="sm">Desktop, web &amp; mobile</Btn>
               </div>
             </div>
-            <div className="vcard" style={{ borderRadius: 32, padding: "12px 32px" }}>
+            <div className={cx(card, "rounded-[32px] px-8 py-3")} data-reveal>
               {p.ticks.map(([title, text]) => (
-                <div className="tick" key={title}>
-                  <span className="ic">✓</span>
-                  <div><b>{title}</b><span>{text}</span></div>
+                <div className="flex gap-4 border-b border-white/[0.07] py-[18px] last:border-b-0" key={title}>
+                  <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[10px] bg-[rgba(23,71,230,0.16)] text-[14px] font-bold text-[#7ea0ff]">✓</span>
+                  <div>
+                    <b className="block text-[16px] text-white">{title}</b>
+                    <span className="mt-1 block text-[14px] leading-[1.55] text-[#a3b3d1]">{text}</span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -731,15 +783,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec bg-a">
-        <div className="wrap">
-          <h2 className="h2" style={{ margin: 0, maxWidth: 640 }}>Start trading in four steps.</h2>
-          <div className="grid g4 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#0c1830] px-6 py-24" data-tone="a">
+        <div className={wrap}>
+          <h2 className={cx(h2, "mt-0 max-w-[640px]")} data-reveal>Start trading in four steps.</h2>
+          <div className={cx(grid4, "mt-10")}>
             {STEPS.map(([n, title, text], idx) => (
-              <div className={`vcard ${idx === 3 ? "navy" : ""}`} style={{ borderRadius: 28 }} key={n}>
-                <div className="num">{n}</div>
-                <div style={{ fontSize: 22, fontWeight: 600, marginTop: 28, color: "#fff" }}>{title}</div>
-                <p>
+              <div className={cx(idx === 3 ? cardNavy : cardA, "rounded-[28px]")} data-reveal key={n}>
+                <div className={num}>{n}</div>
+                <div className="mt-7 text-[22px] font-semibold text-white">{title}</div>
+                <p className={cx(cardP, idx === 3 && "text-[#c3cfe6]")}>
                   {n === "03" ? (
                     <>Deposit from $10. See <Link to="/trading/deposits-withdrawals">Deposits &amp; Withdrawals</Link> for methods.</>
                   ) : text}
@@ -750,40 +802,40 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec bg-b" id="education">
-        <div className="wrap">
-          <div className="eyebrow">Education Hub</div>
-          <h2 className="h2">Learn the basics before you risk a dollar.</h2>
-          <div className="grid g4 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b" id="education">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>Education Hub</div>
+          <h2 className={h2} data-reveal>Learn the basics before you risk a dollar.</h2>
+          <div className={cx(grid4, "mt-10")}>
             {GUIDES.map(([href, title, text]) => (
-              <Link className="vcard" to={href} key={href} style={{ borderRadius: 28 }}>
+              <Link className={cx(card, cardLink, "rounded-[28px]")} to={href} key={href} data-reveal>
                 <div>
-                  <div style={{ fontSize: 22, fontWeight: 600, color: "#fff" }}>{title}</div>
-                  <p>{text}</p>
+                  <div className="text-[22px] font-semibold text-white">{title}</div>
+                  <p className={cardP}>{text}</p>
                 </div>
-                <span className="go">Read →</span>
+                <span className={go}>Read →</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sec bg-a fx-host" id="faq">
-        <div className="wrap-s">
-          <h2 className="h2 center" style={{ margin: 0 }}>Frequently asked questions</h2>
-          <div className="faq mt40">
+      <section className="fx-host relative scroll-mt-[90px] overflow-hidden bg-[#0c1830] px-6 py-24" data-tone="a" id="faq">
+        <div className={wrapS}>
+          <h2 className={cx(h2, "mt-0 text-center")} data-reveal>Frequently asked questions</h2>
+          <div className="mt-10 flex flex-col gap-2.5">
             {HOME_FAQ.map(([q, a], idx) => (
-              <div className={`faq-i ${openFaq === idx ? "open" : ""}`} key={q}>
-                <button className="faq-q" type="button" aria-expanded={openFaq === idx} onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}>
+              <div className={cx("faq-i overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#08132a]", openFaq === idx && "open")} data-reveal key={q}>
+                <button className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-[17px] font-semibold text-[#eaf0ff]" type="button" aria-expanded={openFaq === idx} onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}>
                   <span>{q}</span>
-                  <span className="pm" aria-hidden="true">+</span>
+                  <span className="pm grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-white/[0.06] text-[18px] transition-transform duration-300" aria-hidden="true">+</span>
                 </button>
-                <div className="faq-a"><div><div className="in"><p>{a}</p></div></div></div>
+                <div className="faq-a"><div><div className="px-6 pb-[22px] text-[15px] leading-[1.65] text-[#a3b3d1]"><p>{a}</p></div></div></div>
               </div>
             ))}
           </div>
-          <p className="center" style={{ marginTop: 28 }}>
-            <Link to="/faqs" style={{ fontWeight: 600 }}>See all FAQs →</Link>
+          <p className="mt-7 text-center">
+            <Link to="/faqs" className="font-semibold">See all FAQs →</Link>
           </p>
         </div>
       </section>

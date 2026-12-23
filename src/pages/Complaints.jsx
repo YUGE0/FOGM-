@@ -1,6 +1,7 @@
-import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
 import MailForm from "../components/MailForm";
+import Btn from "../components/Btn";
+import { card, cardNavy, cardP, cx, eyebrow, grid2, h3, wrap } from "../ui";
 
 export default function Complaints() {
   return (
@@ -11,27 +12,25 @@ export default function Complaints() {
         description="If you have any complaint, tell us using the form below. We will respond to your complaints within 1 day."
       />
 
-      <section className="sec bg-b" style={{ paddingTop: 64 }}>
-        <div className="wrap grid g2" style={{ alignItems: "start" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <div className="vcard">
-              <div className="eyebrow" style={{ fontSize: 12 }}>Fastone Markets Limited</div>
-              <div style={{ fontSize: 18, fontWeight: 600, marginTop: 10, color: "#fff" }}>Address information</div>
-              <p>PKF CORPORATE SERVICES LTD, 1st floor, Meridian Place, Choc Estate, Castries, Saint Lucia.</p>
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 pt-16 pb-24" data-tone="b">
+        <div className={cx(wrap, grid2, "items-start")}>
+          <div className="flex flex-col gap-3">
+            <div className={card}>
+              <div className={cx(eyebrow, "mb-0 text-[12px]")}>Fastone Markets Limited</div>
+              <div className="mt-2.5 text-[18px] font-semibold text-white">Address information</div>
+              <p className={cardP}>PKF CORPORATE SERVICES LTD, 1st floor, Meridian Place, Choc Estate, Castries, Saint Lucia.</p>
             </div>
-            <div className="vcard">
-              <div className="eyebrow" style={{ fontSize: 12 }}>Mail</div>
-              <a href="mailto:admin@fastonemarkets.com" style={{ display: "block", fontSize: 20, fontWeight: 600, marginTop: 10, color: "#fff" }}>
+            <div className={card}>
+              <div className={cx(eyebrow, "mb-0 text-[12px]")}>Mail</div>
+              <a href="mailto:admin@fastonemarkets.com" className="mt-2.5 block text-[20px] font-semibold text-white">
                 admin@fastonemarkets.com
               </a>
             </div>
-            <div className="vcard navy">
-              <div className="h3">General questions?</div>
-              <p>For anything that isn't a complaint, our support team is at support@fogm.com.</p>
-              <div className="mt16">
-                <Link to="/contact" className="btn btn--light btn-sm" data-fx>
-                  Contact Us
-                </Link>
+            <div className={cardNavy}>
+              <div className={h3}>General questions?</div>
+              <p className={cx(cardP, "text-[#c3cfe6]")}>For anything that isn't a complaint, our support team is at support@fogm.com.</p>
+              <div className="mt-4">
+                <Btn to="/contact" variant="light" size="sm">Contact Us</Btn>
               </div>
             </div>
           </div>

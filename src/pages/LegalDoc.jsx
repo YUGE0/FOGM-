@@ -3,6 +3,7 @@ import PageHero from "../components/PageHero";
 import Blocks from "../components/Blocks";
 import NotFound from "./NotFound";
 import { LEGAL_DOCS } from "../data/legal";
+import { wrap } from "../ui";
 
 function slugify(text) {
   return String(text)
@@ -31,16 +32,16 @@ export default function LegalDoc() {
         description={doc.summary}
       />
 
-      <section className="sec bg-b">
-        <div className="wrap doc">
-          <nav className="toc" aria-label="Sections">
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b">
+        <div className={`${wrap} grid grid-cols-[240px_minmax(0,1fr)] items-start gap-14 max-[900px]:grid-cols-1`}>
+          <nav className="sticky top-[110px] flex flex-col gap-1 text-[14px] max-[900px]:hidden" aria-label="Sections">
             {toc.map((item) => (
-              <a key={item.id} href={`#${item.id}`}>
+              <a key={item.id} href={`#${item.id}`} className="rounded-xl px-3 py-2 text-[#a3b3d1] hover:bg-white/[0.06] hover:text-white">
                 {item.label}
               </a>
             ))}
           </nav>
-          <article className="prose">
+          <article className="max-w-none text-[17px] leading-[1.75] text-[#c3cfe6]">
             <Blocks blocks={blocks} />
           </article>
         </div>

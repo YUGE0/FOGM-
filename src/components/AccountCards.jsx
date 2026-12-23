@@ -1,57 +1,64 @@
 import { ACCOUNTS, REGISTER_URL } from "../data/site";
-import Roll from "./Roll";
+import Btn from "./Btn";
+import { badge, cx, grid3 } from "../ui";
 
 const BADGES = {
   standard: { label: "Most flexible" },
-  "raw-spread": { label: "Most popular", style: { background: "rgba(14,159,110,.14)", color: "#5EE0A8" } },
-  zero: { label: "0.0 spreads", style: { background: "rgba(255,255,255,.12)", color: "#fff" }, navy: true, btn: "btn--light" },
+  "raw-spread": { label: "Most popular", className: "bg-[rgba(14,159,110,.14)] text-[#5EE0A8]" },
+  zero: { label: "0.0 spreads", className: "bg-white/[0.12] text-white", navy: true, btn: "light" },
 };
 
 const BTN = {
-  standard: "btn--primary",
-  "raw-spread": "btn--navy",
-  zero: "btn--light",
+  standard: "primary",
+  "raw-spread": "navy",
+  zero: "light",
 };
 
 export default function AccountCards() {
   return (
-    <div className="grid g3" style={{ alignItems: "stretch" }}>
+    <div className={cx(grid3, "items-stretch")} data-reveal-group>
       {ACCOUNTS.map((acc) => {
-        const badge = BADGES[acc.id] || {};
+        const info = BADGES[acc.id] || {};
         return (
           <div
             key={acc.id}
-            className={`vcard ${badge.navy ? "navy" : ""}`}
-            style={{ display: "flex", flexDirection: "column", position: "relative", overflow: "hidden" }}
+            data-reveal
+            className={cx(
+              "relative flex flex-col overflow-hidden rounded-[26px] border p-[26px]",
+              info.navy ? "border-transparent bg-[#132650]" : "border-white/[0.09] bg-[#0c1830]"
+            )}
           >
             {acc.featured && (
-              <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 4, background: "linear-gradient(90deg,#7EA0FF,#1747E6)" }} />
+              <div className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#7EA0FF,#1747E6)]" />
             )}
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10, flexWrap: "wrap" }}>
-              <div style={{ fontSize: 19, fontWeight: 700, letterSpacing: "-0.02em" }}>{acc.name} Account</div>
-              {badge.label && (
-                <span className="badge" style={badge.style}>
-                  {badge.label}
-                </span>
-              )}
+            <div className="flex flex-wrap items-start justify-between gap-2.5">
+              <div className="text-[19px] font-bold tracking-[-0.02em]">{acc.name} Account</div>
+              {info.label && <span className={cx(badge, info.className)}>{info.label}</span>}
             </div>
-            <p style={{ color: badge.navy ? "#c3cfe6" : "#C3CFE6", fontWeight: 500 }}>{acc.tagline}</p>
-            <div style={{ marginTop: 18, display: "flex", alignItems: "baseline", gap: 8 }}>
-              <span style={{ fontSize: 38, fontWeight: 700, letterSpacing: "-0.04em", color: "#fff" }}>{acc.deposit}</span>
-              <span style={{ color: badge.navy ? "#B7C4DE" : "#A3B3D1", fontSize: 14 }}>{acc.depositLabel}</span>
+            <p className="mt-2 text-[15px] font-medium leading-[1.6] text-[#C3CFE6]">{acc.tagline}</p>
+            <div className="mt-[18px] flex items-baseline gap-2">
+              <span className="text-[38px] font-bold tracking-[-0.04em] text-white">{acc.deposit}</span>
+              <span className={cx("text-[14px]", info.navy ? "text-[#B7C4DE]" : "text-[#A3B3D1]")}>{acc.depositLabel}</span>
             </div>
-            <div style={{ margin: "16px 0 18px" }}>
-              <div className="spec"><span>Leverage</span><span>{acc.leverage}</span></div>
-              <div className="spec"><span>Commission</span><span>{acc.commission}</span></div>
-              <div className="spec"><span>Spreads</span><span>{acc.spread}</span></div>
-              <div className="spec"><span>Gold spread</span><span>{acc.goldSpread}</span></div>
-              <div className="spec"><span>Minimum trade size</span><span>{acc.tradeSize}</span></div>
-              <div className="spec"><span>Platform</span><span>{acc.platform}</span></div>
+            <div className="mt-4 mb-[18px]">
+              {[
+                ["Leverage", acc.leverage],
+                ["Commission", acc.commission],
+                ["Spreads", acc.spread],
+                ["Gold spread", acc.goldSpread],
+                ["Minimum trade size", acc.tradeSize],
+                ["Platform", acc.platform],
+              ].map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-3 border-t border-white/[0.07] py-[9px] text-[14px]">
+                  <span className="font-medium text-[#c3cfe6]">{label}</span>
+                  <span className="text-right font-bold text-white">{value}</span>
+                </div>
+              ))}
             </div>
-            <div style={{ marginTop: "auto" }}>
-              <a className={`btn ${BTN[acc.id] || "btn--primary"} btn--block btn-sm`} href={REGISTER_URL} data-fx target="_blank" rel="noopener noreferrer">
-                <Roll>Open {acc.name} Account</Roll>
-              </a>
+            <div className="mt-auto">
+              <Btn href={REGISTER_URL} variant={BTN[acc.id] || "primary"} size="sm" block roll>
+                Open {acc.name} Account
+              </Btn>
             </div>
           </div>
         );

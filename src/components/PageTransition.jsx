@@ -2,21 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { getPageTitle, getPageSection, getDocumentTitle } from "../lib/pageTitle";
 
-/**
- * Full-screen curtain shown briefly on every route change, naming the page you
- * are arriving at. Client-side navigation is instant, so this is not a spinner
- * waiting on data — it is a deliberate transition that makes the jump legible
- * instead of abrupt.
- *
- * The whole sweep (hold, then wipe up) is one CSS animation and the element
- * unmounts on animationend, so nothing depends on a timer firing on schedule.
- */
 export default function PageTransition() {
   const { pathname } = useLocation();
   const [curtain, setCurtain] = useState(null);
   const [announced, setAnnounced] = useState("");
-  // Seeded with the first pathname, so the curtain never runs on initial load —
-  // and unlike a boolean flag this is immune to StrictMode's double-invoke.
   const lastPath = useRef(pathname);
 
   useLayoutEffect(() => {
@@ -31,9 +20,6 @@ export default function PageTransition() {
     setCurtain({ key: pathname, label: title, section: getPageSection(pathname) });
   }, [pathname]);
 
-  // Safety net: if animationend never fires (animations disabled by the OS or
-  // the tab, a paint-suppressed background tab), clear the curtain anyway so it
-  // can never be left covering the page.
   useEffect(() => {
     if (!curtain) return;
     const t = setTimeout(() => setCurtain(null), 1600);
@@ -51,18 +37,23 @@ export default function PageTransition() {
             if (e.target === e.currentTarget) setCurtain(null);
           }}
         >
-          <div className="page-curtain__inner">
-            <img className="page-curtain__mark" src="/images/fogm-mark.png" alt="" />
-            {curtain.section && <span className="page-curtain__section">{curtain.section}</span>}
-            <span className="page-curtain__label">{curtain.label}</span>
-            <span className="page-curtain__bar">
-              <i />
+          <div className="page-curtain__inner relative flex flex-col items-center gap-3.5 px-6 text-center">
+            <img className="page-curtain__mark h-auto w-[62px]" src="/images/fogm-mark.png" alt="" />
+            {curtain.section && (
+              <span className="page-curtain__section text-[0.72rem] font-bold uppercase tracking-[0.28em] text-[#7ea0ff]">
+                {curtain.section}
+              </span>
+            )}
+            <span className="page-curtain__label text-[clamp(1.6rem,4.5vw,2.6rem)] font-bold tracking-[-0.03em] text-[#eaf0ff]">
+              {curtain.label}
+            </span>
+            <span className="page-curtain__bar mt-1.5 block h-0.5 w-[120px] overflow-hidden rounded-sm bg-white/[0.16]">
+              <i className="block h-full w-full origin-left rounded-sm bg-[linear-gradient(90deg,#1747e6,#8a88ff)]" />
             </span>
           </div>
         </div>
       )}
-      {/* Screen readers get the same information without the visuals. */}
-      <p className="sr-only" role="status" aria-live="polite">
+      <p className="sr-only absolute -m-px h-px w-px overflow-hidden border-0 p-0 whitespace-nowrap [clip:rect(0,0,0,0)]" role="status" aria-live="polite">
         {announced && `${announced} page loaded`}
       </p>
     </>

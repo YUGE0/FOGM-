@@ -9,7 +9,7 @@ import CookieBanner from "./CookieBanner";
 // Same scroll-reveal targets as the HTML reference: section headings, leads,
 // grid children, FAQ items, and prose blocks. Whole `.prose` articles are not
 // hidden — only their children — so long legal/education pages stay readable.
-const REVEAL_SELECTORS = ".sec .h2, .sec .lead, .sec .grid > *, .sec .faq-i, .sec .prose > *";
+const REVEAL_SELECTORS = "[data-reveal]";
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
@@ -63,7 +63,7 @@ export default function Layout() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const onDown = (e) => {
-      const el = e.target.closest?.(".btn, [data-fx], .seg button");
+      const el = e.target.closest?.("[data-fx], [role='group'] button, [role='tablist'] button");
       if (!el) return;
       if (getComputedStyle(el).position === "static") el.style.position = "relative";
       el.style.overflow = "hidden";

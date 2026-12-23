@@ -1,12 +1,12 @@
-import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
+import Btn from "../components/Btn";
 
 export default function NotFound() {
   return (
     <PageHero title="404" description="The page you're looking for doesn't exist.">
-      <Link to="/" className="btn btn--primary btn-lg">
+      <Btn to="/" size="lg">
         Back to Home
-      </Link>
+      </Btn>
     </PageHero>
   );
 }

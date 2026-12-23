@@ -1,6 +1,8 @@
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
+import Btn from "../components/Btn";
 import { LOGIN_URL, REGISTER_URL } from "../data/site";
+import { card, cardA, cardP, cx, eyebrow, grid4, h2, h3, wrap } from "../ui";
 
 const methods = [
   { name: "Bank Transfer", note: "GBP / USD / EUR / MUR", text: "Remit funds directly to our bank account, or transfer via Telegraphic Transfer (TT) and upload the details after logging in." },
@@ -24,43 +26,39 @@ export default function Deposits() {
         title="Fast, simple funding."
         description="Fund in USD, EUR, GBP or MUR. Deposits are instant and withdrawals are typically processed within 10 minutes."
       >
-        <a href={LOGIN_URL} className="btn btn--primary btn-lg" target="_blank" rel="noopener noreferrer" data-fx>
-          Log in to deposit
-        </a>
-        <a href={REGISTER_URL} className="btn btn--ghost btn-lg" target="_blank" rel="noopener noreferrer" data-fx>
-          Open an Account
-        </a>
+        <Btn href={LOGIN_URL} size="lg">Log in to deposit</Btn>
+        <Btn href={REGISTER_URL} variant="ghost" size="lg">Open an Account</Btn>
       </PageHero>
 
-      <section className="sec bg-b">
-        <div className="wrap">
-          <div className="eyebrow">Payment methods</div>
-          <h2 className="h2">Ways to fund your account.</h2>
-          <div className="grid g4 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#08132a] px-6 py-24" data-tone="b">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>Payment methods</div>
+          <h2 className={h2} data-reveal>Ways to fund your account.</h2>
+          <div className={cx(grid4, "mt-10")}>
             {methods.map((m) => (
-              <div key={m.name} className="vcard">
-                <div className="mono muted" style={{ fontSize: 13, marginBottom: 14 }}>{m.note}</div>
-                <div className="h3">{m.name}</div>
-                <p>{m.text}</p>
+              <div key={m.name} className={card} data-reveal>
+                <div className="mb-3.5 font-mono text-[13px] text-[#a3b3d1]">{m.note}</div>
+                <div className={h3}>{m.name}</div>
+                <p className={cardP}>{m.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sec bg-a">
-        <div className="wrap">
-          <div className="eyebrow">Good to know</div>
-          <h2 className="h2">Processing times &amp; policies.</h2>
-          <div className="grid g4 mt40">
+      <section className="relative scroll-mt-[90px] bg-[#0c1830] px-6 py-24" data-tone="a">
+        <div className={wrap}>
+          <div className={eyebrow} data-reveal>Good to know</div>
+          <h2 className={h2} data-reveal>Processing times &amp; policies.</h2>
+          <div className={cx(grid4, "mt-10")}>
             {points.map((p) => (
-              <div key={p.title} className="vcard">
-                <div className="h3">{p.title}</div>
-                <p>{p.text}</p>
+              <div key={p.title} className={cardA} data-reveal>
+                <div className={h3}>{p.title}</div>
+                <p className={cardP}>{p.text}</p>
               </div>
             ))}
           </div>
-          <p className="muted" style={{ fontSize: 14, lineHeight: 1.65, marginTop: 28, maxWidth: 820 }}>
+          <p className="mt-7 max-w-[820px] text-[14px] leading-[1.65] text-[#a3b3d1]">
             Processing periods may be extended due to enhanced due diligence associated with larger
             sums or matters of concern. A conversion rate applies to non-USD currencies. To notify us
             of a transfer, email the remittance slip to{" "}

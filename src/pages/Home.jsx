@@ -153,25 +153,27 @@ function Hero() {
       el.getAnimations?.({ subtree: true }).forEach((a) => a.cancel());
     };
 
-    const pinRest = (s) => {
-      s.style.setProperty("clip-path", "none", "important");
-      s.style.setProperty("transform", "none", "important");
-      s.style.setProperty("filter", "none", "important");
-      s.querySelector("img")?.style.setProperty("transform", "scale(1.04)", "important");
-    };
-
-    const unpinForAnim = (s) => {
-      s.style.removeProperty("clip-path");
-      s.style.removeProperty("transform");
-      s.style.removeProperty("filter");
-      s.querySelector("img")?.style.removeProperty("transform");
-    };
-
     const resetSlide = (s, on) => {
+      const img = s.querySelector("img");
       stopAnims(s);
-      pinRest(s);
+      s.style.clipPath = "none";
+      s.style.transform = "none";
+      s.style.filter = "none";
       s.style.opacity = on ? "1" : "0";
       s.style.zIndex = on ? "1" : "0";
+      s.style.visibility = on ? "visible" : "hidden";
+      s.style.inset = "0";
+      s.style.width = "auto";
+      s.style.left = "0";
+      s.style.right = "0";
+      s.classList.toggle("is-on", on);
+      if (img) {
+        img.style.transform = "scale(1.04)";
+        img.style.width = "100%";
+        img.style.left = "0";
+        img.style.right = "0";
+        img.style.maxWidth = "none";
+      }
     };
 
     const textPaint = (i) => {
@@ -211,37 +213,52 @@ function Hero() {
       slides.forEach((s, idx) => resetSlide(s, idx === cur));
       if (!reduce && incoming !== outgoing) {
         const fromRight = d > 0;
-        unpinForAnim(incoming);
-        unpinForAnim(outgoing);
+        const heroW = sec.clientWidth;
+        incoming.style.visibility = "visible";
+        outgoing.style.visibility = "visible";
         incoming.style.zIndex = "2";
         outgoing.style.zIndex = "1";
         outgoing.style.opacity = "1";
         incoming.style.opacity = "1";
-        incoming.style.clipPath = fromRight ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)";
-        incoming.animate([{ clipPath: incoming.style.clipPath }, { clipPath: "inset(0)" }], {
+        incoming.style.inset = "0 auto 0 auto";
+        incoming.style.width = "0%";
+        incoming.style.left = fromRight ? "auto" : "0";
+        incoming.style.right = fromRight ? "0" : "auto";
+        const img = incoming.querySelector("img");
+        if (img) {
+          img.style.width = `${heroW}px`;
+          img.style.maxWidth = "none";
+          img.style.left = fromRight ? "auto" : "0";
+          img.style.right = fromRight ? "0" : "auto";
+        }
+        const wipeAnim = incoming.animate([{ width: "0%" }, { width: "100%" }], {
           duration: 1250,
           easing: "cubic-bezier(.76,0,.24,1)",
           fill: "forwards",
         });
-        outgoing.animate(
+        const outAnim = outgoing.animate(
           [
             { transform: "translateX(0)", filter: "brightness(1)" },
             { transform: `translateX(${fromRight ? "-12%" : "12%"})`, filter: "brightness(.35)" },
           ],
           { duration: 1250, easing: "cubic-bezier(.76,0,.24,1)", fill: "forwards" }
         );
-        const img = incoming.querySelector("img");
-        img?.animate(
+        const imgAnim = img?.animate(
           [
             { transform: `scale(1.25) translateX(${fromRight ? "8%" : "-8%"})` },
             { transform: "scale(1.04) translateX(0)" },
           ],
           { duration: 1750, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }
         );
-        settle = window.setTimeout(() => {
+        const finish = () => {
           if (token !== gen) return;
+          window.clearTimeout(settle);
           slides.forEach((s, idx) => resetSlide(s, idx === next));
-        }, 1800);
+        };
+        Promise.all([wipeAnim, outAnim, imgAnim].filter(Boolean).map((a) => a.finished))
+          .then(finish)
+          .catch(() => {});
+        settle = window.setTimeout(finish, 1900);
       } else {
         slides.forEach((s, idx) => resetSlide(s, idx === next));
       }
@@ -280,6 +297,7 @@ function Hero() {
           pauseBars();
         } else {
           playBars();
+          slides.forEach((s, idx) => resetSlide(s, idx === cur));
           schedule();
         }
       },

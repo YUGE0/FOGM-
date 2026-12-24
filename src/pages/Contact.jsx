@@ -16,7 +16,7 @@ export default function Contact() {
           <div className={cx(cardGlass, "order-1 rounded-[32px] p-8 max-[899px]:order-2")}>
             <div className={eyebrow}>Call back?</div>
             <h2 className="mt-3 text-[clamp(28px,3vw,40px)] font-semibold leading-[1.1] tracking-[-0.03em] text-white">Want a call back?</h2>
-            <p className="mt-3.5 text-[17px] leading-[1.6] text-[#c3cfe6]">Leave your number and your question, and a member of our team will ring you to talk it through.</p>
+            <p className="mt-3.5 text-[17px] leading-[1.6] text-[#c3cfe6]">Leave your number and we will call you back.</p>
             <div className="mt-[22px] flex flex-wrap gap-3">
               <Btn href="#callback" variant="light" size="lg">Request a call back →</Btn>
             </div>
@@ -40,7 +40,7 @@ export default function Contact() {
             <div className={card}>
               <div className={cx(eyebrow, "mb-0 text-[12px]")}>Call back</div>
               <div className="mt-2.5 text-[18px] font-semibold text-white">Prefer to talk it through?</div>
-              <p className={cardP}>Leave your number and question and a member of our team will call you.</p>
+              <p className={cardP}>Leave your number and we will call you.</p>
               <div className="mt-4">
                 <Btn href="#callback" variant="ghost" size="sm">Request a call back</Btn>
               </div>
@@ -96,14 +96,13 @@ export default function Contact() {
             <div className={eyebrow} data-reveal>Request a call back</div>
             <h2 className={h2} data-reveal>Have a question? We will call you.</h2>
             <p className={lead} data-reveal>
-              Not sure about an account, a deposit or the platform? Tell us your name, your number and
-              what you would like to know, and a member of our team will phone you back.
+              Tell us how to reach you. We will phone you back.
             </p>
             <div className="mt-6">
               {[
-                ["Three fields", "Your name, your phone number and your question."],
-                ["Include your country code", "For example +44 or +65, so we can reach you."],
-                ["Support hours", "24 hours a day, Monday to Friday."],
+                ["What we need", "Name, number, country and topic."],
+                ["Country code", "Include +971, +44 or similar."],
+                ["Support hours", "24 hours, Monday to Friday."],
               ].map(([title, text]) => (
                 <div className="flex gap-4 border-b border-white/[0.07] py-[18px] last:border-b-0" key={title}>
                   <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[10px] bg-[rgba(23,71,230,0.16)] text-[14px] font-bold text-[#7ea0ff]">✓</span>
@@ -118,7 +117,7 @@ export default function Contact() {
           <MailForm
             id="callback-form"
             title="Request a call back"
-            intro="Fill in the three fields and press the button. A member of our team will phone you back."
+            intro="We will call you back."
             endpoint="/api/fogm-com/callback"
             submitLabel="Request call back →"
             success={
@@ -130,7 +129,23 @@ export default function Contact() {
             fields={[
               { name: "name", label: "Full name", required: true, autoComplete: "name", half: true },
               { name: "phone", label: "Phone number", type: "tel", required: true, autoComplete: "tel", inputMode: "tel", half: true, error: "Enter the number we should call." },
-              { name: "message", label: "Your question", type: "textarea", required: true, error: "Please tell us what you would like to ask." },
+              { name: "country", label: "Country", required: true, autoComplete: "country-name", half: true, error: "Enter your country." },
+              {
+                name: "topic",
+                label: "Topic",
+                type: "select",
+                required: true,
+                defaultValue: "Opening an account",
+                half: true,
+                options: [
+                  "Opening an account",
+                  "Deposits & withdrawals",
+                  "Trading platforms (MT4 / MT5)",
+                  "Partnership / Introducing Broker",
+                  "Liquidity desk",
+                  "Other",
+                ],
+              },
             ]}
           />
         </div>

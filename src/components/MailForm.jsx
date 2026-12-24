@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Btn from "./Btn";
+import TurnstileField from "./TurnstileField";
 import { cx, h3 } from "../ui";
 
 function isEmail(v) {
@@ -24,6 +25,7 @@ export default function MailForm({
     Object.fromEntries(fields.map((f) => [f.name, f.defaultValue || ""]))
   );
   const [company, setCompany] = useState("");
+  const captchaRef = useRef(null);
   const [bad, setBad] = useState({});
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -60,6 +62,7 @@ export default function MailForm({
       payload.company = company.trim();
 
       try {
+        payload.captchaToken = await captchaRef.current.execute();
         const res = await fetch(`${apiUrl}${endpoint}`, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -192,6 +195,7 @@ export default function MailForm({
           ))}
         </div>
       ))}
+      {endpoint && <TurnstileField ref={captchaRef} />}
       <Btn type="submit" size="lg" block roll disabled={sending}>
         {sending ? "Sending…" : submitLabel}
       </Btn>
